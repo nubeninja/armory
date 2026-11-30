@@ -1,0 +1,49 @@
+---
+title: Azure landing zone - hub-spoke
+---
+flowchart LR
+  entra[/"Entra ID<br/>Conditional Access, PIM"/]
+  subgraph onprem["On-premises"]
+    users(["Employees"])
+    dcr[/"Edge routers<br/>BGP"/]
+  end
+  subgraph tenant["Entra tenant / management groups"]
+    subgraph conn["Connectivity subscription"]
+      subgraph hub["Hub VNet 10.100.0.0/22"]
+        er["ExpressRoute gateway<br/>zone-redundant"]
+        afw{{"Azure Firewall Premium<br/>forced tunneling via UDR"}}
+        dnsr["DNS Private Resolver<br/>inbound/outbound"]
+        bastion["Azure Bastion"]
+      end
+    end
+    subgraph mgmt["Management subscription"]
+      law[("Log Analytics + Sentinel")]
+    end
+    subgraph corp["Corp landing zone subscription"]
+      subgraph spoke["Spoke VNet 10.101.0.0/22"]
+        app["App Service (VNet integrated)<br/>private endpoint"]
+        sql[("Azure SQL Database<br/>private endpoint")]
+      end
+    end
+  end
+  dcr -->|"ExpressRoute private peering"| er
+  er -->|"Inspect on-prem to spokes"| afw
+  afw -->|"VNet peering + UDR"| app
+  app -->|"TDS 1433 over private endpoint"| sql
+  users -->|"Sign-in (MFA)"| entra
+  app -->|"privatelink zone resolution"| dnsr
+  app -.->|"Diagnostic settings (policy-enforced)"| law
+  bastion -->|"Admin access (no public RDP/SSH)"| app
+  classDef external fill:#F3F5F8,stroke:#6B7280,stroke-dasharray:4 3
+  classDef database fill:#E8F4F8,stroke:#1F2A44
+  classDef firewall fill:#FDECEC,stroke:#D64545
+  class dcr,entra external
+  class sql database
+  class afw firewall
+  style onprem fill:none,stroke:#D64545,stroke-dasharray:6 4
+  style tenant fill:none,stroke:#1F2A44,stroke-dasharray:6 4
+  style conn fill:none,stroke:#1F2A44,stroke-dasharray:6 4
+  style hub fill:none,stroke:#0FA3B1,stroke-dasharray:6 4
+  style mgmt fill:none,stroke:#1F2A44,stroke-dasharray:6 4
+  style corp fill:none,stroke:#1F2A44,stroke-dasharray:6 4
+  style spoke fill:none,stroke:#0FA3B1,stroke-dasharray:6 4

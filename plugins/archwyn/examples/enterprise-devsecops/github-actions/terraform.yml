@@ -1,0 +1,52 @@
+# EXAMPLE - GitHub Actions: Terraform plan on PR, apply on main, via OIDC (no static AWS keys).
+# Pin every action to a full commit SHA before use; the <SHA> placeholders below are intentional
+# so the validator flags them until you substitute verified SHAs for the tagged releases.
+name: terraform
+on:
+  pull_request:
+    paths: ["infra/**"]
+  push:
+    branches: [main]
+    paths: ["infra/**"]
+permissions:
+  contents: read
+jobs:
+  plan:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    environment: nonprod-plan
+    steps:
+      - uses: actions/checkout@<SHA> # v5
+      - uses: aws-actions/configure-aws-credentials@<SHA> # v5
+        with:
+          role-to-assume: arn:aws:iam::111111111111:role/gha-terraform-plan
+          aws-region: eu-west-1
+      - uses: hashicorp/setup-terraform@<SHA> # v3
+        with:
+          terraform_version: 1.9.8
+      - run: terraform -chdir=infra init -input=false
+      - run: terraform -chdir=infra fmt -check
+      - run: terraform -chdir=infra validate
+      - run: terraform -chdir=infra plan -input=false -out=tfplan
+  apply:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    environment: production   # protected environment with required reviewers
+    steps:
+      - uses: actions/checkout@<SHA> # v5
+      - uses: aws-actions/configure-aws-credentials@<SHA> # v5
+        with:
+          role-to-assume: arn:aws:iam::222222222222:role/gha-terraform-apply-prod
+          aws-region: eu-west-1
+      - uses: hashicorp/setup-terraform@<SHA> # v3
+        with:
+          terraform_version: 1.9.8
+      - run: terraform -chdir=infra init -input=false
+      - run: terraform -chdir=infra apply -input=false -auto-approve

@@ -1,0 +1,38 @@
+@startuml
+title Google Cloud foundation - hierarchy, Shared VPC and central security
+left to right direction
+skinparam shadowing false
+skinparam rectangle<<boundary>> {
+  BorderStyle dashed
+  BackgroundColor transparent
+}
+rectangle "Corporate IdP\nSAML / Workforce Identity Federation" as idp <<external>>
+rectangle "Organization example.com" as org <<boundary>> {
+  rectangle "Folder: security" as fsec <<boundary>> {
+    storage "Central logging project\naggregated org sink, log buckets" as logproj
+    rectangle "Security Command Center\norg-level" as scc
+  }
+  rectangle "Folder: network" as fnet <<boundary>> {
+    rectangle "Shared VPC host project (prod)" as host <<boundary>> {
+      rectangle "Shared VPC\nregional subnets, Cloud NGFW policies" as vpc
+      rectangle "Cloud NAT + Cloud Router" as nat
+      rectangle "Cloud Interconnect / HA VPN\nto on-prem" as ic
+    }
+  }
+  rectangle "Folder: production" as fprod <<boundary>> {
+    rectangle "Service project: orders-prod" as svc <<boundary>> {
+      rectangle "Cloud Run service\nDirect VPC egress" as run
+    }
+    rectangle "VPC Service Controls perimeter" as vpcsc <<boundary>> {
+      database "BigQuery dataset\nCMEK" as bq
+    }
+  }
+}
+idp --> scc : Admin SSO (groups)
+run --> vpc : Uses host subnets
+vpc --> nat : Internet egress
+vpc --> ic : BGP routes to on-prem
+run --> bq : Queries via Private Google Access
+run ..> logproj : Logs via org sink
+bq ..> scc : Findings
+@enduml

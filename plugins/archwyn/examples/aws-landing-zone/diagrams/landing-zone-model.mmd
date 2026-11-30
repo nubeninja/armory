@@ -1,0 +1,53 @@
+---
+title: AWS landing zone - organization, network and security
+---
+flowchart LR
+  subgraph corp["Corporate network (on-prem)"]
+    idp[/"Corporate IdP<br/>SAML + SCIM"/]
+    dc[/"Data center routers<br/>BGP"/]
+  end
+  subgraph org["AWS Organization (Control Tower, home region eu-west-1)"]
+    subgraph mgmt_ou["Management account"]
+      idc["IAM Identity Center<br/>permission sets"]
+      scp["SCP and RCP guardrails<br/>AWS Organizations"]
+    end
+    subgraph sec_ou["Security OU"]
+      logarc[("Log Archive<br/>Org CloudTrail + Config to S3 (Object Lock)")]
+      sectool["Security Tooling<br/>Security Hub, GuardDuty, Inspector"]
+    end
+    subgraph infra_ou["Infrastructure OU"]
+      subgraph net_acct["Network account"]
+        dx["Direct Connect gateway<br/>2 locations + VPN backup"]
+        tgw["Transit Gateway<br/>route tables: prod, nonprod, shared, inspection"]
+        fw{{"Inspection VPC<br/>AWS Network Firewall"}}
+        egress["Central egress<br/>NAT gateways"]
+      end
+    end
+    subgraph wl_ou["Workloads OU"]
+      subgraph prod_acct["Prod workload account"]
+        app["Workload VPC<br/>3 AZ, private subnets"]
+      end
+    end
+  end
+  idp -->|"SSO federation"| idc
+  dc -->|"Private VIF / BGP"| dx
+  dx -->|"Transit association"| tgw
+  app -->|"TGW attachment"| tgw
+  tgw -->|"Inspect east-west and egress"| fw
+  fw -->|"Allowed internet egress"| egress
+  app -.->|"CloudTrail, Config, flow logs"| logarc
+  app -.->|"Findings"| sectool
+  scp -->|"Preventive guardrails"| app
+  classDef external fill:#F3F5F8,stroke:#6B7280,stroke-dasharray:4 3
+  classDef database fill:#E8F4F8,stroke:#1F2A44
+  classDef firewall fill:#FDECEC,stroke:#D64545
+  class idp,dc external
+  class fw firewall
+  style corp fill:none,stroke:#D64545,stroke-dasharray:6 4
+  style org fill:none,stroke:#1F2A44,stroke-dasharray:6 4
+  style mgmt_ou fill:none,stroke:#1F2A44,stroke-dasharray:6 4
+  style sec_ou fill:none,stroke:#6B7280,stroke-dasharray:6 4
+  style infra_ou fill:none,stroke:#6B7280,stroke-dasharray:6 4
+  style net_acct fill:none,stroke:#1F2A44,stroke-dasharray:6 4
+  style wl_ou fill:none,stroke:#6B7280,stroke-dasharray:6 4
+  style prod_acct fill:none,stroke:#1F2A44,stroke-dasharray:6 4

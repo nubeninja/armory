@@ -1,0 +1,45 @@
+# EXAMPLE - Kyverno policies: verified signatures, no mutable tags. Uses the ClusterPolicy API
+# (kyverno.io/v1); newer Kyverno releases also offer CEL-based policy types; verify for your version.
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-image-signatures
+  labels:
+    app.kubernetes.io/part-of: platform-policy
+spec:
+  validationFailureAction: Enforce
+  webhookTimeoutSeconds: 15
+  rules:
+    - name: verify-keyless-signature
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+      verifyImages:
+        - imageReferences: ["registry.gitlab.example.com/*"]
+          attestors:
+            - entries:
+                - keyless:
+                    issuer: https://gitlab.example.com
+                    subject: "https://gitlab.example.com/payments/*"
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: disallow-latest-tag
+  labels:
+    app.kubernetes.io/part-of: platform-policy
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: require-pinned-image
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+      validate:
+        message: "Images must use a version tag or digest, not :latest."
+        pattern:
+          spec:
+            containers:
+              - image: "!*:latest & *:*"

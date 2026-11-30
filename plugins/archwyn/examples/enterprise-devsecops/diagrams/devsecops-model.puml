@@ -1,0 +1,38 @@
+@startuml
+title DevSecOps platform - GitLab CI, Terraform, GitOps to Kubernetes
+left to right direction
+skinparam shadowing false
+skinparam rectangle<<boundary>> {
+  BorderStyle dashed
+  BackgroundColor transparent
+}
+actor "Developer" as dev
+rectangle "Secrets Manager / Vault\nExternal Secrets Operator" as vault <<external>>
+rectangle "GitLab (self-managed or SaaS)" as gitlab <<boundary>> {
+  rectangle "App repo\nprotected main, CODEOWNERS" as repo
+  rectangle "Env config repo\nKustomize overlays" as envrepo
+  storage "Container registry\nsigned images + SBOM attestations" as reg
+  rectangle "Ephemeral CI runners (isolated, no standing cloud creds)" as ci <<boundary>> {
+    rectangle "Scans\ngitleaks, Semgrep, Trivy, Checkov, Conftest" as scans
+    rectangle "Build, SBOM, sign\nDocker, Trivy, Cosign keyless" as build
+    rectangle "Terraform plan/apply\nOIDC to cloud role" as tf
+  }
+}
+rectangle "Cloud account: platform-prod" as cloud <<boundary>> {
+  rectangle "Kubernetes cluster" as k8s <<boundary>> {
+    rectangle "Argo CD\npull-based sync" as argo
+    rectangle "Kyverno\nverify signatures at admission" as kyv
+    rectangle "payments-api\nnamespaced workload" as app
+  }
+}
+dev --> repo : Merge request
+repo --> scans : Pipeline on MR
+scans --> build : Gate: no critical findings
+build --> reg : Push digest + attestations
+build --> envrepo : MR: bump image digest
+tf --> argo : Provision cluster + add-ons
+argo --> envrepo : Pull desired state
+argo --> app : Sync
+kyv --> app : Admit if signed
+app --> vault : Fetch secrets at runtime
+@enduml
