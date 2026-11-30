@@ -1,0 +1,34 @@
+# EXAMPLE diagram model: AWS landing zone (generate with skills/archwyn/scripts/generate_architecture_diagrams.py)
+title: AWS landing zone - organization, network and security
+direction: LR
+groups:
+  - {id: corp, label: "Corporate network (on-prem)", kind: trust}
+  - {id: org, label: "AWS Organization (Control Tower, home region eu-west-1)", kind: account}
+  - {id: mgmt_ou, label: "Management account", parent: org, kind: account}
+  - {id: sec_ou, label: "Security OU", parent: org, kind: generic}
+  - {id: infra_ou, label: "Infrastructure OU", parent: org, kind: generic}
+  - {id: net_acct, label: "Network account", parent: infra_ou, kind: account}
+  - {id: wl_ou, label: "Workloads OU", parent: org, kind: generic}
+  - {id: prod_acct, label: "Prod workload account", parent: wl_ou, kind: account}
+nodes:
+  - {id: idp, label: "Corporate IdP", tech: "SAML + SCIM", kind: external, group: corp}
+  - {id: dc, label: "Data center routers", tech: "BGP", kind: external, group: corp}
+  - {id: idc, label: "IAM Identity Center", tech: "permission sets", group: mgmt_ou}
+  - {id: scp, label: "SCP and RCP guardrails", tech: "AWS Organizations", group: mgmt_ou}
+  - {id: logarc, label: "Log Archive", tech: "Org CloudTrail + Config to S3 (Object Lock)", kind: storage, group: sec_ou}
+  - {id: sectool, label: "Security Tooling", tech: "Security Hub, GuardDuty, Inspector", group: sec_ou}
+  - {id: dx, label: "Direct Connect gateway", tech: "2 locations + VPN backup", group: net_acct}
+  - {id: tgw, label: "Transit Gateway", tech: "route tables: prod, nonprod, shared, inspection", group: net_acct}
+  - {id: fw, label: "Inspection VPC", tech: "AWS Network Firewall", kind: firewall, group: net_acct}
+  - {id: egress, label: "Central egress", tech: "NAT gateways", group: net_acct}
+  - {id: app, label: "Workload VPC", tech: "3 AZ, private subnets", group: prod_acct}
+edges:
+  - {from: idp, to: idc, label: "SSO federation"}
+  - {from: dc, to: dx, label: "Private VIF / BGP"}
+  - {from: dx, to: tgw, label: "Transit association"}
+  - {from: app, to: tgw, label: "TGW attachment"}
+  - {from: tgw, to: fw, label: "Inspect east-west and egress"}
+  - {from: fw, to: egress, label: "Allowed internet egress"}
+  - {from: app, to: logarc, label: "CloudTrail, Config, flow logs", style: async}
+  - {from: app, to: sectool, label: "Findings", style: async}
+  - {from: scp, to: app, label: "Preventive guardrails"}

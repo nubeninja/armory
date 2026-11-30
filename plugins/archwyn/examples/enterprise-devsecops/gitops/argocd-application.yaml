@@ -1,0 +1,23 @@
+# EXAMPLE - Argo CD Application for the payments service in production (env repo, Kustomize overlay).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: payments-api-prod
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: payments
+spec:
+  project: payments
+  source:
+    repoURL: https://gitlab.example.com/platform/env-config.git
+    targetRevision: main
+    path: apps/payments-api/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: payments
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: eks-multi-team-platform
+expected_outcome: |
+  Justifies Kubernetes, cluster topology per environment, namespace tenancy controls, security hardening, Karpenter, GitOps, observability, upgrade strategy.

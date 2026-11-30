@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: aws-landing-zone
+expected_outcome: |
+  A landing zone design with OU/account structure, guardrails, identity federation, hub networking, delegated security services, Terraform approach, trade-offs, roadmap and open questions; no invented prices.

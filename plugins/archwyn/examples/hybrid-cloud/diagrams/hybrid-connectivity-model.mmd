@@ -1,0 +1,44 @@
+---
+title: Hybrid connectivity - VMware DC to AWS and Azure
+---
+flowchart LR
+  subgraph dc["Primary data center (VMware vSphere + NSX)"]
+    vms["VMware workloads<br/>vSphere clusters"]
+    fw{{"Perimeter firewalls (HA pair)"}}
+    core["Core routers<br/>BGP AS 65010"]
+    dns["AD-integrated DNS<br/>conditional forwarders"]
+  end
+  subgraph colo["Carrier-neutral colocation (2 metros)"]
+    edge1["Edge router metro A<br/>cross-connects"]
+    edge2["Edge router metro B<br/>cross-connects"]
+  end
+  subgraph aws["AWS eu-west-1 - Network account"]
+    dxgw["Direct Connect gateway<br/>2 x dedicated, 2 locations"]
+    tgw["Transit Gateway<br/>inspection VPC attached"]
+    r53["Route 53 Resolver endpoints"]
+  end
+  subgraph azure["Azure West Europe - Connectivity subscription"]
+    ergw["ExpressRoute gateway<br/>2 circuits, 2 peering locations"]
+    afw{{"Azure Firewall"}}
+    dpr["DNS Private Resolver"]
+  end
+  vms -->|"App traffic"| fw
+  fw -->|"Inspected"| core
+  core -->|"Dark fiber / MPLS"| edge1
+  core -->|"Diverse path"| edge2
+  edge1 -->|"DX private VIF, BGP, MACsec"| dxgw
+  edge2 -->|"DX private VIF, BGP, MACsec"| dxgw
+  edge1 -->|"ER private peering, BGP"| ergw
+  edge2 -->|"ER private peering, BGP"| ergw
+  dxgw -->|"Transit association"| tgw
+  ergw -->|"UDR to firewall"| afw
+  dns -->|"Forward aws.example.internal"| r53
+  dns -->|"Forward privatelink zones"| dpr
+  classDef external fill:#F3F5F8,stroke:#6B7280,stroke-dasharray:4 3
+  classDef database fill:#E8F4F8,stroke:#1F2A44
+  classDef firewall fill:#FDECEC,stroke:#D64545
+  class fw,afw firewall
+  style dc fill:none,stroke:#D64545,stroke-dasharray:6 4
+  style colo fill:none,stroke:#6B7280,stroke-dasharray:6 4
+  style aws fill:none,stroke:#1F2A44,stroke-dasharray:6 4
+  style azure fill:none,stroke:#1F2A44,stroke-dasharray:6 4

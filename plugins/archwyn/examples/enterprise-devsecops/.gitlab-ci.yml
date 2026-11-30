@@ -1,0 +1,106 @@
+# EXAMPLE - GitLab CI pipeline for a containerized service deployed by GitOps (Argo CD).
+# Stages: test -> scan -> build/sign -> deploy (GitOps promotion by merge request to the env repo).
+# Before use: replace image tags with digests you have verified, set the GitLab project/env repo
+# paths, and configure the CI/CD variables named below as protected + masked.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+stages: [test, scan, build, deploy]
+
+variables:
+  IMAGE: $CI_REGISTRY_IMAGE/payments-api
+  TRIVY_IMAGE: aquasec/trivy:0.58.1          # pin; verify current release and digest
+  SEMGREP_IMAGE: semgrep/semgrep:1.100.0     # pin; verify current release and digest
+  CHECKOV_IMAGE: bridgecrew/checkov:3.2.350  # pin; verify current release and digest
+
+unit-tests:
+  stage: test
+  image: python:3.12.8-slim
+  script:
+    - pip install --no-cache-dir -r app/requirements.txt -r app/requirements-dev.txt
+    - pytest -q app/tests --junitxml=report.xml
+  artifacts:
+    reports:
+      junit: report.xml
+
+secret-scan:
+  stage: scan
+  image: zricethezav/gitleaks:v8.21.2       # pin; verify
+  script:
+    - gitleaks detect --source . --redact --exit-code 1
+
+sast:
+  stage: scan
+  image: $SEMGREP_IMAGE
+  script:
+    - semgrep scan --config auto --error --sarif --output semgrep.sarif app/
+  artifacts:
+    paths: [semgrep.sarif]
+    when: always
+
+iac-scan:
+  stage: scan
+  image: $CHECKOV_IMAGE
+  script:
+    - checkov -d gitops/ -d policies/ --framework kubernetes --quiet --compact
+
+dependency-scan:
+  stage: scan
+  image: $TRIVY_IMAGE
+  script:
+    - trivy fs --scanners vuln,license --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed app/
+
+policy-test:
+  stage: scan
+  image: openpolicyagent/conftest:v0.56.0   # pin; verify
+  script:
+    - conftest test gitops/ --policy policies/conftest
+
+build-sign:
+  stage: build
+  image: docker:27.4.1
+  services: [docker:27.4.1-dind]
+  id_tokens:
+    SIGSTORE_ID_TOKEN:
+      aud: sigstore
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker build -t "$IMAGE:$CI_COMMIT_SHORT_SHA" app/
+    - docker push "$IMAGE:$CI_COMMIT_SHORT_SHA"
+    - DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE:$CI_COMMIT_SHORT_SHA")
+    - echo "DIGEST=$DIGEST" >> build.env
+    # Scan the pushed image, generate SBOM, sign keylessly (cosign installed in a pinned helper image in real use)
+    - docker run --rm "$TRIVY_IMAGE" image --severity CRITICAL --exit-code 1 --ignore-unfixed "$DIGEST"
+    - docker run --rm "$TRIVY_IMAGE" image --format cyclonedx --output /dev/stdout "$DIGEST" > sbom.cdx.json
+    - cosign sign --yes "$DIGEST"
+    - cosign attest --yes --predicate sbom.cdx.json --type cyclonedx "$DIGEST"
+  artifacts:
+    reports:
+      dotenv: build.env
+    paths: [sbom.cdx.json]
+
+promote-dev:
+  stage: deploy
+  image: alpine/git:2.47.1
+  needs: [build-sign]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  environment: dev
+  script:
+    # Open a merge request to the environment repo bumping the image digest; Argo CD syncs after merge.
+    - ./ci/promote.sh dev "$DIGEST"
+
+promote-prod:
+  stage: deploy
+  image: alpine/git:2.47.1
+  needs: [promote-dev]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+  environment: production
+  script:
+    - ./ci/promote.sh prod "$DIGEST"

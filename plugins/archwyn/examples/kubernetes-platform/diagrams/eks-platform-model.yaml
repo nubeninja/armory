@@ -1,0 +1,34 @@
+# EXAMPLE diagram model: multi-team EKS platform
+title: EKS multi-team platform - production cluster
+direction: LR
+groups:
+  - {id: acct, label: "AWS account: platform-prod", kind: account}
+  - {id: vpc, label: "VPC (3 AZ, private subnets)", parent: acct, kind: network}
+  - {id: eks, label: "EKS cluster prod-eu1", parent: vpc, kind: cluster}
+  - {id: sys, label: "Namespace: platform-system", parent: eks, kind: generic}
+  - {id: gw, label: "Namespace: gateway-system", parent: eks, kind: generic}
+  - {id: pay, label: "Namespace: payments (restricted PSA)", parent: eks, kind: trust}
+  - {id: ord, label: "Namespace: orders (restricted PSA)", parent: eks, kind: trust}
+nodes:
+  - {id: dev, label: "Developers", kind: person}
+  - {id: git, label: "GitOps repo", tech: "env overlays", kind: external}
+  - {id: alb, label: "ALB via Gateway API", tech: "AWS Load Balancer Controller", group: vpc}
+  - {id: argocd, label: "Argo CD", tech: "ApplicationSets per team", group: sys}
+  - {id: kyv, label: "Kyverno", tech: "admission policies", group: sys}
+  - {id: karp, label: "Karpenter", tech: "NodePools", group: sys}
+  - {id: gwp, label: "Gateway + HTTPRoutes", group: gw}
+  - {id: payapi, label: "payments-api", tech: "Deployment x3", group: pay}
+  - {id: ordapi, label: "orders-api", tech: "Deployment x3", group: ord}
+  - {id: rds, label: "Aurora PostgreSQL", tech: "per team, Pod Identity auth", kind: database, group: vpc}
+  - {id: obs, label: "AMP + Managed Grafana", tech: "OTel collectors", kind: external}
+edges:
+  - {from: dev, to: git, label: "Pull request"}
+  - {from: argocd, to: git, label: "Pull desired state"}
+  - {from: argocd, to: payapi, label: "Sync manifests"}
+  - {from: kyv, to: payapi, label: "Admit only signed, compliant pods"}
+  - {from: alb, to: gwp, label: "HTTPS"}
+  - {from: gwp, to: payapi, label: "HTTPRoute /payments"}
+  - {from: gwp, to: ordapi, label: "HTTPRoute /orders"}
+  - {from: payapi, to: rds, label: "TLS 5432"}
+  - {from: karp, to: payapi, label: "Provision nodes for pending pods"}
+  - {from: payapi, to: obs, label: "Metrics, traces", style: async}

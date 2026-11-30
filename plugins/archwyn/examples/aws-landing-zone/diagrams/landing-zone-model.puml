@@ -1,0 +1,45 @@
+@startuml
+title AWS landing zone - organization, network and security
+left to right direction
+skinparam shadowing false
+skinparam rectangle<<boundary>> {
+  BorderStyle dashed
+  BackgroundColor transparent
+}
+rectangle "Corporate network (on-prem)" as corp <<boundary>> {
+  rectangle "Corporate IdP\nSAML + SCIM" as idp <<external>>
+  rectangle "Data center routers\nBGP" as dc <<external>>
+}
+rectangle "AWS Organization (Control Tower, home region eu-west-1)" as org <<boundary>> {
+  rectangle "Management account" as mgmt_ou <<boundary>> {
+    rectangle "IAM Identity Center\npermission sets" as idc
+    rectangle "SCP and RCP guardrails\nAWS Organizations" as scp
+  }
+  rectangle "Security OU" as sec_ou <<boundary>> {
+    storage "Log Archive\nOrg CloudTrail + Config to S3 (Object Lock)" as logarc
+    rectangle "Security Tooling\nSecurity Hub, GuardDuty, Inspector" as sectool
+  }
+  rectangle "Infrastructure OU" as infra_ou <<boundary>> {
+    rectangle "Network account" as net_acct <<boundary>> {
+      rectangle "Direct Connect gateway\n2 locations + VPN backup" as dx
+      rectangle "Transit Gateway\nroute tables: prod, nonprod, shared, inspection" as tgw
+      rectangle "Inspection VPC\nAWS Network Firewall" as fw <<firewall>>
+      rectangle "Central egress\nNAT gateways" as egress
+    }
+  }
+  rectangle "Workloads OU" as wl_ou <<boundary>> {
+    rectangle "Prod workload account" as prod_acct <<boundary>> {
+      rectangle "Workload VPC\n3 AZ, private subnets" as app
+    }
+  }
+}
+idp --> idc : SSO federation
+dc --> dx : Private VIF / BGP
+dx --> tgw : Transit association
+app --> tgw : TGW attachment
+tgw --> fw : Inspect east-west and egress
+fw --> egress : Allowed internet egress
+app ..> logarc : CloudTrail, Config, flow logs
+app ..> sectool : Findings
+scp --> app : Preventive guardrails
+@enduml

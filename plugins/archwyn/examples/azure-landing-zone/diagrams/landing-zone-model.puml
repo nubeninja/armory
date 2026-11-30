@@ -1,0 +1,41 @@
+@startuml
+title Azure landing zone - hub-spoke
+left to right direction
+skinparam shadowing false
+skinparam rectangle<<boundary>> {
+  BorderStyle dashed
+  BackgroundColor transparent
+}
+rectangle "Entra ID\nConditional Access, PIM" as entra <<external>>
+rectangle "On-premises" as onprem <<boundary>> {
+  actor "Employees" as users
+  rectangle "Edge routers\nBGP" as dcr <<external>>
+}
+rectangle "Entra tenant / management groups" as tenant <<boundary>> {
+  rectangle "Connectivity subscription" as conn <<boundary>> {
+    rectangle "Hub VNet 10.100.0.0/22" as hub <<boundary>> {
+      rectangle "ExpressRoute gateway\nzone-redundant" as er
+      rectangle "Azure Firewall Premium\nforced tunneling via UDR" as afw <<firewall>>
+      rectangle "DNS Private Resolver\ninbound/outbound" as dnsr
+      rectangle "Azure Bastion" as bastion
+    }
+  }
+  rectangle "Management subscription" as mgmt <<boundary>> {
+    storage "Log Analytics + Sentinel" as law
+  }
+  rectangle "Corp landing zone subscription" as corp <<boundary>> {
+    rectangle "Spoke VNet 10.101.0.0/22" as spoke <<boundary>> {
+      rectangle "App Service (VNet integrated)\nprivate endpoint" as app
+      database "Azure SQL Database\nprivate endpoint" as sql
+    }
+  }
+}
+dcr --> er : ExpressRoute private peering
+er --> afw : Inspect on-prem to spokes
+afw --> app : VNet peering + UDR
+app --> sql : TDS 1433 over private endpoint
+users --> entra : Sign-in (MFA)
+app --> dnsr : privatelink zone resolution
+app ..> law : Diagnostic settings (policy-enforced)
+bastion --> app : Admin access (no public RDP/SSH)
+@enduml

@@ -1,0 +1,28 @@
+# EXAMPLE diagram model: Google Cloud enterprise foundation
+title: Google Cloud foundation - hierarchy, Shared VPC and central security
+direction: LR
+groups:
+  - {id: org, label: "Organization example.com", kind: account}
+  - {id: fsec, label: "Folder: security", parent: org, kind: generic}
+  - {id: fnet, label: "Folder: network", parent: org, kind: generic}
+  - {id: host, label: "Shared VPC host project (prod)", parent: fnet, kind: account}
+  - {id: fprod, label: "Folder: production", parent: org, kind: generic}
+  - {id: svc, label: "Service project: orders-prod", parent: fprod, kind: account}
+  - {id: vpcsc, label: "VPC Service Controls perimeter", parent: fprod, kind: trust}
+nodes:
+  - {id: idp, label: "Corporate IdP", tech: "SAML / Workforce Identity Federation", kind: external}
+  - {id: logproj, label: "Central logging project", tech: "aggregated org sink, log buckets", kind: storage, group: fsec}
+  - {id: scc, label: "Security Command Center", tech: "org-level", group: fsec}
+  - {id: vpc, label: "Shared VPC", tech: "regional subnets, Cloud NGFW policies", group: host}
+  - {id: nat, label: "Cloud NAT + Cloud Router", group: host}
+  - {id: ic, label: "Cloud Interconnect / HA VPN", tech: "to on-prem", group: host}
+  - {id: run, label: "Cloud Run service", tech: "Direct VPC egress", group: svc}
+  - {id: bq, label: "BigQuery dataset", tech: "CMEK", kind: database, group: vpcsc}
+edges:
+  - {from: idp, to: scc, label: "Admin SSO (groups)"}
+  - {from: run, to: vpc, label: "Uses host subnets"}
+  - {from: vpc, to: nat, label: "Internet egress"}
+  - {from: vpc, to: ic, label: "BGP routes to on-prem"}
+  - {from: run, to: bq, label: "Queries via Private Google Access"}
+  - {from: run, to: logproj, label: "Logs via org sink", style: async}
+  - {from: bq, to: scc, label: "Findings", style: async}

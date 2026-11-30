@@ -1,0 +1,41 @@
+@startuml
+title Hybrid connectivity - VMware DC to AWS and Azure
+left to right direction
+skinparam shadowing false
+skinparam rectangle<<boundary>> {
+  BorderStyle dashed
+  BackgroundColor transparent
+}
+rectangle "Primary data center (VMware vSphere + NSX)" as dc <<boundary>> {
+  rectangle "VMware workloads\nvSphere clusters" as vms
+  rectangle "Perimeter firewalls (HA pair)" as fw <<firewall>>
+  rectangle "Core routers\nBGP AS 65010" as core
+  rectangle "AD-integrated DNS\nconditional forwarders" as dns
+}
+rectangle "Carrier-neutral colocation (2 metros)" as colo <<boundary>> {
+  rectangle "Edge router metro A\ncross-connects" as edge1
+  rectangle "Edge router metro B\ncross-connects" as edge2
+}
+rectangle "AWS eu-west-1 - Network account" as aws <<boundary>> {
+  rectangle "Direct Connect gateway\n2 x dedicated, 2 locations" as dxgw
+  rectangle "Transit Gateway\ninspection VPC attached" as tgw
+  rectangle "Route 53 Resolver endpoints" as r53
+}
+rectangle "Azure West Europe - Connectivity subscription" as azure <<boundary>> {
+  rectangle "ExpressRoute gateway\n2 circuits, 2 peering locations" as ergw
+  rectangle "Azure Firewall" as afw <<firewall>>
+  rectangle "DNS Private Resolver" as dpr
+}
+vms --> fw : App traffic
+fw --> core : Inspected
+core --> edge1 : Dark fiber / MPLS
+core --> edge2 : Diverse path
+edge1 --> dxgw : DX private VIF, BGP, MACsec
+edge2 --> dxgw : DX private VIF, BGP, MACsec
+edge1 --> ergw : ER private peering, BGP
+edge2 --> ergw : ER private peering, BGP
+dxgw --> tgw : Transit association
+ergw --> afw : UDR to firewall
+dns --> r53 : Forward aws.example.internal
+dns --> dpr : Forward privatelink zones
+@enduml
