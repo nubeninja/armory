@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: datacenter-to-aws-migration
+expected_outcome: |
+  7 Rs disposition, discovery, waves with pilot, data migration, cutover/rollback, timeline ranges, licensing risk, business case method.

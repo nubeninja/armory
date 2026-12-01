@@ -1,0 +1,31 @@
+# EXAMPLE diagram model: secure CI/CD with GitLab, Terraform, Kubernetes and GitOps
+title: DevSecOps platform - GitLab CI, Terraform, GitOps to Kubernetes
+direction: LR
+groups:
+  - {id: gitlab, label: "GitLab (self-managed or SaaS)", kind: trust}
+  - {id: ci, label: "Ephemeral CI runners (isolated, no standing cloud creds)", parent: gitlab, kind: generic}
+  - {id: cloud, label: "Cloud account: platform-prod", kind: account}
+  - {id: k8s, label: "Kubernetes cluster", parent: cloud, kind: cluster}
+nodes:
+  - {id: dev, label: "Developer", kind: person}
+  - {id: repo, label: "App repo", tech: "protected main, CODEOWNERS", group: gitlab}
+  - {id: envrepo, label: "Env config repo", tech: "Kustomize overlays", group: gitlab}
+  - {id: scans, label: "Scans", tech: "gitleaks, Semgrep, Trivy, Checkov, Conftest", group: ci}
+  - {id: build, label: "Build, SBOM, sign", tech: "Docker, Trivy, Cosign keyless", group: ci}
+  - {id: tf, label: "Terraform plan/apply", tech: "OIDC to cloud role", group: ci}
+  - {id: reg, label: "Container registry", tech: "signed images + SBOM attestations", kind: storage, group: gitlab}
+  - {id: argo, label: "Argo CD", tech: "pull-based sync", group: k8s}
+  - {id: kyv, label: "Kyverno", tech: "verify signatures at admission", group: k8s}
+  - {id: app, label: "payments-api", tech: "namespaced workload", group: k8s}
+  - {id: vault, label: "Secrets Manager / Vault", tech: "External Secrets Operator", kind: external}
+edges:
+  - {from: dev, to: repo, label: "Merge request"}
+  - {from: repo, to: scans, label: "Pipeline on MR"}
+  - {from: scans, to: build, label: "Gate: no critical findings"}
+  - {from: build, to: reg, label: "Push digest + attestations"}
+  - {from: build, to: envrepo, label: "MR: bump image digest"}
+  - {from: tf, to: argo, label: "Provision cluster + add-ons"}
+  - {from: argo, to: envrepo, label: "Pull desired state"}
+  - {from: argo, to: app, label: "Sync"}
+  - {from: kyv, to: app, label: "Admit if signed"}
+  - {from: app, to: vault, label: "Fetch secrets at runtime"}

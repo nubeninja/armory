@@ -1,0 +1,84 @@
+# EXAMPLE - tenant namespace baseline for team "payments" in a shared EKS cluster.
+# Applied by the platform team via GitOps (Argo CD ApplicationSet per team).
+# Before use: adjust quotas from observed usage; map the RBAC group to your IdP group.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: payments
+  labels:
+    app.kubernetes.io/managed-by: argocd
+    team: payments
+    cost-center: cc-1234
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/warn: restricted
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: payments-quota
+  namespace: payments
+spec:
+  hard:
+    requests.cpu: "40"
+    requests.memory: 80Gi
+    limits.memory: 120Gi
+    pods: "200"
+    services.loadbalancers: "0"   # ingress only via the shared Gateway
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: payments-defaults
+  namespace: payments
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 100m
+        memory: 128Mi
+      default:
+        memory: 512Mi
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: payments
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress", "Egress"]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns-egress
+  namespace: payments
+spec:
+  podSelector: {}
+  policyTypes: ["Egress"]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: payments-developers
+  namespace: payments
+subjects:
+  - kind: Group
+    name: payments-developers   # mapped from the IdP via EKS access entries
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: edit
+  apiGroup: rbac.authorization.k8s.io

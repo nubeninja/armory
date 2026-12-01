@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: hybrid-vmware-connectivity
+expected_outcome: |
+  Resilient Direct Connect and ExpressRoute with VPN backup, BGP, DNS forwarding, non-overlapping IPs, encryption, failure scenarios, challenges cloud-to-cloud need.

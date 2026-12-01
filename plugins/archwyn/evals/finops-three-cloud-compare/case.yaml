@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: finops-three-cloud-compare
+expected_outcome: |
+  Equivalent service mapping, cost model structure with formulas, verified-or-unverified price status, official calculators, discounts, exclusions, sensitivity; no invented prices.
