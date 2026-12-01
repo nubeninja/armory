@@ -1,0 +1,44 @@
+@startuml
+title EKS multi-team platform - production cluster
+left to right direction
+skinparam shadowing false
+skinparam rectangle<<boundary>> {
+  BorderStyle dashed
+  BackgroundColor transparent
+}
+actor "Developers" as dev
+rectangle "GitOps repo\nenv overlays" as git <<external>>
+rectangle "AMP + Managed Grafana\nOTel collectors" as obs <<external>>
+rectangle "AWS account: platform-prod" as acct <<boundary>> {
+  rectangle "VPC (3 AZ, private subnets)" as vpc <<boundary>> {
+    rectangle "ALB via Gateway API\nAWS Load Balancer Controller" as alb
+    database "Aurora PostgreSQL\nper team, Pod Identity auth" as rds
+    rectangle "EKS cluster prod-eu1" as eks <<boundary>> {
+      rectangle "Namespace: platform-system" as sys <<boundary>> {
+        rectangle "Argo CD\nApplicationSets per team" as argocd
+        rectangle "Kyverno\nadmission policies" as kyv
+        rectangle "Karpenter\nNodePools" as karp
+      }
+      rectangle "Namespace: gateway-system" as gw <<boundary>> {
+        rectangle "Gateway + HTTPRoutes" as gwp
+      }
+      rectangle "Namespace: payments (restricted PSA)" as pay <<boundary>> {
+        rectangle "payments-api\nDeployment x3" as payapi
+      }
+      rectangle "Namespace: orders (restricted PSA)" as ord <<boundary>> {
+        rectangle "orders-api\nDeployment x3" as ordapi
+      }
+    }
+  }
+}
+dev --> git : Pull request
+argocd --> git : Pull desired state
+argocd --> payapi : Sync manifests
+kyv --> payapi : Admit only signed, compliant pods
+alb --> gwp : HTTPS
+gwp --> payapi : HTTPRoute /payments
+gwp --> ordapi : HTTPRoute /orders
+payapi --> rds : TLS 5432
+karp --> payapi : Provision nodes for pending pods
+payapi ..> obs : Metrics, traces
+@enduml

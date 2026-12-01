@@ -1,0 +1,22 @@
+{
+  "name": "archwyn",
+  "version": "1.0.0",
+  "description": "Your principal cloud and enterprise architect. Skill for AWS, Azure, GCP, hybrid, multi-cloud and Kubernetes design, review, migration, FinOps, IaC, documents and editable PowerPoint decks.",
+  "author": {
+    "name": "Parth Mewada",
+    "url": "https://github.com/nubeninja"
+  },
+  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/archwyn",
+  "repository": "https://github.com/nubeninja/armory",
+  "license": "Apache-2.0",
+  "keywords": [
+    "architecture",
+    "cloud",
+    "aws",
+    "azure",
+    "gcp",
+    "kubernetes",
+    "finops",
+    "skill"
+  ]
+}

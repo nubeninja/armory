@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: executive-pptx-proposal
+expected_outcome: |
+  A real .pptx produced via python-pptx with action titles, exec summary, architecture slide, decisions, cost slide without fabricated prices, roadmap, risks, next steps.

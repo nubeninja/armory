@@ -1,0 +1,31 @@
+# EXAMPLE diagram model: Azure landing zone with hub-spoke networking
+title: Azure landing zone - hub-spoke
+direction: LR
+groups:
+  - {id: onprem, label: "On-premises", kind: trust}
+  - {id: tenant, label: "Entra tenant / management groups", kind: account}
+  - {id: conn, label: "Connectivity subscription", parent: tenant, kind: account}
+  - {id: hub, label: "Hub VNet 10.100.0.0/22", parent: conn, kind: network}
+  - {id: mgmt, label: "Management subscription", parent: tenant, kind: account}
+  - {id: corp, label: "Corp landing zone subscription", parent: tenant, kind: account}
+  - {id: spoke, label: "Spoke VNet 10.101.0.0/22", parent: corp, kind: network}
+nodes:
+  - {id: users, label: "Employees", kind: person, group: onprem}
+  - {id: dcr, label: "Edge routers", tech: "BGP", kind: external, group: onprem}
+  - {id: er, label: "ExpressRoute gateway", tech: "zone-redundant", group: hub}
+  - {id: afw, label: "Azure Firewall Premium", tech: "forced tunneling via UDR", kind: firewall, group: hub}
+  - {id: dnsr, label: "DNS Private Resolver", tech: "inbound/outbound", group: hub}
+  - {id: bastion, label: "Azure Bastion", group: hub}
+  - {id: law, label: "Log Analytics + Sentinel", kind: storage, group: mgmt}
+  - {id: app, label: "App Service (VNet integrated)", tech: "private endpoint", group: spoke}
+  - {id: sql, label: "Azure SQL Database", tech: "private endpoint", kind: database, group: spoke}
+  - {id: entra, label: "Entra ID", tech: "Conditional Access, PIM", kind: external}
+edges:
+  - {from: dcr, to: er, label: "ExpressRoute private peering"}
+  - {from: er, to: afw, label: "Inspect on-prem to spokes"}
+  - {from: afw, to: app, label: "VNet peering + UDR"}
+  - {from: app, to: sql, label: "TDS 1433 over private endpoint"}
+  - {from: users, to: entra, label: "Sign-in (MFA)"}
+  - {from: app, to: dnsr, label: "privatelink zone resolution"}
+  - {from: app, to: law, label: "Diagnostic settings (policy-enforced)", style: async}
+  - {from: bastion, to: app, label: "Admin access (no public RDP/SSH)"}

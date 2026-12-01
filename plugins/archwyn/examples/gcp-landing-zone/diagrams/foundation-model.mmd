@@ -1,0 +1,45 @@
+---
+title: Google Cloud foundation - hierarchy, Shared VPC and central security
+---
+flowchart LR
+  idp[/"Corporate IdP<br/>SAML / Workforce Identity Federation"/]
+  subgraph org["Organization example.com"]
+    subgraph fsec["Folder: security"]
+      logproj[("Central logging project<br/>aggregated org sink, log buckets")]
+      scc["Security Command Center<br/>org-level"]
+    end
+    subgraph fnet["Folder: network"]
+      subgraph host["Shared VPC host project (prod)"]
+        vpc["Shared VPC<br/>regional subnets, Cloud NGFW policies"]
+        nat["Cloud NAT + Cloud Router"]
+        ic["Cloud Interconnect / HA VPN<br/>to on-prem"]
+      end
+    end
+    subgraph fprod["Folder: production"]
+      subgraph svc["Service project: orders-prod"]
+        run["Cloud Run service<br/>Direct VPC egress"]
+      end
+      subgraph vpcsc["VPC Service Controls perimeter"]
+        bq[("BigQuery dataset<br/>CMEK")]
+      end
+    end
+  end
+  idp -->|"Admin SSO (groups)"| scc
+  run -->|"Uses host subnets"| vpc
+  vpc -->|"Internet egress"| nat
+  vpc -->|"BGP routes to on-prem"| ic
+  run -->|"Queries via Private Google Access"| bq
+  run -.->|"Logs via org sink"| logproj
+  bq -.->|"Findings"| scc
+  classDef external fill:#F3F5F8,stroke:#6B7280,stroke-dasharray:4 3
+  classDef database fill:#E8F4F8,stroke:#1F2A44
+  classDef firewall fill:#FDECEC,stroke:#D64545
+  class idp external
+  class bq database
+  style org fill:none,stroke:#1F2A44,stroke-dasharray:6 4
+  style fsec fill:none,stroke:#6B7280,stroke-dasharray:6 4
+  style fnet fill:none,stroke:#6B7280,stroke-dasharray:6 4
+  style host fill:none,stroke:#1F2A44,stroke-dasharray:6 4
+  style fprod fill:none,stroke:#6B7280,stroke-dasharray:6 4
+  style svc fill:none,stroke:#1F2A44,stroke-dasharray:6 4
+  style vpcsc fill:none,stroke:#D64545,stroke-dasharray:6 4

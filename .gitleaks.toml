@@ -1,0 +1,8 @@
+# Extends the default gitleaks rules. archwyn's tests/fixtures/bad holds deliberately
+# insecure files (fake passwords) that its validators must flag; they are not real secrets.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "archwyn validator fixtures"
+paths = ['''plugins/archwyn/tests/fixtures/bad/''']
