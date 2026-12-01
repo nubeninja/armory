@@ -152,6 +152,16 @@ Limits: the overlap check estimates label sizes from text length, and it does no
 - Optional: the draw.io desktop CLI for rendering and export. macOS: install draw.io desktop. Linux or Windows: install from https://github.com/jgraph/drawio-desktop/releases and put `drawio` on PATH; headless Linux needs `xvfb-run`. Without it, archsmith still writes the file, checks the XML, and gives a web preview link.
 - Optional: a draw.io MCP server, so the agent can look up shape names.
 
+## Network and data
+
+archsmith reads files in your repository and writes `.drawio` files. It does not read live AWS accounts or credentials, and it has no telemetry.
+
+- `preview_url.py` prints a link to https://app.diagrams.net. It only prints the link; it opens it in your browser only when you pass `--open`. The diagram is compressed into the URL fragment (after `#`), which your browser does not send to a server. Anyone you share the link with can read the diagram.
+- `render.sh` runs the local draw.io desktop CLI. It makes no network calls of its own.
+- `validate.py` and `tf_summary.py` read local files only.
+- `npx archsmith install` copies the skill into your tool's skills folder. It makes no network calls and runs no install scripts.
+- The plugin does not set up hooks or MCP servers, and it does not change Claude's permission settings.
+
 ## Limits
 
 - archsmith never deletes files without asking, and it never runs `git add`, `git commit` or `git push`.
@@ -160,7 +170,7 @@ Limits: the overlap check estimates label sizes from text length, and it does no
 
 ## Security and releases
 
-See [SECURITY.md](SECURITY.md) to report a vulnerability and [docs/RELEASING.md](docs/RELEASING.md) for how releases are built and published.
+See [SECURITY.md](https://github.com/nubeninja/armory/blob/main/SECURITY.md) to report a vulnerability and [docs/RELEASING.md](docs/RELEASING.md) for how releases are built and published.
 
 ## License
 
