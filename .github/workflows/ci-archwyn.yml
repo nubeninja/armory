@@ -1,0 +1,38 @@
+name: CI archwyn
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "plugins/archwyn/**"
+      - ".claude-plugin/**"
+      - ".github/workflows/ci-archwyn.yml"
+  pull_request:
+    paths:
+      - "plugins/archwyn/**"
+      - ".claude-plugin/**"
+      - ".github/workflows/ci-archwyn.yml"
+permissions: {}
+concurrency:
+  group: ci-archwyn-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: Tests (Python 3.12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: plugins/archwyn
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install script dependencies
+        run: pip install -r requirements.txt
+      - name: Skill structure and script tests
+        run: python -m unittest discover -s tests -v

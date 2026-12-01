@@ -1,11 +1,19 @@
-name: CI
+name: CI archsmith
 on:
   push:
     branches: [main, develop]
+    paths:
+      - "plugins/archsmith/**"
+      - ".claude-plugin/**"
+      - ".github/workflows/ci-archsmith.yml"
   pull_request:
+    paths:
+      - "plugins/archsmith/**"
+      - ".claude-plugin/**"
+      - ".github/workflows/ci-archsmith.yml"
 permissions: {}
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-archsmith-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   test:
@@ -14,6 +22,9 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+    defaults:
+      run:
+        working-directory: plugins/archsmith
     strategy:
       matrix:
         node: ["20", "22", "24"]

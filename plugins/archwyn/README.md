@@ -120,13 +120,12 @@ archwyn/
 
 **Claude Code plugin marketplace (recommended).** Same flow as archsmith:
 ```
-/plugin marketplace add nubeninja/archwyn
-/plugin install archwyn@nubeninja
+/plugin marketplace add nubeninja/armory
+/plugin install archwyn@armory
 ```
-Then install the companion skill that draws the draw.io diagrams:
+Then install the companion skill that draws the draw.io diagrams (same marketplace):
 ```
-/plugin marketplace add nubeninja/archsmith
-/plugin install archsmith@nubeninja
+/plugin install archsmith@armory
 ```
 Then run `/archwyn:setup` once: it checks Python, the script packages, archsmith and the optional tools, and offers to install what is missing. The commands `/archwyn:design`, `/archwyn:review`, `/archwyn:deck` and `/archwyn:diagram` become available, and the skill also triggers on its own when you describe cloud architecture work. For the scripts, install the Python dependencies once: `pip install -r requirements.txt` (use the plugin's folder, or copy `requirements.txt` next to your project).
 

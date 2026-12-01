@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nubeninja/archsmith/actions/workflows/ci.yml"><img src="https://github.com/nubeninja/archsmith/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  <a href="https://github.com/nubeninja/archsmith/actions/workflows/security.yml"><img src="https://github.com/nubeninja/archsmith/actions/workflows/security.yml/badge.svg" alt="Security checks status"></a>
+  <a href="https://github.com/nubeninja/armory/actions/workflows/ci-archsmith.yml"><img src="https://github.com/nubeninja/armory/actions/workflows/ci-archsmith.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/nubeninja/armory/actions/workflows/security.yml"><img src="https://github.com/nubeninja/armory/actions/workflows/security.yml/badge.svg" alt="Security checks status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
 </p>
 
@@ -30,8 +30,8 @@ It reads Terraform, CloudFormation, CDK, Helm values and workflow files, and it 
 Run these commands in Claude Code:
 
 ```
-/plugin marketplace add nubeninja/archsmith
-/plugin install archsmith@nubeninja
+/plugin marketplace add nubeninja/armory
+/plugin install archsmith@armory
 ```
 
 Then open the repository you want to draw and run:

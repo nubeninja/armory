@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please use GitHub's private reporting: **Security > Report a vulnerability** on https://github.com/nubeninja/archsmith. Do not open a public issue. Expect a first reply within 5 working days.
+Please use GitHub's private reporting: **Security > Report a vulnerability** on https://github.com/nubeninja/armory. Do not open a public issue. Expect a first reply within 5 working days.
 
 ## Supported versions
 

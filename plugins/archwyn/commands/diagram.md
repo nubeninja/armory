@@ -7,4 +7,4 @@ Follow the diagrams section of the archwyn skill. For a draw.io file, an AWS ref
 
 Request: $ARGUMENTS
 
-If archsmith is not installed, tell the user how to install it (`/plugin marketplace add nubeninja/archsmith`, then `/plugin install archsmith@nubeninja`) and fall back to Mermaid.
+If archsmith is not installed, tell the user how to install it (`/plugin marketplace add nubeninja/armory`, then `/plugin install archsmith@armory`) and fall back to Mermaid.

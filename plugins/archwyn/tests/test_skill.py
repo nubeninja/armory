@@ -212,11 +212,13 @@ class TestEvals(unittest.TestCase):
 
 
 class PluginPackagingTests(unittest.TestCase):
-    """The repo installs as a Claude Code plugin from the marketplace, like archsmith."""
+    """The plugin installs from the armory marketplace at the repo root."""
 
     def setUp(self):
         self.plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-        self.market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+        market = json.loads((ROOT.parent.parent / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+        self.entry = next((p for p in market["plugins"] if p["name"] == "archwyn"), None)
+        self.assertIsNotNone(self.entry, "archwyn missing from the armory marketplace.json")
         self.skill = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
 
     def test_versions_match(self):
@@ -224,15 +226,13 @@ class PluginPackagingTests(unittest.TestCase):
         self.assertIsNotNone(meta, "SKILL.md metadata needs a version")
         versions = {
             "plugin.json": self.plugin["version"],
-            "marketplace.json": self.market["plugins"][0]["version"],
+            "marketplace.json": self.entry["version"],
             "SKILL.md": meta.group(1),
         }
         self.assertEqual(len(set(versions.values())), 1, versions)
 
-    def test_marketplace_points_at_repo_root(self):
-        entry = self.market["plugins"][0]
-        self.assertEqual(entry["name"], "archwyn")
-        self.assertEqual(entry["source"], "./")
+    def test_marketplace_points_at_plugin_folder(self):
+        self.assertEqual(self.entry["source"], "./plugins/archwyn")
         self.assertEqual(self.plugin["name"], "archwyn")
 
     def test_skill_folder_matches_name(self):

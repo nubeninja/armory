@@ -49,6 +49,7 @@ jobs:
         with:
           scan-type: fs
           scanners: vuln,secret,misconfig
+          skip-dirs: plugins/archwyn/tests/fixtures   # deliberately insecure files the archwyn validators must flag
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: "1"

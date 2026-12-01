@@ -156,7 +156,7 @@ workspace "Orders" {
 
 ## 8. draw.io (via archsmith)
 
-Use the **archsmith** skill for draw.io output (`/archsmith:diagram`). It reads Terraform, CloudFormation, CDK, Helm values and workflow files, builds overview tabs with layers and optional 1920x1080 slide tabs using official AWS shapes, validates the file and writes `.drawio`. Install: `/plugin marketplace add nubeninja/archsmith`, then `/plugin install archsmith@nubeninja`.
+Use the **archsmith** skill for draw.io output (`/archsmith:diagram`). It reads Terraform, CloudFormation, CDK, Helm values and workflow files, builds overview tabs with layers and optional 1920x1080 slide tabs using official AWS shapes, validates the file and writes `.drawio`. Install: `/plugin marketplace add nubeninja/armory`, then `/plugin install archsmith@armory`.
 
 Hand off to archsmith with: the diagram purpose and audience, the scope (architecture, network, EKS, security, CI/CD), the output folder, and any decisions that are not visible in the code. Do not hand-write draw.io XML.
 

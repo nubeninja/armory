@@ -6,8 +6,8 @@
     "name": "Parth Mewada",
     "url": "https://github.com/nubeninja"
   },
-  "homepage": "https://github.com/nubeninja/archsmith",
-  "repository": "https://github.com/nubeninja/archsmith",
+  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/archsmith",
+  "repository": "https://github.com/nubeninja/armory",
   "license": "Apache-2.0",
   "keywords": [
     "drawio",

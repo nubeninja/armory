@@ -1,0 +1,43 @@
+{
+  "name": "armory",
+  "owner": {
+    "name": "Parth Mewada",
+    "url": "https://github.com/nubeninja"
+  },
+  "metadata": {
+    "description": "Nubeninja Armory: Claude skills for cloud architecture, diagrams, DevOps, platform and security work."
+  },
+  "plugins": [
+    {
+      "name": "archsmith",
+      "source": "./plugins/archsmith",
+      "description": "Skill that reads your Terraform, Helm values and workflows, then builds draw.io diagrams with official AWS shapes. Overview tabs with layers, plus slide tabs for presenting.",
+      "version": "0.2.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "drawio",
+        "aws",
+        "architecture-diagram",
+        "terraform",
+        "skill"
+      ]
+    },
+    {
+      "name": "archwyn",
+      "source": "./plugins/archwyn",
+      "description": "Your principal cloud and enterprise architect. Skill for AWS, Azure, GCP, hybrid, multi-cloud and Kubernetes design, review, migration, FinOps, IaC, documents and editable PowerPoint decks.",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "architecture",
+        "cloud",
+        "aws",
+        "azure",
+        "gcp",
+        "kubernetes",
+        "finops",
+        "skill"
+      ]
+    }
+  ]
+}

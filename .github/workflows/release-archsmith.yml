@@ -1,8 +1,8 @@
-name: Release
-# Push a tag like v0.2.0 to publish to npm. Needs the "npm" environment (add required reviewers).
+name: Release archsmith
+# Push a tag like archsmith-v0.2.0 to publish archsmith to npm. Needs the "npm" environment (add required reviewers).
 on:
   push:
-    tags: ["v*.*.*"]
+    tags: ["archsmith-v*.*.*"]
 permissions: {}
 jobs:
   verify:
@@ -11,6 +11,9 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+    defaults:
+      run:
+        working-directory: plugins/archsmith
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,6 +38,9 @@ jobs:
     permissions:
       contents: write   # create the GitHub release
       id-token: write   # npm trusted publishing (OIDC) and provenance
+    defaults:
+      run:
+        working-directory: plugins/archsmith
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
