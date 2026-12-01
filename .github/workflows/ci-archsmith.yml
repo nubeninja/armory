@@ -50,7 +50,7 @@ jobs:
         run: shellcheck skills/archsmith/scripts/*.sh
       - name: JSON manifests parse
         run: |
-          for f in package.json .claude-plugin/plugin.json .claude-plugin/marketplace.json; do
+          for f in package.json .claude-plugin/plugin.json ../../.claude-plugin/marketplace.json; do
             python -m json.tool "$f" >/dev/null
           done
       - name: Package contents (dry run)

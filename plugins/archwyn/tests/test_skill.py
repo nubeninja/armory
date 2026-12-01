@@ -58,7 +58,8 @@ class TestSkillStructure(unittest.TestCase):
     def test_referenced_files_exist(self):
         for ref in set(re.findall(r"`((?:references|templates|scripts)/[\w./-]+)`", self.skill)):
             self.assertTrue((SKILL_DIR / ref).exists(), f"SKILL.md references missing file {ref}")
-        for name in set(re.findall(r"`([a-z-]+\.md)`", self.skill)):
+        runtime_files = {"project-context.md"}  # written by the skill in the user's project, not shipped
+        for name in set(re.findall(r"`([a-z-]+\.md)`", self.skill)) - runtime_files:
             if (SKILL_DIR / "templates" / name).exists() or (SKILL_DIR / "references" / name).exists():
                 continue
             self.fail(f"SKILL.md routes to {name}, which is in neither references/ nor templates/")
@@ -195,7 +196,8 @@ class TestArtifacts(unittest.TestCase):
 
 class TestEvals(unittest.TestCase):
     def test_eval_cases_well_formed(self):
-        cases = [p for p in (ROOT / "evals").iterdir() if p.is_dir()]
+        # evals/results/ holds `claude plugin eval` run reports, not cases
+        cases = [p for p in (ROOT / "evals").iterdir() if p.is_dir() and p.name != "results"]
         self.assertGreaterEqual(len(cases), 10)
         for c in cases:
             self.assertRegex(c.name, r"^[a-z][a-z0-9-]*$")
