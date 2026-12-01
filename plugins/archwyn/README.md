@@ -1,8 +1,33 @@
-# Archwyn
+<p align="center">
+  <img src="assets/logo.svg" alt="Archwyn: your principal cloud and enterprise architect" width="460">
+</p>
 
-**Your principal cloud & enterprise architect.** Archwyn (pronounced *AHRK-win*) is a Claude Agent Skill that turns Claude into a senior cloud and enterprise architecture consultant for AWS, Azure, Google Cloud, hybrid, multi-cloud, on-premises, private cloud, edge and Kubernetes.
+<p align="center">
+  <b>Your principal cloud &amp; enterprise architect.</b><br>
+  A Claude Code plugin and Agent Skill for AWS, Azure, Google Cloud, hybrid, multi-cloud, on-prem and Kubernetes consulting.
+</p>
 
-It doesn't just answer questions. It runs consulting engagements: discovery, current-state assessment, target architecture, validation, implementation planning, IaC and pipelines, documentation, and executive PowerPoint decks. Along the way it challenges assumptions, shows trade-offs, labels what is verified versus assumed, and never invents prices.
+<p align="center">
+  <img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3730A3">
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-0D9488">
+  <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-1E1B4B">
+</p>
+
+<p align="center">
+  <a href="#installation">Install</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#usage-examples">Usage</a> ·
+  <a href="#archwyn-vs-plain-claude">vs plain Claude</a> ·
+  <a href="#sample-outputs">Samples</a>
+</p>
+
+---
+
+Archwyn (pronounced *AHRK-win*) turns Claude into a senior architecture consultant. It does not just answer questions. It runs the engagement: discovery, current-state assessment, target architecture, validation, implementation planning, IaC and pipelines, documentation and executive PowerPoint decks. Along the way it challenges assumptions, shows trade-offs, labels what is verified versus assumed, and never invents prices.
+
+![Engagement workflow](assets/diagrams/engagement-workflow.svg)
+
+----
 
 ## Why Archwyn
 
@@ -50,6 +75,7 @@ archwyn/
 ├── .claude-plugin/
 │   ├── plugin.json                 # plugin manifest (Claude Code)
 │   └── marketplace.json            # marketplace entry, same pattern as archsmith
+├── assets/                         # logo and draw.io diagrams (.drawio source + .svg)
 ├── commands/                       # /archwyn:setup  /archwyn:design  /archwyn:review  /archwyn:deck  /archwyn:diagram
 ├── skills/archwyn/
 │   ├── SKILL.md                    # Lead consultant: behaviour, workflow, routing, standards
@@ -82,22 +108,12 @@ archwyn/
 
 ## How it works
 
-```mermaid
-flowchart LR
-  user([User request]) -->|"description match"| skill["SKILL.md<br/>lead consultant"]
-  skill -->|"routing table"| refs["references/*.md<br/>specialists"]
-  skill -->|"deliverable skeletons"| tpl["templates/*.md"]
-  skill -->|"generate and validate"| scripts["scripts/*.py"]
-  skill -->|"draw.io diagrams"| smith["archsmith skill<br/>(companion plugin)"]
-  refs -->|"consolidated recommendation"| out["Documents, diagrams,<br/>IaC, PPTX"]
-  tpl -->|"structure"| out
-  scripts -->|"files"| out
-  smith -->|".drawio files"| out
-```
+![How Archwyn works](assets/diagrams/how-it-works.svg)
 
 - **Progressive disclosure.** Only the name and description are always loaded. `SKILL.md` (about 170 lines) loads when the skill triggers. Specialist files load only for the domains a request touches, so a Kubernetes question doesn't pull in FinOps.
 - **Lead consultant + specialists.** `SKILL.md` detects every domain involved, reads the matching references, and merges them into one recommendation, resolving conflicts between specialists explicitly.
 - **Consulting behaviour.** It asks decision-changing questions before designing, challenges unjustified complexity (multi-cloud, Kubernetes, active-active), uses a fixed decision format (recommendation, alternatives, cost/ops/security implications, revisit trigger), and labels facts as Verified / Estimated / Assumed.
+- **Token-lean by design.** Quick, Standard and Full depth modes (Standard by default), long output goes to files with a short chat summary, one to two references loaded per request, and decisions kept in a short `project-context.md` so follow-up turns do not re-derive them.
 - **Honesty guardrails.** It never states prices, limits or API features from memory. It verifies against official sources when web access exists, otherwise it gives formulas and placeholders. Code is labelled `EXAMPLE`, `PROTOTYPE` or `PRODUCTION-READY`.
 
 ## Installation
