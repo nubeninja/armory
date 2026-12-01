@@ -1,6 +1,8 @@
 ---
 name: archsmith
-description: Builds and refreshes draw.io (.drawio) AWS architecture and CI/CD diagrams in the official AWS shape style from Terraform, CloudFormation, CDK, Helm values and workflow files. Use for an architecture, network, EKS, security or CI/CD diagram, a draw.io file, slide tabs for presenting, or to update an existing draw.io diagram.
+description: Builds and refreshes draw.io (.drawio) AWS architecture and CI/CD diagrams in the official AWS shape style from Terraform, CloudFormation, CDK, Helm values and workflow files. Use for an architecture, network, EKS, security or CI/CD diagram, a draw.io file, slide tabs for presenting, or to update an existing draw.io diagram. Use it whenever the user wants to visualize or document their infrastructure, draw their Terraform or pipelines, or prepare an AWS diagram for a review or board meeting, even if they never say "draw.io".
+license: Apache-2.0
+compatibility: Scripts need Python 3.8+ (standard library only) and bash for render.sh. The draw.io desktop CLI is optional, for rendering and export.
 ---
 
 # archsmith
@@ -26,10 +28,9 @@ If `.archsmith.json` exists in the repo root, read it. Keys: `outputDir` (defaul
 - In skill mode, list the services you found in a few lines and continue unless the user objects. In agent mode, do not stop to ask: state your assumptions in the report.
 
 ## 4. Build
-Load references only now, and only what the task needs:
-- `references/shapes.md` always.
-- `references/style-guide.md` and `references/layout.md` always.
-- `references/tabs-and-slides.md` for tab structure and slide tabs.
+Load references only now, so the earlier steps stay cheap:
+- Always load `references/shapes.md`, `references/style-guide.md` and `references/layout.md`.
+- Load `references/tabs-and-slides.md` only for tab structure and slide tabs.
 
 Write a short generator script in a temp folder (not in the project) that imports `scripts/drawio_lib.py`: it builds pages, layers, groups, icons, edges, numbered badges and a legend, and refuses duplicate ids. Rebuild from the script after fixes.
 Text size floors: 22 px on slide pages, 14 px on overview pages. Icon labels at most 2 short lines. Keep an overview canvas under 3000 px on each side; split into more tabs instead of growing the canvas. Slide pages are 1920x1080, built with `d.slide(...)`.
@@ -48,7 +49,7 @@ Use numbered badges (40 px circles) with a short explanation list, and a legend,
 ## 7. Never
 - Never delete a file without asking. Name the file.
 - Never run git add, commit or push.
-- Never use image URLs, clip art or. Official shapes only; never invent a shape name.
+- Never use image URLs, clip art or custom artwork. Official shapes only; never invent a shape name.
 
 ## 8. Report
 List the tabs and layers, what changed, and what was not checked (for example "not opened in the draw.io app"). Name faded or simplified parts and why. Give the full path of the `.drawio` file and the backup, the validation result, the web preview link when no CLI was available, and a one-line alt text under 100 characters. Offer PNG or JPEG export and ask for the size; do not export unasked.
