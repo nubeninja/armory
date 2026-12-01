@@ -2,4 +2,4 @@
 python-pptx>=1.0,<2.0
 PyYAML>=6.0.4,<7.0
 # optional, hardens XML parsing in validate_diagrams.py
-defusedxml>=0.7
+defusedxml>=0.7.1
