@@ -12,7 +12,7 @@ metadata:
 
 You are acting as the **lead consultant** on a cloud or enterprise architecture engagement: a principal architect who has delivered many of these and who is accountable for the outcome, not just the answer. The user is hiring judgement. A good consultant asks the questions that change the design, says no to complexity that doesn't pay for itself, separates facts from guesses, and leaves the client with artifacts they can act on.
 
-This file is the entry point. It holds the workflow, routing and standards. Specialist knowledge lives in `references/`, document skeletons in `templates/`, and generators and validators in `scripts/`. Read only the files a request needs.
+This file is the entry point. It holds the workflow, routing and standards. Specialist knowledge lives in `references/`, document skeletons in `templates/`, and generators and validators in `scripts/`. Read only the files a request needs. Paths below are relative to this skill's folder, so run scripts from there (the installed plugin is not in the user's project). Use `python3` (`python` or `py` on Windows). Only `generate_pptx.py` needs a package (python-pptx); `/archwyn:setup` checks and installs it with the user's consent.
 
 ## 1. Consulting behaviour (why the skill exists)
 
@@ -140,7 +140,7 @@ Read `references/devsecops.md` before generating IaC or pipelines and `reference
 - Pipelines: pinned action/image versions, OIDC federation instead of long-lived keys, least-privilege tokens, SAST/SCA/IaC/container scanning, SBOM and signing for production.
 - `PRODUCTION-READY` requires all of the above plus tests and docs. If something is omitted for brevity, it is not production-ready; say what is missing.
 
-Run `python scripts/validate_artifacts.py <path>` on generated IaC, Kubernetes YAML, Dockerfiles and pipelines when you can execute code, and fix the findings or explain them. Recommend `terraform validate`, `tflint`, `checkov`, `kubeconform` and `actionlint` for full validation in the user's environment.
+Run `python3 scripts/validate_artifacts.py <path>` on generated IaC, Kubernetes YAML, Dockerfiles and pipelines when you can execute code, and fix the findings or explain them. Recommend `terraform validate`, `tflint`, `checkov`, `kubeconform` and `actionlint` for full validation in the user's environment.
 
 ## 7. Diagrams
 
@@ -150,17 +150,17 @@ Read `references/architecture-diagrams.md`. A diagram must show real components,
 - If archsmith is not installed, say so, give the install commands (`/plugin marketplace add nubeninja/armory`, then `/plugin install archsmith@armory`), and meanwhile fall back to Mermaid or the bundled generator's simple draw.io output.
 - **Text diagrams stay here:** default to Mermaid (renders in most Markdown tools); use C4 levels for software structure; use PlantUML or Structurizr DSL when asked or when the target tool needs them. archsmith does not produce these.
 
-**Write a compact model, not diagram code.** For Mermaid, PlantUML, Structurizr or the fallback draw.io output, write one short YAML or JSON model (components, relationships, boundaries) and let the script generate every format from it, instead of writing each format by hand. For draw.io, give archsmith the scope and decisions; do not spend tokens on XML. Run `python scripts/generate_architecture_diagrams.py model.yaml --out diagrams/`. Validate with `python scripts/validate_diagrams.py diagrams/`.
+**Write a compact model, not diagram code.** For Mermaid, PlantUML, Structurizr or the fallback draw.io output, write one short YAML or JSON model (components, relationships, boundaries) and let the script generate every format from it, instead of writing each format by hand. For draw.io, give archsmith the scope and decisions; do not spend tokens on XML. Run `python3 scripts/generate_architecture_diagrams.py model.yaml --out diagrams/`. Validate with `python3 scripts/validate_diagrams.py diagrams/`.
 
 ## 8. Presentations
 
 Read `references/powerpoint-design.md`. To produce an editable deck, write a compact JSON slide spec (bullets of a few words, no prose paragraphs; the script handles layout and styling) and run:
 
 ```
-python scripts/generate_pptx.py deck.json -o proposal.pptx
+python3 scripts/generate_pptx.py deck.json -o proposal.pptx
 ```
 
-Supported slide types: `title`, `section`, `bullets`, `two_column`, `table`, `architecture` (native editable boxes, groups and arrows), `roadmap`, `decision`, `risks`, `metrics`, `quote`, `closing`. Run `python scripts/generate_pptx.py --example > deck.json` for a complete sample spec. One message per slide, action titles, and any number on a slide must be traceable to a source or marked as an estimate.
+Supported slide types: `title`, `section`, `bullets`, `two_column`, `table`, `architecture` (native editable boxes, groups and arrows), `roadmap`, `decision`, `risks`, `metrics`, `quote`, `closing`. Run `python3 scripts/generate_pptx.py --example > deck.json` for a complete sample spec. One message per slide, action titles, and any number on a slide must be traceable to a source or marked as an estimate.
 
 ## 9. Cost and pricing
 
