@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 160" width="560" height="160" role="img" aria-label="Archwyn logo">
+  <title>Archwyn</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="12">
+    <path d="M20 140V80a60 60 0 0 1 120 0v60" stroke="#818cf8"/>
+    <path d="M44 140V82a36 36 0 0 1 72 0v58" stroke="#2dd4bf"/>
+    <path d="M68 140V84a12 12 0 0 1 24 0v56" stroke="#818cf8"/>
+  </g>
+  <text x="170" y="96" font-family="Inter,Helvetica,Arial,sans-serif" font-size="64" font-weight="700" fill="#e0e7ff">Archwyn</text>
+  <text x="172" y="128" font-family="Inter,Helvetica,Arial,sans-serif" font-size="19" fill="#2dd4bf">Your principal cloud &amp; enterprise architect</text>
+</svg>

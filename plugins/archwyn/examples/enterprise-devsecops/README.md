@@ -38,3 +38,47 @@ Runner compromise (mitigate: ephemeral runners, no privileged Docker where possi
 Pipeline templates and scanning 3 to 5 weeks; signing + admission 2 to 4 weeks (audit mode first); GitOps migration per team 1 to 2 weeks each.
 
 Diagram: [`diagrams/devsecops-model.yaml`](diagrams/devsecops-model.yaml).
+
+```mermaid
+---
+title: DevSecOps platform - GitLab CI, Terraform, GitOps to Kubernetes
+---
+flowchart LR
+  dev(["Developer"])
+  vault[/"Secrets Manager / Vault<br/>External Secrets Operator"/]
+  subgraph gitlab["GitLab (self-managed or SaaS)"]
+    repo["App repo<br/>protected main, CODEOWNERS"]
+    envrepo["Env config repo<br/>Kustomize overlays"]
+    reg[("Container registry<br/>signed images + SBOM attestations")]
+    subgraph ci["Ephemeral CI runners (isolated, no standing cloud creds)"]
+      scans["Scans<br/>gitleaks, Semgrep, Trivy, Checkov, Conftest"]
+      build["Build, SBOM, sign<br/>Docker, Trivy, Cosign keyless"]
+      tf["Terraform plan/apply<br/>OIDC to cloud role"]
+    end
+  end
+  subgraph cloud["Cloud account: platform-prod"]
+    subgraph k8s["Kubernetes cluster"]
+      argo["Argo CD<br/>pull-based sync"]
+      kyv["Kyverno<br/>verify signatures at admission"]
+      app["payments-api<br/>namespaced workload"]
+    end
+  end
+  dev -->|"Merge request"| repo
+  repo -->|"Pipeline on MR"| scans
+  scans -->|"Gate: no critical findings"| build
+  build -->|"Push digest + attestations"| reg
+  build -->|"MR: bump image digest"| envrepo
+  tf -->|"Provision cluster + add-ons"| argo
+  argo -->|"Pull desired state"| envrepo
+  argo -->|"Sync"| app
+  kyv -->|"Admit if signed"| app
+  app -->|"Fetch secrets at runtime"| vault
+  classDef external fill:#F3F5F8,stroke:#6B7280,stroke-dasharray:4 3
+  classDef database fill:#E8F4F8,stroke:#1F2A44
+  classDef firewall fill:#FDECEC,stroke:#D64545
+  class vault external
+  style gitlab fill:none,stroke:#D64545,stroke-dasharray:6 4
+  style ci fill:none,stroke:#6B7280,stroke-dasharray:6 4
+  style cloud fill:none,stroke:#1F2A44,stroke-dasharray:6 4
+  style k8s fill:none,stroke:#7C3AED,stroke-dasharray:6 4
+```

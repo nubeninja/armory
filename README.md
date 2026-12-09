@@ -44,6 +44,14 @@ archwyn hands draw.io diagrams to archsmith, so the two work best installed toge
 
 ## Bundles
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/how-it-fits-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/how-it-fits-light.svg">
+    <img src="docs/images/how-it-fits-light.svg" alt="How armory fits together: the marketplace offers bundles (all-pack, architect-pack, devops-pack; sre, qa and security packs planned). Each bundle installs skill plugins, and each plugin adds slash commands." width="880">
+  </picture>
+</p>
+
 A bundle installs a group of skill plugins for one role in a single command. It has no skills of its own: it depends on the member plugins, so their commands keep their names (`/archwyn:design`, `/archsmith:diagram`).
 
 ```
