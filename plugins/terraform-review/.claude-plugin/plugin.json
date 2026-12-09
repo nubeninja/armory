@@ -1,0 +1,20 @@
+{
+  "name": "terraform-review",
+  "version": "0.1.0",
+  "description": "Reviews Terraform and OpenTofu code and plans before they are applied: blast radius, destroys and replacements, state safety, IAM and network exposure, secrets, version pinning and module design.",
+  "author": {
+    "name": "Parth Mewada",
+    "url": "https://github.com/nubeninja"
+  },
+  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/terraform-review",
+  "repository": "https://github.com/nubeninja/armory",
+  "license": "Apache-2.0",
+  "keywords": [
+    "terraform",
+    "opentofu",
+    "iac",
+    "review",
+    "devops",
+    "skill"
+  ]
+}

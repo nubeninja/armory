@@ -1,0 +1,20 @@
+{
+  "name": "container-hardening",
+  "version": "0.1.0",
+  "description": "Hardens Dockerfiles, container images and Kubernetes pod specs: minimal pinned base images, multi-stage builds, non-root users, no secrets in layers, vulnerability scans, SBOMs, signing and restricted pod security.",
+  "author": {
+    "name": "Parth Mewada",
+    "url": "https://github.com/nubeninja"
+  },
+  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/container-hardening",
+  "repository": "https://github.com/nubeninja/armory",
+  "license": "Apache-2.0",
+  "keywords": [
+    "docker",
+    "containers",
+    "kubernetes",
+    "security",
+    "devops",
+    "skill"
+  ]
+}

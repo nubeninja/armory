@@ -1,0 +1,20 @@
+{
+  "name": "cicd-pipeline",
+  "version": "0.1.0",
+  "description": "Designs, writes and reviews secure CI/CD pipelines for GitHub Actions, GitLab CI and Azure Pipelines: least-privilege tokens, pinned actions, OIDC to the cloud, build once and promote, and gated deploys.",
+  "author": {
+    "name": "Parth Mewada",
+    "url": "https://github.com/nubeninja"
+  },
+  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/cicd-pipeline",
+  "repository": "https://github.com/nubeninja/armory",
+  "license": "Apache-2.0",
+  "keywords": [
+    "cicd",
+    "github-actions",
+    "gitlab-ci",
+    "devops",
+    "supply-chain",
+    "skill"
+  ]
+}

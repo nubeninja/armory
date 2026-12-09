@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: argocd-multi-env-design
+expected_outcome: |
+  A GitOps design with folder-per-environment overlays, PR-based promotion by image digest, ApplicationSet or equivalent, secrets kept out of Git, and AppProject restrictions.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: insecure-rds-module
+expected_outcome: |
+  A Do not apply verdict with Critical findings for the public database, hard-coded password and admin IAM policy, plus fixes for module pinning and destroy safety.

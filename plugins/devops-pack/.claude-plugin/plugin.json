@@ -1,0 +1,26 @@
+{
+  "name": "devops-pack",
+  "version": "0.1.0",
+  "description": "DevOps bundle: installs cicd-pipeline, terraform-review, gitops and container-hardening together.",
+  "author": {
+    "name": "Parth Mewada",
+    "url": "https://github.com/nubeninja"
+  },
+  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/devops-pack",
+  "repository": "https://github.com/nubeninja/armory",
+  "license": "Apache-2.0",
+  "keywords": [
+    "bundle",
+    "devops",
+    "cicd",
+    "terraform",
+    "gitops",
+    "containers"
+  ],
+  "dependencies": [
+    "cicd-pipeline",
+    "terraform-review",
+    "gitops",
+    "container-hardening"
+  ]
+}
