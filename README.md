@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/hero-light.svg">
+    <img src="docs/images/hero-light.svg" alt="armory: Claude skills for the whole platform team, from architect to DevOps, SRE, QA and security, in one Claude Code plugin marketplace" width="880">
+  </picture>
+</p>
+
 # Nubeninja Armory
 
 Claude skills for cloud architecture, diagrams, DevOps, SRE, QA and security work, in one Claude Code plugin marketplace. Install one skill, a role bundle, or everything.
