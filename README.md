@@ -13,8 +13,9 @@ Add the marketplace once in Claude Code:
 Then install what you need:
 
 ```
-/plugin install archwyn@armory      # one skill plugin
-/plugin install archsmith@armory
+/plugin install archwyn@armory          # one skill plugin
+/plugin install architect-pack@armory   # a role bundle (archwyn + archsmith)
+/plugin install all-pack@armory         # everything
 ```
 
 Browse everything with `/plugin` and open the **armory** marketplace. Update with `/plugin marketplace update armory`.
@@ -30,17 +31,22 @@ archwyn hands draw.io diagrams to archsmith, so the two work best installed toge
 
 ## Bundles
 
-Bundles install a group of skills for one role in a single command. They are planned next and will appear here as they ship:
+A bundle installs a group of skill plugins for one role in a single command. It has no skills of its own: it depends on the member plugins, so their commands keep their names (`/archwyn:design`, `/archsmith:diagram`).
 
-| Bundle | Skills | Status |
+```
+/plugin install architect-pack@armory
+```
+
+| Bundle | Installs | Status |
 |---|---|---|
-| `architect-pack` | archwyn, archsmith | Planned |
+| **architect-pack** | archwyn, archsmith | Available |
+| **all-pack** | Every skill plugin in the armory | Available |
 | `devops-pack` | CI/CD, Terraform review, GitOps, container hardening | Planned |
 | `sre-pack` | Incident review, runbooks, SLO design, observability checks | Planned |
 | `qa-pack` | Test planning, test authoring, end-to-end and API contract tests | Planned |
 | `security-pack` | Secure code review, dependency audit, IaC security scan | Planned |
 
-Until then, install the plugins in a bundle one by one.
+Uninstalling a bundle leaves its members installed; `claude plugin prune` removes members nothing else needs.
 
 ## Slash commands
 
@@ -67,6 +73,7 @@ You can also just describe the task; skills load on their own when a request mat
 ```
 .claude-plugin/marketplace.json   # the only marketplace file: one entry per plugin
 plugins/<name>/                   # each plugin is self-contained
+plugins/<role>-pack/              # bundles: plugin.json with "dependencies" only
   .claude-plugin/plugin.json      # manifest; version matches the marketplace entry
   README.md                       # plugin docs
   skills/<skill>/SKILL.md         # the skill Claude loads

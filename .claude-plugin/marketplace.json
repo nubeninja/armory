@@ -38,6 +38,29 @@
         "finops",
         "skill"
       ]
+    },
+    {
+      "name": "architect-pack",
+      "source": "./plugins/architect-pack",
+      "description": "Architect bundle: installs archwyn (cloud and enterprise architecture) and archsmith (draw.io AWS diagrams) together.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "bundle",
+        "architecture",
+        "cloud",
+        "drawio"
+      ]
+    },
+    {
+      "name": "all-pack",
+      "source": "./plugins/all-pack",
+      "description": "Everything in the armory: installs every skill plugin in one go.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "bundle"
+      ]
     }
   ]
 }

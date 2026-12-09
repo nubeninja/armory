@@ -7,6 +7,7 @@ Armory is a Claude Code plugin marketplace (monorepo). Each plugin lives in `plu
 - `.claude-plugin/marketplace.json` at the root is the only marketplace file. Plugins must not ship their own `marketplace.json`.
 - Each marketplace entry has `"source": "./plugins/<name>"`, and its `version` matches `plugins/<name>/.claude-plugin/plugin.json` (archsmith also matches `package.json`; archwyn also matches `SKILL.md` metadata). Plugin tests enforce this.
 - Every `plugins/<name>/skills/<skill>/` has a `README.md` (template in `templates/skill/`), and every skill and command is listed in the root README's command table. `scripts/check_repo.py` enforces this in `validate.yml`.
+- Bundles are `plugins/<role>-pack/` with only `plugin.json` (`dependencies` on skill plugins) and a README. `all-pack` must depend on every skill plugin. Skills carry `metadata.role` and `metadata.lifecycle`; the checker enforces both.
 - CI is per plugin: `.github/workflows/ci-<name>.yml`, path-filtered to `plugins/<name>/**`. `security.yml` covers the whole repo.
 - archsmith publishes to npm from tags named `archsmith-vX.Y.Z` (see `plugins/archsmith/docs/RELEASING.md`).
 

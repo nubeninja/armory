@@ -6,6 +6,8 @@ compatibility: Works with no dependencies for advisory output. scripts/ need Pyt
 metadata:
   version: "1.0.0"
   author: "Parth Mewada"
+  role: architect
+  lifecycle: plan
 ---
 
 # Archwyn: your principal cloud & enterprise architect
