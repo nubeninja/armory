@@ -75,6 +75,7 @@ plugins/<name>/                   # each plugin is self-contained
 templates/skill/                  # README and SKILL.md templates for new skills
 scripts/check_repo.py             # repo checks run in CI
 .github/workflows/                # validate.yml, ci-<name>.yml per plugin, security.yml
+.github/tools/                    # lockfile-pinned CLI tools for CI (claude plugin validate)
 ```
 
 ## Moving from the old repos
