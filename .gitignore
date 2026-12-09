@@ -1,0 +1,22 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Generated eval runs (claude plugin eval). Keep results out of git; attach
+# a summary to the PR or tests/RESULTS.md instead.
+plugins/*/evals/results/
+
+# Local diagram backups written by archsmith
+*.drawio.bak
