@@ -40,6 +40,66 @@
       ]
     },
     {
+      "name": "cicd-pipeline",
+      "source": "./plugins/cicd-pipeline",
+      "description": "Designs, writes and reviews secure CI/CD pipelines for GitHub Actions, GitLab CI and Azure Pipelines: least-privilege tokens, pinned actions, OIDC to the cloud, build once and promote, and gated deploys.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "cicd",
+        "github-actions",
+        "gitlab-ci",
+        "devops",
+        "supply-chain",
+        "skill"
+      ]
+    },
+    {
+      "name": "terraform-review",
+      "source": "./plugins/terraform-review",
+      "description": "Reviews Terraform and OpenTofu code and plans before they are applied: blast radius, destroys and replacements, state safety, IAM and network exposure, secrets, version pinning and module design.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "terraform",
+        "opentofu",
+        "iac",
+        "review",
+        "devops",
+        "skill"
+      ]
+    },
+    {
+      "name": "gitops",
+      "source": "./plugins/gitops",
+      "description": "Designs, sets up and debugs GitOps delivery to Kubernetes with Argo CD or Flux: repo layout, environment promotion, sync policy, secrets, multi-cluster, and a structured way to find why an app is not syncing.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "gitops",
+        "argocd",
+        "flux",
+        "kubernetes",
+        "devops",
+        "skill"
+      ]
+    },
+    {
+      "name": "container-hardening",
+      "source": "./plugins/container-hardening",
+      "description": "Hardens Dockerfiles, container images and Kubernetes pod specs: minimal pinned base images, multi-stage builds, non-root users, no secrets in layers, vulnerability scans, SBOMs, signing and restricted pod security.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "docker",
+        "containers",
+        "kubernetes",
+        "security",
+        "devops",
+        "skill"
+      ]
+    },
+    {
       "name": "architect-pack",
       "source": "./plugins/architect-pack",
       "description": "Architect bundle: installs archwyn (cloud and enterprise architecture) and archsmith (draw.io AWS diagrams) together.",
@@ -53,10 +113,25 @@
       ]
     },
     {
+      "name": "devops-pack",
+      "source": "./plugins/devops-pack",
+      "description": "DevOps bundle: installs cicd-pipeline, terraform-review, gitops and container-hardening together.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "bundle",
+        "devops",
+        "cicd",
+        "terraform",
+        "gitops",
+        "containers"
+      ]
+    },
+    {
       "name": "all-pack",
       "source": "./plugins/all-pack",
       "description": "Everything in the armory: installs every skill plugin in one go.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "license": "Apache-2.0",
       "keywords": [
         "bundle"

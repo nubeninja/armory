@@ -1,0 +1,20 @@
+{
+  "name": "gitops",
+  "version": "0.1.0",
+  "description": "Designs, sets up and debugs GitOps delivery to Kubernetes with Argo CD or Flux: repo layout, environment promotion, sync policy, secrets, multi-cluster, and a structured way to find why an app is not syncing.",
+  "author": {
+    "name": "Parth Mewada",
+    "url": "https://github.com/nubeninja"
+  },
+  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/gitops",
+  "repository": "https://github.com/nubeninja/armory",
+  "license": "Apache-2.0",
+  "keywords": [
+    "gitops",
+    "argocd",
+    "flux",
+    "kubernetes",
+    "devops",
+    "skill"
+  ]
+}

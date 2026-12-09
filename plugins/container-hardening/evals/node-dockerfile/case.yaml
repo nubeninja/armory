@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: node-dockerfile
+expected_outcome: |
+  A hardened multi-stage Dockerfile with a pinned slim or distroless base, non-root user, BuildKit secret for the npm token, no baked-in API key, lockfile install, exec-form CMD and scan commands.

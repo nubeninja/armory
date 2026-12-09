@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: github-actions-aws-deploy
+expected_outcome: |
+  A GitHub Actions workflow with least-privilege permissions, SHA-pinned actions, OIDC to AWS, a production environment gate and one build promoted by digest.
