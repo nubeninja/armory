@@ -2,7 +2,7 @@
 """Generate README diagrams in light and dark variants.
 
 - docs/images/how-it-fits-{light,dark}.svg  (root README)
-- plugins/<skill>/skills/<skill>/assets/flow-{light,dark}.svg  (DevOps skill READMEs)
+- plugins/<skill>/docs/images/flow-{light,dark}.svg  (DevOps plugin READMEs)
 
 Shares the palette and motion style of make_hero.py. Run:
 python3 docs/images/make_diagrams.py
@@ -223,8 +223,8 @@ def main():
         out.write_text(fits(c) + "\n", encoding="utf-8")
         print("wrote", out.relative_to(ROOT))
         for skill, spec in FLOWS.items():
-            d = ROOT / "plugins" / skill / "skills" / skill / "assets"
-            d.mkdir(exist_ok=True)
+            d = ROOT / "plugins" / skill / "docs" / "images"
+            d.mkdir(parents=True, exist_ok=True)
             out = d / f"flow-{theme}.svg"
             out.write_text(flow(c, **spec) + "\n", encoding="utf-8")
             print("wrote", out.relative_to(ROOT))
