@@ -1,8 +1,8 @@
 # Nubeninja Armory
 
-Claude skills for cloud architecture, diagrams, DevOps, platform and security work, in one plugin marketplace.
+Claude skills for cloud architecture, diagrams, DevOps, SRE, QA and security work, in one Claude Code plugin marketplace. Install one skill, a role bundle, or everything.
 
-## Install
+## Quick start
 
 Add the marketplace once in Claude Code:
 
@@ -10,23 +10,72 @@ Add the marketplace once in Claude Code:
 /plugin marketplace add nubeninja/armory
 ```
 
-Then install the plugins you want:
+Then install what you need:
 
 ```
-/plugin install archwyn@armory
+/plugin install archwyn@armory      # one skill plugin
 /plugin install archsmith@armory
 ```
 
-## What's in the armory
+Browse everything with `/plugin` and open the **armory** marketplace. Update with `/plugin marketplace update armory`.
 
-| Plugin | What it does | Docs |
-|---|---|---|
-| **archwyn** | Principal cloud and enterprise architect. Design, review, migration, FinOps, IaC, documents and editable PowerPoint decks for AWS, Azure, GCP, hybrid and Kubernetes. | [plugins/archwyn](plugins/archwyn) |
-| **archsmith** | Reads your Terraform, Helm values and workflows, then builds draw.io diagrams with official AWS shapes, with overview and slide tabs. | [plugins/archsmith](plugins/archsmith) |
+## Catalogue
+
+| Plugin | Role | What it does | Docs |
+|---|---|---|---|
+| **archwyn** | Architect | Principal cloud and enterprise architect. Design, review, migration, FinOps, IaC, documents and editable PowerPoint decks for AWS, Azure, GCP, hybrid and Kubernetes. | [plugin](plugins/archwyn) · [skill](plugins/archwyn/skills/archwyn/README.md) |
+| **archsmith** | Architect, DevOps | Reads your Terraform, Helm values and workflows, then builds draw.io diagrams with official AWS shapes, with overview and slide tabs. | [plugin](plugins/archsmith) · [skill](plugins/archsmith/skills/archsmith/README.md) |
 
 archwyn hands draw.io diagrams to archsmith, so the two work best installed together.
 
-More plugins are planned for DevOps, platform engineering and security.
+## Bundles
+
+Bundles install a group of skills for one role in a single command. They are planned next and will appear here as they ship:
+
+| Bundle | Skills | Status |
+|---|---|---|
+| `architect-pack` | archwyn, archsmith | Planned |
+| `devops-pack` | CI/CD, Terraform review, GitOps, container hardening | Planned |
+| `sre-pack` | Incident review, runbooks, SLO design, observability checks | Planned |
+| `qa-pack` | Test planning, test authoring, end-to-end and API contract tests | Planned |
+| `security-pack` | Secure code review, dependency audit, IaC security scan | Planned |
+
+Until then, install the plugins in a bundle one by one.
+
+## Slash commands
+
+Every skill is also a slash command (`/<plugin>:<skill>`), and plugins add focused commands. Commands take free-text arguments after the name.
+
+| Command | Plugin | Arguments | What it does |
+|---|---|---|---|
+| `/archwyn:archwyn` | archwyn | free text | Run the archwyn skill directly |
+| `/archwyn:setup` | archwyn | `[check\|install-deps]` | Check Python packages, the archsmith companion and optional tools |
+| `/archwyn:design` | archwyn | `[what to design]` | Design an architecture: discovery, options, one recommendation |
+| `/archwyn:review` | archwyn | `[path or description]` | Review an architecture, diagram or IaC and give a prioritised roadmap |
+| `/archwyn:deck` | archwyn | `[audience and topic] [output file]` | Build an editable executive PowerPoint deck |
+| `/archwyn:diagram` | archwyn | `[what to draw] [output path]` | Draw a diagram (draw.io through archsmith, or Mermaid) |
+| `/archsmith:archsmith` | archsmith | free text | Run the archsmith skill directly |
+| `/archsmith:setup` | archsmith | `[mode=skill\|agent] [dir=diagram] [slides=true\|false]` | Choose skill or agent mode, output folder and slides |
+| `/archsmith:diagram` | archsmith | `[what to draw] [output path]` | Build a draw.io diagram from the repo's IaC |
+| `/archsmith:refresh` | archsmith | `[path to .drawio]` | Update a diagram to match the IaC, keeping hand-made cells |
+| `/archsmith:slides` | archsmith | `[path to .drawio] [topics]` | Add 1920x1080 slide tabs, one topic per tab |
+
+You can also just describe the task; skills load on their own when a request matches.
+
+## Repo layout
+
+```
+.claude-plugin/marketplace.json   # the only marketplace file: one entry per plugin
+plugins/<name>/                   # each plugin is self-contained
+  .claude-plugin/plugin.json      # manifest; version matches the marketplace entry
+  README.md                       # plugin docs
+  skills/<skill>/SKILL.md         # the skill Claude loads
+  skills/<skill>/README.md        # human docs for that skill
+  commands/ agents/ scripts/ tests/ evals/
+templates/skill/                  # README and SKILL.md templates for new skills
+scripts/check_repo.py             # repo checks run in CI
+.github/workflows/                # validate.yml, ci-<name>.yml per plugin, security.yml
+```
 
 ## Moving from the old repos
 
@@ -40,21 +89,9 @@ archsmith and archwyn used to live in their own repos, each with its own `nubeni
 
 Both plugins keep their full git history under `plugins/`.
 
-## Repo layout
+## Contributing
 
-```
-.claude-plugin/marketplace.json   # one marketplace, one entry per plugin
-plugins/<name>/                   # each plugin is self-contained
-  .claude-plugin/plugin.json
-  skills/ commands/ agents/ ...
-.github/workflows/                # ci-<name>.yml per plugin, shared security.yml
-```
-
-## Adding a plugin
-
-1. Create `plugins/<name>/` with `.claude-plugin/plugin.json` and its `skills/`, `commands/` or `agents/`.
-2. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"` and the same version as `plugin.json`.
-3. If it has tests, add `.github/workflows/ci-<name>.yml`, scoped to `plugins/<name>/**`.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a skill, the README and SKILL.md templates, and the checks every PR must pass. Report security issues as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

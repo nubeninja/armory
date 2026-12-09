@@ -160,7 +160,7 @@ Limits: the overlap check estimates label sizes from text length, and it does no
 
 ## Security and releases
 
-See [SECURITY.md](SECURITY.md) to report a vulnerability and [docs/RELEASING.md](docs/RELEASING.md) for how releases are built and published.
+See [SECURITY.md](../../SECURITY.md) to report a vulnerability and [docs/RELEASING.md](docs/RELEASING.md) for how releases are built and published.
 
 ## License
 

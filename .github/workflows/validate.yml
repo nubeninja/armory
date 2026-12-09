@@ -1,0 +1,37 @@
+name: Validate marketplace
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+permissions: {}
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    name: Marketplace, plugins and docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      CLAUDE_CODE_VERSION: "2.1.337"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Repo checks (versions, skill READMEs, command table)
+        run: python3 scripts/check_repo.py
+      - name: Install Claude Code CLI
+        run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      - name: Validate marketplace manifest
+        run: claude plugin validate .
+      - name: Validate each plugin
+        run: |
+          status=0
+          for dir in plugins/*/; do
+            echo "::group::${dir}"
+            claude plugin validate "${dir}" || status=1
+            echo "::endgroup::"
+          done
+          exit "${status}"

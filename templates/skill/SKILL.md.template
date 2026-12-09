@@ -1,0 +1,13 @@
+---
+name: <skill-name>
+description: <What it does, then "Use when ..." with the requests that should trigger it. Aim for under 400 characters.>
+argument-hint: "<arguments shown in autocomplete>"
+metadata:
+  version: "0.1.0"
+  role: <architect | devops | sre | qa | security>
+  lifecycle: <plan | build | run>
+---
+
+# <Skill title>
+
+<Imperative instructions. Keep SKILL.md under 500 lines; move detail to references/ and load it only when needed.>

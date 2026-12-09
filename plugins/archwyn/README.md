@@ -73,8 +73,7 @@ Plain Claude answers technical questions well. Archwyn runs the engagement aroun
 ```
 archwyn/
 ├── .claude-plugin/
-│   ├── plugin.json                 # plugin manifest (Claude Code)
-│   └── marketplace.json            # marketplace entry, same pattern as archsmith
+│   └── plugin.json                 # plugin manifest (Claude Code)
 ├── assets/                         # logo and draw.io diagrams (.drawio source + .svg)
 ├── commands/                       # /archwyn:setup  /archwyn:design  /archwyn:review  /archwyn:deck  /archwyn:diagram
 ├── skills/archwyn/
