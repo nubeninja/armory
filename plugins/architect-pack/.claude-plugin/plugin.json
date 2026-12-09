@@ -1,0 +1,14 @@
+{
+  "name": "architect-pack",
+  "version": "0.1.0",
+  "description": "Architect bundle: installs archwyn (cloud and enterprise architecture) and archsmith (draw.io AWS diagrams) together.",
+  "author": {
+    "name": "Parth Mewada",
+    "url": "https://github.com/nubeninja"
+  },
+  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/architect-pack",
+  "repository": "https://github.com/nubeninja/armory",
+  "license": "Apache-2.0",
+  "keywords": ["bundle", "architecture", "cloud", "drawio"],
+  "dependencies": ["archwyn", "archsmith"]
+}

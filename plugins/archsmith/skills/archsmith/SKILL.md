@@ -1,6 +1,10 @@
 ---
 name: archsmith
 description: Builds and refreshes draw.io (.drawio) AWS architecture and CI/CD diagrams in the official AWS shape style from Terraform, CloudFormation, CDK, Helm values and workflow files. Use for an architecture, network, EKS, security or CI/CD diagram, a draw.io file, slide tabs for presenting, or to update an existing draw.io diagram.
+metadata:
+  version: "0.2.0"
+  role: architect
+  lifecycle: plan
 ---
 
 # archsmith

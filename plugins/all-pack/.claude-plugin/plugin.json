@@ -1,0 +1,14 @@
+{
+  "name": "all-pack",
+  "version": "0.1.0",
+  "description": "Everything in the armory: installs every skill plugin in one go.",
+  "author": {
+    "name": "Parth Mewada",
+    "url": "https://github.com/nubeninja"
+  },
+  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/all-pack",
+  "repository": "https://github.com/nubeninja/armory",
+  "license": "Apache-2.0",
+  "keywords": ["bundle"],
+  "dependencies": ["archwyn", "archsmith"]
+}

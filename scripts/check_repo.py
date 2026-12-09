@@ -14,18 +14,31 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
 ROOT_README = ROOT / "README.md"
+ROLES = {"architect", "devops", "sre", "qa", "security"}
+LIFECYCLES = {"plan", "build", "run"}
+ALL_BUNDLE = "all-pack"
 
 
 def frontmatter(text: str) -> dict[str, str]:
-    """Return top-level `key: value` pairs from a YAML frontmatter block."""
+    """Return `key: value` pairs from a YAML frontmatter block.
+
+    Keys nested one level under a parent (as in `metadata:`) are returned
+    as `parent.key`.
+    """
     match = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     if not match:
         return {}
-    fields = {}
+    fields: dict[str, str] = {}
+    parent = None
     for line in match.group(1).splitlines():
-        m = re.match(r"^([A-Za-z][\w-]*):\s*(.*)$", line)
-        if m:
-            fields[m.group(1)] = m.group(2).strip().strip('"')
+        top = re.match(r"^([A-Za-z][\w-]*):\s*(.*)$", line)
+        nested = re.match(r"^\s+([A-Za-z][\w-]*):\s*(.*)$", line)
+        if top:
+            value = top.group(2).strip().strip('"')
+            fields[top.group(1)] = value
+            parent = top.group(1) if not value else None
+        elif nested and parent:
+            fields[f"{parent}.{nested.group(1)}"] = nested.group(2).strip().strip('"')
     return fields
 
 
@@ -34,6 +47,8 @@ def check() -> list[str]:
     marketplace = json.loads(MARKETPLACE.read_text(encoding="utf-8"))
     readme = ROOT_README.read_text(encoding="utf-8")
     names = [p["name"] for p in marketplace.get("plugins", [])]
+    bundles: dict[str, list[str]] = {}
+    skill_plugins: list[str] = []
     if len(names) != len(set(names)):
         errors.append("marketplace.json: plugin names are not unique")
 
@@ -60,7 +75,19 @@ def check() -> list[str]:
         if not (plugin_dir / "README.md").is_file():
             errors.append(f"{name}: missing plugin README.md")
         if f"**{name}**" not in readme:
-            errors.append(f"README.md: catalogue has no row for **{name}**")
+            errors.append(f"README.md: catalogue or bundle table has no row for **{name}**")
+
+        deps = [d if isinstance(d, str) else d.get("name", "") for d in manifest.get("dependencies", [])]
+        has_components = any((plugin_dir / d).exists() for d in ("skills", "commands", "agents"))
+        if deps and not has_components:
+            bundles[name] = deps
+            if not name.endswith("-pack"):
+                errors.append(f"{name}: bundle names end in -pack")
+            for dep in deps:
+                if dep not in names:
+                    errors.append(f"{name}: dependency {dep!r} is not in marketplace.json")
+            continue
+        skill_plugins.append(name)
 
         for skill_md in sorted(plugin_dir.glob("skills/*/SKILL.md")):
             skill_dir = skill_md.parent
@@ -69,6 +96,12 @@ def check() -> list[str]:
             skill_name = fm.get("name") or skill_dir.name
             if not fm.get("description"):
                 errors.append(f"{rel}/SKILL.md: frontmatter needs name and description")
+            if fm.get("metadata.role") not in ROLES:
+                errors.append(f"{rel}/SKILL.md: metadata.role must be one of {sorted(ROLES)}")
+            if fm.get("metadata.lifecycle") not in LIFECYCLES:
+                errors.append(f"{rel}/SKILL.md: metadata.lifecycle must be one of {sorted(LIFECYCLES)}")
+            if "metadata.version" in fm and fm["metadata.version"] != manifest.get("version"):
+                errors.append(f"{rel}/SKILL.md: metadata.version {fm['metadata.version']} != plugin.json {manifest.get('version')}")
             if not (skill_dir / "README.md").is_file():
                 errors.append(f"{rel}: missing README.md (copy templates/skill/README.md)")
             if f"`/{name}:{skill_name}`" not in readme:
@@ -77,6 +110,13 @@ def check() -> list[str]:
         for command in sorted(plugin_dir.glob("commands/*.md")):
             if f"`/{name}:{command.stem}`" not in readme:
                 errors.append(f"README.md: command table has no `/{name}:{command.stem}`")
+
+    if ALL_BUNDLE in bundles:
+        missing = sorted(set(skill_plugins) - set(bundles[ALL_BUNDLE]))
+        if missing:
+            errors.append(f"{ALL_BUNDLE}: add {missing} to its dependencies")
+    else:
+        errors.append(f"marketplace.json: missing the {ALL_BUNDLE} bundle")
 
     return errors
 

@@ -14,7 +14,8 @@ Armory is a Claude Code plugin marketplace. Each plugin lives in `plugins/<name>
    ```
 2. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"` and the same `version` as `plugin.json`. Do not add a `marketplace.json` inside the plugin.
 3. Add a row to the **Catalogue** table and one row per command to the **Slash commands** table in the root `README.md`. Every skill is a command named `/<plugin>:<skill>`, and every file in `commands/` is `/<plugin>:<file name>`.
-4. If the plugin has tests, add `.github/workflows/ci-<name>.yml`, path-filtered to `plugins/<name>/**`.
+4. Add the plugin to the `dependencies` of `plugins/all-pack` and of its role bundle (`plugins/<role>-pack`), and bump each bundle's version. To start a new bundle, copy `plugins/architect-pack`: a bundle is a `plugin.json` with `dependencies` and a README, nothing else.
+5. If the plugin has tests, add `.github/workflows/ci-<name>.yml`, path-filtered to `plugins/<name>/**`.
 
 ## Skill guidelines
 
