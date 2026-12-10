@@ -4,6 +4,7 @@ description: Reviews and hardens Dockerfiles, container images and Kubernetes po
 argument-hint: "[Dockerfile, image or manifest path] [focus, e.g. size, cves, k8s]"
 metadata:
   version: "0.1.0"
+  version: "0.1.0"
   role: devops
   lifecycle: build
 ---

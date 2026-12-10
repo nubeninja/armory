@@ -4,6 +4,7 @@ description: Designs, sets up, reviews and debugs GitOps delivery to Kubernetes 
 argument-hint: "[design|review|debug] [app, repo path or symptom]"
 metadata:
   version: "0.1.0"
+  version: "0.1.0"
   role: devops
   lifecycle: run
 ---

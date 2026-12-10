@@ -27,4 +27,4 @@ Use this outline to plan the storyline, then convert it to a JSON spec for `scri
 - [ ] 10 to 15 main slides; detail in appendix.
 
 ## Converting to a spec
-Run `python scripts/generate_pptx.py --example` to see the JSON structure and adapt it slide by slide.
+Run `python3 scripts/generate_pptx.py --example` to see the JSON structure and adapt it slide by slide.

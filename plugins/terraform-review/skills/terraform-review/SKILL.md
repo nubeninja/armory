@@ -4,6 +4,7 @@ description: Reviews Terraform and OpenTofu code, modules and plan output before
 argument-hint: "[path to module or plan.json] [focus, e.g. security, plan, module]"
 metadata:
   version: "0.1.0"
+  version: "0.1.0"
   role: devops
   lifecycle: build
 ---

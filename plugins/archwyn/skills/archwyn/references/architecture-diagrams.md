@@ -189,8 +189,8 @@ edges:
 ```
 
 ```
-python scripts/generate_architecture_diagrams.py model.yaml --out diagrams/ --formats mermaid,plantuml,structurizr,drawio
-python scripts/validate_diagrams.py diagrams/
+python3 scripts/generate_architecture_diagrams.py model.yaml --out diagrams/ --formats mermaid,plantuml,structurizr,drawio
+python3 scripts/validate_diagrams.py diagrams/
 ```
 Node kinds: `service` (default), `database`, `queue`, `person`, `external`, `storage`, `firewall`. Group kinds: `account`, `region`, `network`, `subnet`, `trust`, `cluster`, `generic`. Edge `style`: `sync` (default), `async`, `data`. The validator checks syntax basics, dangling references, unlabeled edges, and missing boundaries. JSON works too; YAML needs PyYAML.
 

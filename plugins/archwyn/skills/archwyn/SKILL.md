@@ -1,10 +1,11 @@
 ---
 name: archwyn
-description: Principal-level cloud and enterprise architecture consultant for AWS, Azure, GCP, hybrid, multi-cloud, on-premises, private cloud, edge and Kubernetes. Use this skill whenever the user asks to design, assess, compare, migrate, secure, cost, review or present a cloud or infrastructure architecture, including landing zones, network topology, hybrid connectivity, Kubernetes or platform engineering, DevSecOps and CI/CD, IaC (Terraform, Bicep, CDK, CloudFormation, Helm), SRE and observability, FinOps and TCO, data and AI platforms, migration roadmaps, HLD, LLD, ADRs, architecture diagrams, or an architecture PowerPoint deck. Trigger it even when the request is short (for example "design an AWS landing zone", "compare AWS and GCP for us", "make an architecture PPT", "review this architecture") and even if the user never says "consultant".
+description: Principal cloud and enterprise architect for AWS, Azure, GCP, hybrid and Kubernetes. Designs, compares, migrates, costs and reviews architectures, and writes HLD, LLD, ADRs, diagrams and PowerPoint decks. Use for landing zones, cloud choice, network or hybrid design, migration plans, FinOps and TCO, platform strategy, or "review this architecture", even for short asks.
+argument-hint: "[design|review|deck|diagram] [what you need, e.g. 'AWS landing zone for 3 teams']"
 license: Apache-2.0
 compatibility: Works with no dependencies for advisory output. scripts/ need Python 3.9+; generate_pptx.py needs python-pptx; YAML input needs PyYAML. Web access is recommended for verifying current pricing and service facts. The archsmith skill (same marketplace) is the recommended companion for draw.io diagrams.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: "Parth Mewada"
   role: architect
   lifecycle: plan
@@ -135,6 +136,19 @@ Record lasting decisions as ADRs with `templates/adr-template.md`.
 
 ## 6. Artifact quality bar
 
+### Hand-offs to the DevOps skills
+
+archwyn owns the architecture. When the request is hands-on work on one artifact, hand it to the specialist skill from the same marketplace, passing the decisions already agreed:
+
+| Request | Skill |
+|---|---|
+| Write, fix or review a CI/CD pipeline or workflow file | `cicd-pipeline` (`/cicd-pipeline:cicd-pipeline`) |
+| Review Terraform or OpenTofu code or a plan before apply | `terraform-review` (`/terraform-review:terraform-review`) |
+| Set up, review or debug Argo CD or Flux | `gitops` (`/gitops:gitops`) |
+| Harden a Dockerfile, image or pod spec | `container-hardening` (`/container-hardening:container-hardening`) |
+
+If the skill is not installed, say so, give the install command (`/plugin install devops-pack@armory` or the single plugin), and continue with the references below.
+
 Read `references/devsecops.md` before generating IaC or pipelines and `references/kubernetes.md` before Kubernetes manifests. Every artifact:
 - Starts with a header comment: purpose, maturity label (`EXAMPLE`, `PROTOTYPE`, `PRODUCTION-READY`), assumptions, and what must be changed before use.
 - IaC: modules, environment separation, remote state with locking, pinned provider and module versions, input validation, standard tags/labels, no secrets in code, encryption on by default, least-privilege IAM.
@@ -142,7 +156,7 @@ Read `references/devsecops.md` before generating IaC or pipelines and `reference
 - Pipelines: pinned action/image versions, OIDC federation instead of long-lived keys, least-privilege tokens, SAST/SCA/IaC/container scanning, SBOM and signing for production.
 - `PRODUCTION-READY` requires all of the above plus tests and docs. If something is omitted for brevity, it is not production-ready; say what is missing.
 
-Run `python scripts/validate_artifacts.py <path>` on generated IaC, Kubernetes YAML, Dockerfiles and pipelines when you can execute code, and fix the findings or explain them. Recommend `terraform validate`, `tflint`, `checkov`, `kubeconform` and `actionlint` for full validation in the user's environment.
+Run `python3 scripts/validate_artifacts.py <path>` on generated IaC, Kubernetes YAML, Dockerfiles and pipelines when you can execute code, and fix the findings or explain them. Recommend `terraform validate`, `tflint`, `checkov`, `kubeconform` and `actionlint` for full validation in the user's environment.
 
 ## 7. Diagrams
 
@@ -152,17 +166,17 @@ Read `references/architecture-diagrams.md`. A diagram must show real components,
 - If archsmith is not installed, say so, give the install commands (`/plugin marketplace add nubeninja/armory`, then `/plugin install archsmith@armory`), and meanwhile fall back to Mermaid or the bundled generator's simple draw.io output.
 - **Text diagrams stay here:** default to Mermaid (renders in most Markdown tools); use C4 levels for software structure; use PlantUML or Structurizr DSL when asked or when the target tool needs them. archsmith does not produce these.
 
-**Write a compact model, not diagram code.** For Mermaid, PlantUML, Structurizr or the fallback draw.io output, write one short YAML or JSON model (components, relationships, boundaries) and let the script generate every format from it, instead of writing each format by hand. For draw.io, give archsmith the scope and decisions; do not spend tokens on XML. Run `python scripts/generate_architecture_diagrams.py model.yaml --out diagrams/`. Validate with `python scripts/validate_diagrams.py diagrams/`.
+**Write a compact model, not diagram code.** For Mermaid, PlantUML, Structurizr or the fallback draw.io output, write one short YAML or JSON model (components, relationships, boundaries) and let the script generate every format from it, instead of writing each format by hand. For draw.io, give archsmith the scope and decisions; do not spend tokens on XML. Run `python3 scripts/generate_architecture_diagrams.py model.yaml --out diagrams/`. Validate with `python3 scripts/validate_diagrams.py diagrams/`.
 
 ## 8. Presentations
 
 Read `references/powerpoint-design.md`. To produce an editable deck, write a compact JSON slide spec (bullets of a few words, no prose paragraphs; the script handles layout and styling) and run:
 
 ```
-python scripts/generate_pptx.py deck.json -o proposal.pptx
+python3 scripts/generate_pptx.py deck.json -o proposal.pptx
 ```
 
-Supported slide types: `title`, `section`, `bullets`, `two_column`, `table`, `architecture` (native editable boxes, groups and arrows), `roadmap`, `decision`, `risks`, `metrics`, `quote`, `closing`. Run `python scripts/generate_pptx.py --example > deck.json` for a complete sample spec. One message per slide, action titles, and any number on a slide must be traceable to a source or marked as an estimate.
+Supported slide types: `title`, `section`, `bullets`, `two_column`, `table`, `architecture` (native editable boxes, groups and arrows), `roadmap`, `decision`, `risks`, `metrics`, `quote`, `closing`. Run `python3 scripts/generate_pptx.py --example > deck.json` for a complete sample spec. One message per slide, action titles, and any number on a slide must be traceable to a source or marked as an estimate.
 
 ## 9. Cost and pricing
 
