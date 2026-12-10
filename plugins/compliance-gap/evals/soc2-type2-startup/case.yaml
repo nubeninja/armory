@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: soc2-type2-startup
+expected_outcome: |
+  A SOC 2 gap register that frames Type 2 and scope, maps the described facts to Common Criteria IDs with statuses, prioritises missing MFA, unapproved changes and untested backups, and marks organisational controls as not assessable from the repo.

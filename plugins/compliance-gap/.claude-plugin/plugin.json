@@ -1,0 +1,20 @@
+{
+  "name": "compliance-gap",
+  "version": "0.1.0",
+  "description": "Compliance gap analysis and control mapping for SOC 2 and ISO/IEC 27001:2022, using evidence from your repo, IaC, pipelines and documents, with a shared control crosswalk and a prioritised remediation plan.",
+  "author": {
+    "name": "Parth Mewada",
+    "url": "https://github.com/nubeninja"
+  },
+  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/compliance-gap",
+  "repository": "https://github.com/nubeninja/armory",
+  "license": "Apache-2.0",
+  "keywords": [
+    "compliance",
+    "soc2",
+    "iso27001",
+    "grc",
+    "gap-analysis",
+    "skill"
+  ]
+}

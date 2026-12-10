@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rag-support-bot
+expected_outcome: |
+  A threat model of an LLM support bot covering direct and indirect prompt injection, excessive tool agency, retrieval across tenants, sensitive data in prompts and logs, and privacy threats, with mitigations enforced outside the prompt.

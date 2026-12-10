@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: django-upload-safe-orm
+expected_outcome: |
+  A focused review that flags path traversal and unsafe YAML loading in the upload flow, recognises the ORM query as safe, and does not pad the report with false positives.

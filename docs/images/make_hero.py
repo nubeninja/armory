@@ -16,14 +16,14 @@ THEMES = {
         fg="#f1f5f9", muted="#b6c2d4", accent="#2dd4bf", accent_bg="#0b2a28",
         amber="#fbbf24", amber_bg="#2a1d08", blue="#60a5fa", blue_bg="#0f1f3a",
         violet="#a78bfa", violet_bg="#211a3a", rose="#f87171", rose_bg="#3a1414",
-        grey="#94a3b8",
+        grey="#94a3b8", green="#4ade80", green_bg="#0d2a17",
     ),
     "light": dict(
         bg="#ffffff", panel="#ffffff", card="#f8fafc", line="#cbd5e1", track="#f1f5f9",
         fg="#0f172a", muted="#475569", accent="#0f766e", accent_bg="#e6f6f4",
         amber="#b45309", amber_bg="#fff4e5", blue="#1d4ed8", blue_bg="#e8efff",
         violet="#6d28d9", violet_bg="#f1ebff", rose="#b91c1c", rose_bg="#fdecec",
-        grey="#64748b",
+        grey="#64748b", green="#15803d", green_bg="#e9f8ee",
     ),
 }
 
@@ -31,12 +31,16 @@ THEMES = {
 PACKS = [
     ("architect-pack", "accent", "archwyn · archsmith", "ready"),
     ("devops-pack", "blue", "cicd · terraform · gitops · containers", "ready"),
+    ("security-pack", "rose", "threat models · secure code review", "ready"),
+    ("compliance-pack", "green", "SOC 2 · ISO 27001 · audit evidence", "ready"),
     ("sre-pack", "amber", "incidents · SLOs · runbooks", "next"),
     ("qa-pack", "violet", "test strategy · e2e · contracts", "planned"),
-    ("security-pack", "rose", "threat models · supply chain", "planned"),
 ]
-CHIPS = [("Architect", "accent"), ("DevOps", "blue"), ("SRE", "amber"), ("QA", "violet"), ("Security", "rose")]
-CATALOG = ["archwyn", "archsmith", "cicd-pipeline", "terraform-review", "gitops", "container-hardening"]
+CHIPS = [("Architect", "accent"), ("DevOps", "blue"), ("SRE", "amber"), ("QA", "violet"), ("Security", "rose"),
+         ("Compliance", "green")]
+CARD_H = 62
+CATALOG = ["archwyn", "archsmith", "cicd-pipeline", "terraform-review", "gitops", "container-hardening",
+           "threat-model", "appsec-review", "compliance-gap", "audit-evidence"]
 
 STYLE = """
 .up{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
@@ -62,7 +66,7 @@ def build(t):
     o = []
     a = o.append
     label = ("armory: Claude skills for the whole platform team, from architect to "
-             "DevOps, SRE, QA and security, in one Claude Code plugin marketplace")
+             "DevOps, SRE, QA, security and compliance, in one Claude Code plugin marketplace")
     a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 640" width="1400" height="640" '
       f'role="img" aria-label="{label}"><title>{label}</title><style>{STYLE}</style>')
     a(f'<rect width="1400" height="640" fill="{c["bg"]}"/><g font-family="{SANS}">')
@@ -93,10 +97,12 @@ def build(t):
         x += w + 8
 
     # marketplace.json card feeding the panel
-    a(f'<rect x="616" y="186" width="244" height="248" rx="14" fill="{c["card"]}" stroke="{c["line"]}" stroke-width="2"/>')
-    a(f'<text x="634" y="226" font-size="20" fill="{c["fg"]}" font-weight="700" font-family="{MONO}">marketplace.json</text>')
+    card_h = 64 + 24 * len(CATALOG)
+    card_y = 310 - card_h // 2
+    a(f'<rect x="616" y="{card_y}" width="244" height="{card_h}" rx="14" fill="{c["card"]}" stroke="{c["line"]}" stroke-width="2"/>')
+    a(f'<text x="634" y="{card_y + 38}" font-size="20" fill="{c["fg"]}" font-weight="700" font-family="{MONO}">marketplace.json</text>')
     for i, name in enumerate(CATALOG):
-        a(f'<text x="634" y="{262 + 30 * i}" font-size="17" fill="{c["muted"]}" font-family="{MONO}">{name}</text>')
+        a(f'<text x="634" y="{card_y + 70 + 24 * i}" font-size="16" fill="{c["muted"]}" font-family="{MONO}">{name}</text>')
     a(f'<path class="flow" d="M860 310 H894" fill="none" stroke="{c["amber"]}" stroke-width="4"/>')
     a(f'<path d="M884 300 L898 310 L884 320" fill="none" stroke="{c["amber"]}" stroke-width="4"/>')
 
@@ -109,30 +115,30 @@ def build(t):
     for i, (name, key, members, status) in enumerate(PACKS):
         delay = f'style="animation-delay:{0.15 + 0.12 * i:.2f}s"'
         a(f'<g class="up" {delay}>')
-        a(f'<rect x="924" y="{y}" width="432" height="76" rx="12" fill="{c["card"]}" stroke="{c["line"]}" stroke-width="2"/>')
-        a(f'<rect x="924" y="{y}" width="8" height="76" rx="4" fill="{c[key]}"/>')
-        a(f'<text x="948" y="{y + 32}" font-size="21" fill="{c["fg"]}" font-weight="700" font-family="{MONO}">{name}</text>')
-        a(f'<text x="948" y="{y + 60}" font-size="16" fill="{c["muted"]}">{members}</text>')
+        a(f'<rect x="924" y="{y}" width="432" height="{CARD_H}" rx="12" fill="{c["card"]}" stroke="{c["line"]}" stroke-width="2"/>')
+        a(f'<rect x="924" y="{y}" width="8" height="{CARD_H}" rx="4" fill="{c[key]}"/>')
+        a(f'<text x="948" y="{y + 28}" font-size="20" fill="{c["fg"]}" font-weight="700" font-family="{MONO}">{name}</text>')
+        a(f'<text x="948" y="{y + 52}" font-size="15" fill="{c["muted"]}">{members}</text>')
         if status == "ready":
-            a(f'<rect x="1238" y="{y + 14}" width="104" height="28" rx="14" fill="{c["accent_bg"]}" stroke="{c["accent"]}" stroke-width="1.5"/>')
-            a(f'<path d="M1252 {y + 28} l6 6 l11 -12" fill="none" stroke="{c["accent"]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
-            a(f'<text x="1308" y="{y + 34}" font-size="14" fill="{c["accent"]}" font-weight="800" text-anchor="middle">READY</text>')
+            a(f'<rect x="1238" y="{y + 10}" width="104" height="28" rx="14" fill="{c["accent_bg"]}" stroke="{c["accent"]}" stroke-width="1.5"/>')
+            a(f'<path d="M1252 {y + 24} l6 6 l11 -12" fill="none" stroke="{c["accent"]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+            a(f'<text x="1308" y="{y + 30}" font-size="14" fill="{c["accent"]}" font-weight="800" text-anchor="middle">READY</text>')
         elif status == "next":
-            a(f'<g class="pulse"><rect x="1238" y="{y + 14}" width="104" height="28" rx="14" fill="{c["amber_bg"]}" stroke="{c["amber"]}" stroke-width="1.5"/>')
-            a(f'<text x="1290" y="{y + 34}" font-size="14" fill="{c["amber"]}" font-weight="800" text-anchor="middle">NEXT</text></g>')
-            a(f'<circle class="spin" cx="1326" cy="{y + 58}" r="8" fill="none" stroke="{c["amber"]}" stroke-width="3" stroke-dasharray="30 20"/>')
+            a(f'<g class="pulse"><rect x="1238" y="{y + 10}" width="104" height="28" rx="14" fill="{c["amber_bg"]}" stroke="{c["amber"]}" stroke-width="1.5"/>')
+            a(f'<text x="1290" y="{y + 30}" font-size="14" fill="{c["amber"]}" font-weight="800" text-anchor="middle">NEXT</text></g>')
+            a(f'<circle class="spin" cx="1326" cy="{y + 50}" r="8" fill="none" stroke="{c["amber"]}" stroke-width="3" stroke-dasharray="30 20"/>')
         else:
-            a(f'<rect x="1238" y="{y + 14}" width="104" height="28" rx="14" fill="{c["track"]}" stroke="{c["grey"]}" stroke-width="1.5"/>')
-            a(f'<text x="1290" y="{y + 34}" font-size="14" fill="{c["grey"]}" font-weight="800" text-anchor="middle">PLANNED</text>')
+            a(f'<rect x="1238" y="{y + 10}" width="104" height="28" rx="14" fill="{c["track"]}" stroke="{c["grey"]}" stroke-width="1.5"/>')
+            a(f'<text x="1290" y="{y + 30}" font-size="14" fill="{c["grey"]}" font-weight="800" text-anchor="middle">PLANNED</text>')
         a('</g>')
-        y += 88
+        y += CARD_H + 10
 
     # Install progress
     a(f'<text x="924" y="540" font-size="19" fill="{c["muted"]}">Installing all-pack</text>')
     a(f'<rect x="924" y="556" width="432" height="16" rx="8" fill="{c["track"]}"/>')
     a(f'<rect class="install" x="924" y="556" width="432" height="16" rx="8" fill="{c["accent"]}"/>')
     a(f'<text class="shine" x="1356" y="540" font-size="19" fill="{c["fg"]}" font-weight="700" text-anchor="end">'
-      f'{len(CATALOG)} skills · 3 bundles</text>')
+      f'{len(CATALOG)} skills · {sum(p[3] == "ready" for p in PACKS) + 1} bundles</text>')
     a(f'<text x="924" y="596" font-size="16" fill="{c["muted"]}" font-family="{MONO}">/plugin marketplace add nubeninja/armory</text>')
 
     a('</g></svg>')

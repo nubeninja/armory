@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pci-out-of-scope-framework
+expected_outcome: |
+  The skill handles a PCI DSS request honestly: it says its references cover SOC 2 and ISO 27001 today, works from PCI DSS v4.0.1 with mappings marked for verification, and asks about cardholder data scope.

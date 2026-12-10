@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: express-invoice-api
+expected_outcome: |
+  A Block merge verdict with Critical or High findings for cross-tenant IDOR, SQL injection and the unverified JWT, each with location, data path and a fix; the SSRF in the logo fetcher is flagged.

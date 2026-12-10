@@ -1,0 +1,33 @@
+name: CI audit-evidence
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "plugins/audit-evidence/**"
+      - ".github/workflows/ci-audit-evidence.yml"
+      - ".github/workflows/plugin-ci.yml"
+  pull_request:
+    paths:
+      - "plugins/audit-evidence/**"
+      - ".github/workflows/ci-audit-evidence.yml"
+      - ".github/workflows/plugin-ci.yml"
+  workflow_dispatch:
+    inputs:
+      run-evals:
+        description: Run the eval suite against Claude (uses API credits)
+        type: boolean
+        default: true
+permissions: {}
+concurrency:
+  group: ci-audit-evidence-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plugin:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/plugin-ci.yml
+    with:
+      plugin: audit-evidence
+      run-evals: ${{ github.event_name == 'workflow_dispatch' && inputs.run-evals }}
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

@@ -1,0 +1,20 @@
+{
+  "name": "threat-model",
+  "version": "0.1.0",
+  "description": "Builds threat models for applications, APIs, cloud and Kubernetes systems: data flow diagram, trust boundaries, STRIDE threats (LINDDUN for personal data), risk ratings and a mitigation plan backed by evidence from the repo.",
+  "author": {
+    "name": "Parth Mewada",
+    "url": "https://github.com/nubeninja"
+  },
+  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/threat-model",
+  "repository": "https://github.com/nubeninja/armory",
+  "license": "Apache-2.0",
+  "keywords": [
+    "threat-modeling",
+    "stride",
+    "linddun",
+    "security",
+    "design-review",
+    "skill"
+  ]
+}

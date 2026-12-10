@@ -5,7 +5,7 @@
     "url": "https://github.com/nubeninja"
   },
   "metadata": {
-    "description": "Nubeninja Armory: Claude skills for cloud architecture, diagrams, DevOps, platform and security work."
+    "description": "Nubeninja Armory: Claude skills for cloud architecture, diagrams, DevOps, platform, security and compliance work."
   },
   "plugins": [
     {
@@ -100,6 +100,63 @@
       ]
     },
     {
+      "name": "threat-model",
+      "source": "./plugins/threat-model",
+      "description": "Builds threat models for applications, APIs, AI features, cloud and Kubernetes systems: data flow diagram, trust boundaries, STRIDE and LINDDUN threats, risk ratings and mitigations backed by repo evidence.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "threat-modeling",
+        "stride",
+        "linddun",
+        "security",
+        "skill"
+      ]
+    },
+    {
+      "name": "appsec-review",
+      "source": "./plugins/appsec-review",
+      "description": "Secure code review of PRs and codebases against OWASP Top 10:2025, ASVS 5.0 and the API Security Top 10: source-to-sink tracing, file and line findings, fixes and a merge verdict.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "appsec",
+        "secure-code-review",
+        "owasp",
+        "security",
+        "skill"
+      ]
+    },
+    {
+      "name": "compliance-gap",
+      "source": "./plugins/compliance-gap",
+      "description": "SOC 2 and ISO 27001:2022 gap analysis from repo, IaC, pipeline and policy evidence: control-by-control gap register, framework crosswalk and prioritised remediation plan.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "compliance",
+        "soc2",
+        "iso27001",
+        "grc",
+        "skill"
+      ]
+    },
+    {
+      "name": "audit-evidence",
+      "source": "./plugins/audit-evidence",
+      "description": "Collects SOC 2 and ISO 27001 audit evidence with read-only commands, filed by control ID with command, timestamp, period and hash, plus an index, a missing list and exceptions found.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "compliance",
+        "audit",
+        "evidence",
+        "soc2",
+        "iso27001",
+        "skill"
+      ]
+    },
+    {
       "name": "architect-pack",
       "source": "./plugins/architect-pack",
       "description": "Architect bundle: installs archwyn (cloud and enterprise architecture) and archsmith (draw.io AWS diagrams) together.",
@@ -128,10 +185,37 @@
       ]
     },
     {
+      "name": "security-pack",
+      "source": "./plugins/security-pack",
+      "description": "Security bundle: installs threat-model and appsec-review together. More security skills join as they ship.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "bundle",
+        "security",
+        "appsec",
+        "threat-modeling"
+      ]
+    },
+    {
+      "name": "compliance-pack",
+      "source": "./plugins/compliance-pack",
+      "description": "Compliance bundle: installs compliance-gap and audit-evidence together for SOC 2 and ISO 27001 work. More compliance skills join as they ship.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "bundle",
+        "compliance",
+        "soc2",
+        "iso27001",
+        "audit"
+      ]
+    },
+    {
       "name": "all-pack",
       "source": "./plugins/all-pack",
       "description": "Everything in the armory: installs every skill plugin in one go.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "license": "Apache-2.0",
       "keywords": [
         "bundle"
