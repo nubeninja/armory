@@ -87,9 +87,9 @@ The generator implements a clean consulting style:
 ## 6. Using generate_pptx.py
 
 ```
-python scripts/generate_pptx.py --example > deck.json   # full sample spec to adapt
-python scripts/generate_pptx.py deck.json -o proposal.pptx
-python scripts/generate_pptx.py deck.yaml -o proposal.pptx --theme azure
+python3 scripts/generate_pptx.py --example > deck.json   # full sample spec to adapt
+python3 scripts/generate_pptx.py deck.json -o proposal.pptx
+python3 scripts/generate_pptx.py deck.yaml -o proposal.pptx --theme azure
 ```
 Requirements: `pip install python-pptx` (and PyYAML for YAML specs). The output is a native, editable PPTX (text boxes, tables and shapes, no images of text). After generating, if LibreOffice is available, render to PDF/PNG to check layout: `soffice --headless --convert-to pdf proposal.pptx`.
 

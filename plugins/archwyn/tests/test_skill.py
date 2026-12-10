@@ -45,7 +45,7 @@ class TestSkillStructure(unittest.TestCase):
         self.assertRegex(fm["name"], r"^[a-z0-9-]{1,64}$")
         self.assertLessEqual(len(fm["description"]), 1024)
         self.assertNotRegex(fm["description"], r"[<>]")
-        self.assertTrue(set(fm) <= {"name", "description", "license", "allowed-tools", "metadata", "compatibility"})
+        self.assertTrue(set(fm) <= {"name", "description", "argument-hint", "license", "allowed-tools", "metadata", "compatibility"})
         self.assertLessEqual(len(fm.get("compatibility", "")), 500)
 
     def test_skill_md_is_concise(self):
