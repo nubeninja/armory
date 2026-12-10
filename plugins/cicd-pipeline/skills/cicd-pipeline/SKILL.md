@@ -4,7 +4,6 @@ description: Designs, writes and reviews CI/CD pipelines for GitHub Actions, Git
 argument-hint: "[create|review|fix] [workflow path or goal, e.g. 'deploy to AWS on tag']"
 metadata:
   version: "0.1.0"
-  version: "0.1.0"
   role: devops
   lifecycle: build
 ---
