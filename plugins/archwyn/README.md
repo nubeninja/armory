@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="Archwyn: your principal cloud and enterprise architect" width="460">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo.svg">
+    <img src="assets/logo.svg" alt="Archwyn: your principal cloud and enterprise architect" width="460">
+  </picture>
 </p>
 
 <p align="center">
@@ -25,7 +29,11 @@
 
 Archwyn (pronounced *AHRK-win*) turns Claude into a senior architecture consultant. It does not just answer questions. It runs the engagement: discovery, current-state assessment, target architecture, validation, implementation planning, IaC and pipelines, documentation and executive PowerPoint decks. Along the way it challenges assumptions, shows trade-offs, labels what is verified versus assumed, and never invents prices.
 
-![Engagement workflow](assets/diagrams/engagement-workflow.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/engagement-workflow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/diagrams/engagement-workflow.svg">
+  <img src="assets/diagrams/engagement-workflow.svg" alt="Engagement workflow">
+</picture>
 
 ----
 
@@ -107,7 +115,11 @@ archwyn/
 
 ## How it works
 
-![How Archwyn works](assets/diagrams/how-it-works.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/how-it-works-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/diagrams/how-it-works.svg">
+  <img src="assets/diagrams/how-it-works.svg" alt="How Archwyn works">
+</picture>
 
 - **Progressive disclosure.** Only the name and description are always loaded. `SKILL.md` (about 170 lines) loads when the skill triggers. Specialist files load only for the domains a request touches, so a Kubernetes question doesn't pull in FinOps.
 - **Lead consultant + specialists.** `SKILL.md` detects every domain involved, reads the matching references, and merges them into one recommendation, resolving conflicts between specialists explicitly.

@@ -24,6 +24,60 @@ Cluster IaC: Terraform with the community `terraform-aws-modules/eks/aws` module
 
 Diagram: [`diagrams/eks-platform-model.yaml`](diagrams/eks-platform-model.yaml).
 
+```mermaid
+---
+title: EKS multi-team platform - production cluster
+---
+flowchart LR
+  dev(["Developers"])
+  git[/"GitOps repo<br/>env overlays"/]
+  obs[/"AMP + Managed Grafana<br/>OTel collectors"/]
+  subgraph acct["AWS account: platform-prod"]
+    subgraph vpc["VPC (3 AZ, private subnets)"]
+      alb["ALB via Gateway API<br/>AWS Load Balancer Controller"]
+      rds[("Aurora PostgreSQL<br/>per team, Pod Identity auth")]
+      subgraph eks["EKS cluster prod-eu1"]
+        subgraph sys["Namespace: platform-system"]
+          argocd["Argo CD<br/>ApplicationSets per team"]
+          kyv["Kyverno<br/>admission policies"]
+          karp["Karpenter<br/>NodePools"]
+        end
+        subgraph gw["Namespace: gateway-system"]
+          gwp["Gateway + HTTPRoutes"]
+        end
+        subgraph pay["Namespace: payments (restricted PSA)"]
+          payapi["payments-api<br/>Deployment x3"]
+        end
+        subgraph ord["Namespace: orders (restricted PSA)"]
+          ordapi["orders-api<br/>Deployment x3"]
+        end
+      end
+    end
+  end
+  dev -->|"Pull request"| git
+  argocd -->|"Pull desired state"| git
+  argocd -->|"Sync manifests"| payapi
+  kyv -->|"Admit only signed, compliant pods"| payapi
+  alb -->|"HTTPS"| gwp
+  gwp -->|"HTTPRoute /payments"| payapi
+  gwp -->|"HTTPRoute /orders"| ordapi
+  payapi -->|"TLS 5432"| rds
+  karp -->|"Provision nodes for pending pods"| payapi
+  payapi -.->|"Metrics, traces"| obs
+  classDef external fill:#F3F5F8,stroke:#6B7280,stroke-dasharray:4 3
+  classDef database fill:#E8F4F8,stroke:#1F2A44
+  classDef firewall fill:#FDECEC,stroke:#D64545
+  class git,obs external
+  class rds database
+  style acct fill:none,stroke:#1F2A44,stroke-dasharray:6 4
+  style vpc fill:none,stroke:#0FA3B1,stroke-dasharray:6 4
+  style eks fill:none,stroke:#7C3AED,stroke-dasharray:6 4
+  style sys fill:none,stroke:#6B7280,stroke-dasharray:6 4
+  style gw fill:none,stroke:#6B7280,stroke-dasharray:6 4
+  style pay fill:none,stroke:#D64545,stroke-dasharray:6 4
+  style ord fill:none,stroke:#D64545,stroke-dasharray:6 4
+```
+
 ## Validation
 | Scenario | Outcome |
 |---|---|
