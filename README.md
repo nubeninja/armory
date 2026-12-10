@@ -65,7 +65,8 @@ A bundle installs a group of skill plugins for one role in a single command. It 
 | **devops-pack** | cicd-pipeline, terraform-review, gitops, container-hardening | Available |
 | `sre-pack` | Incident review, runbooks, SLO design, observability checks | Planned |
 | `qa-pack` | Test planning, test authoring, end-to-end and API contract tests | Planned |
-| `security-pack` | Secure code review, dependency audit, IaC security scan | Planned |
+| `security-pack` | Threat modelling, secure code review, supply chain, secrets, cloud posture, Kubernetes security | Next |
+| `compliance-pack` | SOC 2, ISO 27001, PCI DSS and HIPAA gap analysis, audit evidence, policies, security questionnaires | Next |
 
 Uninstalling a bundle leaves its members installed; `claude plugin prune` removes members nothing else needs.
 

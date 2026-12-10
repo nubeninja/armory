@@ -1,0 +1,33 @@
+name: CI cicd-pipeline
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "plugins/cicd-pipeline/**"
+      - ".github/workflows/ci-cicd-pipeline.yml"
+      - ".github/workflows/plugin-ci.yml"
+  pull_request:
+    paths:
+      - "plugins/cicd-pipeline/**"
+      - ".github/workflows/ci-cicd-pipeline.yml"
+      - ".github/workflows/plugin-ci.yml"
+  workflow_dispatch:
+    inputs:
+      run-evals:
+        description: Run the eval suite against Claude (uses API credits)
+        type: boolean
+        default: true
+permissions: {}
+concurrency:
+  group: ci-cicd-pipeline-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plugin:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/plugin-ci.yml
+    with:
+      plugin: cicd-pipeline
+      run-evals: ${{ github.event_name == 'workflow_dispatch' && inputs.run-evals }}
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

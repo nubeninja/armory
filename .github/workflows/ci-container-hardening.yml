@@ -1,0 +1,33 @@
+name: CI container-hardening
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "plugins/container-hardening/**"
+      - ".github/workflows/ci-container-hardening.yml"
+      - ".github/workflows/plugin-ci.yml"
+  pull_request:
+    paths:
+      - "plugins/container-hardening/**"
+      - ".github/workflows/ci-container-hardening.yml"
+      - ".github/workflows/plugin-ci.yml"
+  workflow_dispatch:
+    inputs:
+      run-evals:
+        description: Run the eval suite against Claude (uses API credits)
+        type: boolean
+        default: true
+permissions: {}
+concurrency:
+  group: ci-container-hardening-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plugin:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/plugin-ci.yml
+    with:
+      plugin: container-hardening
+      run-evals: ${{ github.event_name == 'workflow_dispatch' && inputs.run-evals }}
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

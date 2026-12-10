@@ -2,7 +2,7 @@
 
 <One or two sentences: what the skill does and the outcome it gives.>
 
-- **Plugin:** [<plugin>](../../README.md) · **Role:** <architect | devops | sre | qa | security> · **Version:** <x.y.z>
+- **Plugin:** [<plugin>](../../README.md) · **Role:** <architect | devops | sre | qa | security | compliance> · **Version:** <x.y.z>
 - **Install:** `/plugin install <plugin>@armory` (after `/plugin marketplace add nubeninja/armory`)
 
 ## When it triggers
