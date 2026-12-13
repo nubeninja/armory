@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: flux-helmrelease-not-reconciling
+expected_outcome: |
+  A structured debug of the stuck HelmRelease and Kustomization: read the Flux status and events, find the failed upgrade and the dependency chain, and fix it without deleting everything.

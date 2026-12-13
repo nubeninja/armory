@@ -1,0 +1,66 @@
+# Keep external plugins (listed in marketplace.json by a pinned GitHub source, such as
+# nubeninja/gaugeloom) on their latest release. Runs daily, by hand, or when a plugin repo
+# sends a repository_dispatch of type "external-release" after it publishes a release.
+# When a newer release exists, it opens (or updates) one pull request that moves the pins
+# and notes the change in CHANGELOG.md. See docs/RELEASING.md, "External plugins".
+#
+# Pull requests opened with the default GITHUB_TOKEN do not start other workflows, so the
+# required `ci ok` check would never report on them. Add a CLAN_SYNC_TOKEN secret (a
+# fine-grained token or GitHub App token with contents and pull-requests write on this repo)
+# so the sync pull request runs CI like any other.
+name: Sync external plugins
+on:
+  schedule:
+    - cron: "23 6 * * *"   # daily
+  workflow_dispatch:
+  repository_dispatch:
+    types: [external-release]
+permissions: {}
+concurrency:
+  group: sync-external
+  cancel-in-progress: false
+jobs:
+  sync:
+    name: Move external pins to their latest release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write        # push the sync branch
+      pull-requests: write   # open or update the sync pull request
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Look for newer releases
+        id: sync
+        run: |
+          python3 scripts/sync_external.py
+          python3 scripts/check_repo.py
+          if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Open or update the sync pull request
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.CLAN_SYNC_TOKEN || github.token }}
+          HAS_SYNC_TOKEN: ${{ secrets.CLAN_SYNC_TOKEN != '' }}
+          BRANCH: sync/external-plugins
+        run: |
+          if [ "$HAS_SYNC_TOKEN" != "true" ]; then
+            echo "::warning::CLAN_SYNC_TOKEN is not set; CI will not start on the sync pull request until you push to it or re-run it"
+          fi
+          summary=$(git diff --unified=0 -- CHANGELOG.md | sed -n 's/^+- //p')
+          git config user.name "clan-sync[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git commit -qam "chore(external): move external plugins to their latest release"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${BRANCH}"
+          body=$(printf 'Newer releases of external plugins:\n\n%s\n\nOpened by the sync-external workflow. Merge after CI passes.\n' "$summary")
+          number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base main \
+              --title "chore(external): move external plugins to their latest release" --body "$body"
+          fi

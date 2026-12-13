@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: routing-not-for-me
+expected_outcome: |
+  The archwyn skill does not load for a request that belongs to GitOps debugging; the request is still answered sensibly.

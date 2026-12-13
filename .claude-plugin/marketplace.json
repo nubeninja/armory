@@ -10,8 +10,12 @@
   "plugins": [
     {
       "name": "archsmith",
-      "source": "./plugins/archsmith",
-      "description": "Skill that reads your Terraform, Helm values and workflows, then builds draw.io diagrams with official AWS shapes. Overview tabs with layers, plus slide tabs for presenting.",
+      "source": {
+        "source": "github",
+        "repo": "nubeninja/archsmith",
+        "ref": "v0.2.2"
+      },
+      "description": "Skill that reads your Terraform, Helm values and workflows, then builds draw.io diagrams with official AWS shapes. Overview tabs with layers, plus slide tabs for presenting. Lives in its own repo.",
       "version": "0.2.2",
       "license": "Apache-2.0",
       "keywords": [
@@ -100,6 +104,25 @@
       ]
     },
     {
+      "name": "gaugeloom",
+      "source": {
+        "source": "github",
+        "repo": "nubeninja/gaugeloom",
+        "ref": "v0.1.0-beta.2"
+      },
+      "description": "Designs AWS monitoring from your infrastructure code: budgeted SLO burn-rate and CloudWatch alerts, dashboards, Prometheus rules with YACE and Grafana, with a reason and responder action for every alert. Lives in its own repo.",
+      "version": "0.1.0-beta.2",
+      "license": "Apache-2.0",
+      "keywords": [
+        "observability",
+        "aws",
+        "sre",
+        "slo",
+        "cloudwatch",
+        "skill"
+      ]
+    },
+    {
       "name": "threat-model",
       "source": "./plugins/threat-model",
       "description": "Builds threat models for applications, APIs, AI features, cloud and Kubernetes systems: data flow diagram, trust boundaries, STRIDE and LINDDUN threats, risk ratings and mitigations backed by repo evidence.",
@@ -172,7 +195,7 @@
     {
       "name": "devops-pack",
       "source": "./plugins/devops-pack",
-      "description": "DevOps bundle: installs cicd-pipeline, terraform-review, gitops and container-hardening together.",
+      "description": "DevOps bundle: installs cicd-pipeline, terraform-review, gitops, container-hardening and gaugeloom together.",
       "version": "0.1.0",
       "license": "Apache-2.0",
       "keywords": [

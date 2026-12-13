@@ -1,6 +1,6 @@
 ---
 name: gitops
-description: Designs, sets up, reviews and debugs GitOps delivery to Kubernetes with Argo CD or Flux, covering repo layout, environment promotion, sync policies, secrets, image automation and multi-cluster. Use when the user mentions Argo CD, Flux, ApplicationSet, Kustomization or HelmRelease, asks how to structure a GitOps repo or promote between environments, or asks why an app is OutOfSync, Degraded or not reconciling.
+description: Designs, sets up, reviews and debugs GitOps delivery to Kubernetes with Argo CD or Flux: repo layout, promotion, sync policies, secrets, image automation and multi-cluster. Use when the user mentions Argo CD, Flux, ApplicationSet, Kustomization or HelmRelease, asks how to structure a GitOps repo or promote between environments, or asks why an app is OutOfSync, Degraded or not reconciling.
 argument-hint: "[design|review|debug] [app, repo path or symptom]"
 metadata:
   version: "0.1.0"

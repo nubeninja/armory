@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: python-image-slim-down
+expected_outcome: |
+  A hardened multi-stage Dockerfile for the Python service: slim or distroless runtime, no build tools or secrets in the final image, non-root user, pinned base by digest, and a smaller image.

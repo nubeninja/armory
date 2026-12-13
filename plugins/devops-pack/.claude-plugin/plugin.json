@@ -1,7 +1,7 @@
 {
   "name": "devops-pack",
   "version": "0.1.0",
-  "description": "DevOps bundle: installs cicd-pipeline, terraform-review, gitops and container-hardening together.",
+  "description": "DevOps bundle: installs cicd-pipeline, terraform-review, gitops, container-hardening and gaugeloom together.",
   "author": {
     "name": "Parth Mewada",
     "url": "https://github.com/nubeninja"
@@ -21,6 +21,7 @@
     "cicd-pipeline",
     "terraform-review",
     "gitops",
-    "container-hardening"
+    "container-hardening",
+    "gaugeloom"
   ]
 }

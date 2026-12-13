@@ -1,8 +1,7 @@
 name: Plugin CI (reusable)
-# Called by ci-<name>.yml for skill plugins that have no scripts or tests of
-# their own. Validates the plugin and checks its eval cases on every run, and
-# runs the eval suite against Claude only when a caller asks for it (manual
-# dispatch), because each run costs API calls.
+# Called by ci.yml once per changed plugin. Validates the plugin and checks its
+# eval cases on every run, and runs the eval suite against Claude only when a
+# caller asks for it (manual dispatch), because each run costs API calls.
 on:
   workflow_call:
     inputs:
@@ -33,7 +32,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-          package-manager-cache: false
+          cache: npm   # CI only; release workflows never restore a cache
+          cache-dependency-path: .github/tools/package-lock.json
       - name: Install Claude Code CLI from lockfile
         run: |
           npm ci --prefix .github/tools --no-audit --no-fund
@@ -62,7 +62,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-          package-manager-cache: false
+          cache: npm   # CI only; release workflows never restore a cache
+          cache-dependency-path: .github/tools/package-lock.json
       - name: Install Claude Code CLI from lockfile
         run: |
           npm ci --prefix .github/tools --no-audit --no-fund
@@ -77,4 +78,4 @@ jobs:
             exit 0
           fi
           claude plugin eval "plugins/${PLUGIN}" --trust-plugin --no-publish \
-            --runs 1 --threshold 0.8 --max-cost-usd 5
+            --runs 1 --threshold 0.8 --max-cost-usd 5 --allow-tools Write Edit Bash

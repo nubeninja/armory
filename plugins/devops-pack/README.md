@@ -8,6 +8,7 @@ Bundle for DevOps and platform engineers. Installing it installs these skill plu
 | [terraform-review](../terraform-review) | Review Terraform and OpenTofu code and plans before apply |
 | [gitops](../gitops) | Design, review and debug Argo CD and Flux delivery |
 | [container-hardening](../container-hardening) | Harden Dockerfiles, images and Kubernetes pod specs |
+| [gaugeloom](https://github.com/nubeninja/gaugeloom) | Design AWS alerts, dashboards and SLOs from your IaC (lives in its own repo) |
 
 ```
 /plugin marketplace add nubeninja/clan

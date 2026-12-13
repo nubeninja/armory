@@ -22,6 +22,7 @@
     "threat-model",
     "appsec-review",
     "compliance-gap",
-    "audit-evidence"
+    "audit-evidence",
+    "gaugeloom"
   ]
 }
