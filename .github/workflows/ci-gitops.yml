@@ -25,7 +25,7 @@ jobs:
   plugin:
     permissions:
       contents: read
-    uses: ./.github/workflows/plugin-ci.yml
+    uses: $/.github/workflows/plugin-ci.yml
     with:
       plugin: gitops
       run-evals: ${{ github.event_name == 'workflow_dispatch' && inputs.run-evals }}
