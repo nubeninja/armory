@@ -3,7 +3,7 @@
 Designs, writes and reviews CI/CD pipelines for GitHub Actions, GitLab CI and Azure Pipelines with secure defaults: least-privilege tokens, pinned actions, OIDC to the cloud, build once and promote, and gated production deploys.
 
 - **Plugin:** [cicd-pipeline](../../README.md) · **Role:** devops · **Version:** 0.1.0
-- **Install:** `/plugin install cicd-pipeline@armory`, or the whole DevOps bundle with `/plugin install devops-pack@armory`
+- **Install:** `/plugin install cicd-pipeline@clan`, or the whole DevOps bundle with `/plugin install devops-pack@clan`
 
 ## When it triggers
 

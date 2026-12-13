@@ -1,4 +1,4 @@
-// Fails if package.json, plugin.json and the archsmith entry in the armory
+// Fails if package.json, plugin.json and the archsmith entry in the clan
 // marketplace.json disagree on the version. Run from plugins/archsmith.
 // With a tag argument (archsmith-v1.2.3 or refs/tags/archsmith-v1.2.3) it also checks the tag matches.
 'use strict';

@@ -1,6 +1,6 @@
-# Contributing to Armory
+# Contributing to Clan
 
-Armory is a Claude Code plugin marketplace. Each plugin lives in `plugins/<name>/` and holds one or more skills, plus optional commands, agents, scripts, tests and evals.
+Clan is a Claude Code plugin marketplace. Each plugin lives in `plugins/<name>/` and holds one or more skills, plus optional commands, agents, scripts, tests and evals.
 
 ## Add a skill
 

@@ -3,8 +3,8 @@
 Claude Code plugin with one skill that hardens Dockerfiles, container images and Kubernetes pod specs.
 
 ```
-/plugin marketplace add nubeninja/armory
-/plugin install container-hardening@armory
+/plugin marketplace add nubeninja/clan
+/plugin install container-hardening@clan
 ```
 
 Part of [devops-pack](../devops-pack). Skill docs: [skills/container-hardening](skills/container-hardening/README.md).

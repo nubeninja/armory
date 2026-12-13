@@ -3,7 +3,7 @@
 <One or two sentences: what the skill does and the outcome it gives.>
 
 - **Plugin:** [<plugin>](../../README.md) · **Role:** <architect | devops | sre | qa | security | compliance> · **Version:** <x.y.z>
-- **Install:** `/plugin install <plugin>@armory` (after `/plugin marketplace add nubeninja/armory`)
+- **Install:** `/plugin install <plugin>@clan` (after `/plugin marketplace add nubeninja/clan`)
 
 ## When it triggers
 
@@ -32,7 +32,7 @@
 
 ## Works well with
 
-- <Other armory skills this one hands work to or receives work from.>
+- <Other clan skills this one hands work to or receives work from.>
 
 ## Limits
 

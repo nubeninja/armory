@@ -1,7 +1,7 @@
 {
-  "name": "armory-ci-tools",
+  "name": "clan-ci-tools",
   "private": true,
-  "description": "Pinned CLI tools for armory CI. Install with: npm ci --prefix .github/tools",
+  "description": "Pinned CLI tools for clan CI. Install with: npm ci --prefix .github/tools",
   "devDependencies": {
     "@anthropic-ai/claude-code": "2.1.337"
   }

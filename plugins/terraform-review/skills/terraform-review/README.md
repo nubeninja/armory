@@ -3,7 +3,7 @@
 Reviews Terraform and OpenTofu code, modules and plans before apply: blast radius, destroys and replacements, state safety, IAM and network exposure, secrets, version pinning and module design. Ends with a clear verdict.
 
 - **Plugin:** [terraform-review](../../README.md) · **Role:** devops · **Version:** 0.1.0
-- **Install:** `/plugin install terraform-review@armory`, or `/plugin install devops-pack@armory`
+- **Install:** `/plugin install terraform-review@clan`, or `/plugin install devops-pack@clan`
 
 ## When it triggers
 

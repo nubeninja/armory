@@ -3,7 +3,7 @@
 Secure code review that a reviewer can act on: each finding has a file and line, the path untrusted data takes to reach it, a severity and a fix in the project's style. Ends with a merge verdict.
 
 - **Plugin:** [appsec-review](../../README.md) · **Role:** security · **Version:** 0.1.0
-- **Install:** `/plugin install appsec-review@armory`, or `/plugin install security-pack@armory`
+- **Install:** `/plugin install appsec-review@clan`, or `/plugin install security-pack@clan`
 
 ## When it triggers
 

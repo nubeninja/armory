@@ -1,13 +1,13 @@
 {
   "name": "all-pack",
   "version": "0.3.0",
-  "description": "Everything in the armory: installs every skill plugin in one go.",
+  "description": "The whole clan: installs every skill plugin in one go.",
   "author": {
     "name": "Parth Mewada",
     "url": "https://github.com/nubeninja"
   },
-  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/all-pack",
-  "repository": "https://github.com/nubeninja/armory",
+  "homepage": "https://github.com/nubeninja/clan/tree/main/plugins/all-pack",
+  "repository": "https://github.com/nubeninja/clan",
   "license": "Apache-2.0",
   "keywords": [
     "bundle"

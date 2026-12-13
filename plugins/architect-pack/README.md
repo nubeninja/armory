@@ -1,6 +1,6 @@
 # architect-pack
 
-Bundle for architects. Installing it installs these skill plugins from the armory marketplace:
+Bundle for architects. Installing it installs these skill plugins from the clan marketplace:
 
 | Plugin | What it adds |
 |---|---|
@@ -8,8 +8,8 @@ Bundle for architects. Installing it installs these skill plugins from the armor
 | [archsmith](../archsmith) | draw.io AWS architecture and CI/CD diagrams from your IaC |
 
 ```
-/plugin marketplace add nubeninja/armory
-/plugin install architect-pack@armory
+/plugin marketplace add nubeninja/clan
+/plugin install architect-pack@clan
 ```
 
-The bundle has no skills or commands of its own. Each member keeps its own commands (`/archwyn:design`, `/archsmith:diagram` and so on) and its own version. Uninstalling the bundle leaves the members installed; remove them with `/plugin uninstall <name>@armory` or `claude plugin prune`.
+The bundle has no skills or commands of its own. Each member keeps its own commands (`/archwyn:design`, `/archsmith:diagram` and so on) and its own version. Uninstalling the bundle leaves the members installed; remove them with `/plugin uninstall <name>@clan` or `claude plugin prune`.

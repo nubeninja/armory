@@ -3,7 +3,7 @@
 Designs, sets up, reviews and debugs GitOps delivery to Kubernetes with Argo CD or Flux: repo layout, environment promotion, sync policy, secrets, image automation, multi-cluster, and a step-by-step way to find why an app is not syncing.
 
 - **Plugin:** [gitops](../../README.md) · **Role:** devops · **Version:** 0.1.0
-- **Install:** `/plugin install gitops@armory`, or `/plugin install devops-pack@armory`
+- **Install:** `/plugin install gitops@clan`, or `/plugin install devops-pack@clan`
 
 ## When it triggers
 

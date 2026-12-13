@@ -206,17 +206,17 @@ def fits(c):
     W = 1400
     rows = sum(len(m) for _, _, m in BUNDLES)
     H = 196 + rows * 54 - len(BUNDLES) * 10 + len(BUNDLES) * 30 + 150
-    label = ("How armory fits together: the marketplace offers role bundles, each bundle installs "
+    label = ("How the clan fits together: the marketplace offers role bundles, each bundle installs "
              "skill plugins, and each plugin adds slash commands. all-pack installs everything.")
     o = [head(W, H, label, c)]
-    o.append(f'<text x="40" y="58" font-size="30" fill="{c["fg"]}" font-weight="800">How armory fits together</text>')
+    o.append(f'<text x="40" y="58" font-size="30" fill="{c["fg"]}" font-weight="800">How the clan fits together</text>')
     cols = [(40, "Marketplace"), (330, "Bundles"), (680, "Skill plugins"), (990, "Slash commands")]
     for x, t in cols:
         o.append(f'<text x="{x}" y="104" font-size="16" fill="{c["muted"]}" font-weight="700" letter-spacing="1.5">{t.upper()}</text>')
 
     # marketplace node
     o.append(f'<rect x="40" y="250" width="220" height="110" rx="16" fill="{c["accent_bg"]}" stroke="{c["accent"]}" stroke-width="3"/>')
-    o.append(f'<text x="150" y="300" font-size="30" fill="{c["fg"]}" font-weight="800" text-anchor="middle">arm<tspan fill="{c["accent"]}">ory</tspan></text>')
+    o.append(f'<text x="150" y="300" font-size="30" fill="{c["fg"]}" font-weight="800" text-anchor="middle">cl<tspan fill="{c["accent"]}">an</tspan></text>')
     o.append(f'<text x="150" y="332" font-size="15" fill="{c["muted"]}" text-anchor="middle" font-family="{MONO}">marketplace.json</text>')
 
     # all-pack

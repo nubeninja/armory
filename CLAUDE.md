@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Armory is a Claude Code plugin marketplace (monorepo). Each plugin lives in `plugins/<name>/` and is self-contained; read that plugin's own `CLAUDE.md` or README before editing it.
+Clan is a Claude Code plugin marketplace (monorepo). Each plugin lives in `plugins/<name>/` and is self-contained; read that plugin's own `CLAUDE.md` or README before editing it.
 
 ## Invariants
 

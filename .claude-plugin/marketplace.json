@@ -1,18 +1,18 @@
 {
-  "name": "armory",
+  "name": "clan",
   "owner": {
     "name": "Parth Mewada",
     "url": "https://github.com/nubeninja"
   },
   "metadata": {
-    "description": "Nubeninja Armory: Claude skills for cloud architecture, diagrams, DevOps, platform, security and compliance work."
+    "description": "Nubeninja Clan: Claude skills for cloud architecture, diagrams, DevOps, platform, security and compliance work."
   },
   "plugins": [
     {
       "name": "archsmith",
       "source": "./plugins/archsmith",
       "description": "Skill that reads your Terraform, Helm values and workflows, then builds draw.io diagrams with official AWS shapes. Overview tabs with layers, plus slide tabs for presenting.",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "license": "Apache-2.0",
       "keywords": [
         "drawio",
@@ -26,7 +26,7 @@
       "name": "archwyn",
       "source": "./plugins/archwyn",
       "description": "Your principal cloud and enterprise architect. Skill for AWS, Azure, GCP, hybrid, multi-cloud and Kubernetes design, review, migration, FinOps, IaC, documents and editable PowerPoint decks.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "Apache-2.0",
       "keywords": [
         "architecture",
@@ -214,7 +214,7 @@
     {
       "name": "all-pack",
       "source": "./plugins/all-pack",
-      "description": "Everything in the armory: installs every skill plugin in one go.",
+      "description": "The whole clan: installs every skill plugin in one go.",
       "version": "0.3.0",
       "license": "Apache-2.0",
       "keywords": [

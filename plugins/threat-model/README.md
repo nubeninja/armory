@@ -3,8 +3,8 @@
 Claude Code plugin with one skill that builds threat models: a data flow diagram with trust boundaries, STRIDE threats (and LINDDUN when personal data is involved), risk ratings, and a mitigation plan backed by evidence from your repo.
 
 ```
-/plugin marketplace add nubeninja/armory
-/plugin install threat-model@armory
+/plugin marketplace add nubeninja/clan
+/plugin install threat-model@clan
 ```
 
 Part of [security-pack](../security-pack). Skill docs: [skills/threat-model](skills/threat-model/README.md).

@@ -20,8 +20,8 @@ Usage: archsmith install [${Object.keys(TOOLS).join('|')}] [--project] [--force]
   --force   replace an existing install
 
 For Claude Code you can also use the plugin marketplace:
-  /plugin marketplace add nubeninja/armory
-  /plugin install archsmith@armory`;
+  /plugin marketplace add nubeninja/clan
+  /plugin install archsmith@clan`;
 }
 
 function run(argv, env = {}) {

@@ -3,7 +3,7 @@
 Builds a threat model for an application, API, AI feature, cloud or Kubernetes system: what you are building, what can go wrong, what you are doing about it, and what is still open. Every control it credits comes with evidence from the repo.
 
 - **Plugin:** [threat-model](../../README.md) · **Role:** security · **Version:** 0.1.0
-- **Install:** `/plugin install threat-model@armory`, or `/plugin install security-pack@armory`
+- **Install:** `/plugin install threat-model@clan`, or `/plugin install security-pack@clan`
 
 ## When it triggers
 

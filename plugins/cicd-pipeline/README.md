@@ -3,8 +3,8 @@
 Claude Code plugin with one skill that designs, writes and reviews secure CI/CD pipelines for GitHub Actions, GitLab CI and Azure Pipelines.
 
 ```
-/plugin marketplace add nubeninja/armory
-/plugin install cicd-pipeline@armory
+/plugin marketplace add nubeninja/clan
+/plugin install cicd-pipeline@clan
 ```
 
 Part of [devops-pack](../devops-pack). Skill docs: [skills/cicd-pipeline](skills/cicd-pipeline/README.md).

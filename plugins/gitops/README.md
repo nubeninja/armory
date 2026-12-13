@@ -3,8 +3,8 @@
 Claude Code plugin with one skill that designs, reviews and debugs GitOps delivery with Argo CD or Flux.
 
 ```
-/plugin marketplace add nubeninja/armory
-/plugin install gitops@armory
+/plugin marketplace add nubeninja/clan
+/plugin install gitops@clan
 ```
 
 Part of [devops-pack](../devops-pack). Skill docs: [skills/gitops](skills/gitops/README.md).

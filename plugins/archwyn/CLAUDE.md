@@ -25,7 +25,7 @@ python skills/archwyn/scripts/validate_artifacts.py <path> [--format json] [--mi
 
 ## Architecture
 
-- `.claude-plugin/plugin.json`: packaging. This plugin lives in the `armory` monorepo at `plugins/archwyn`; the marketplace is the root `.claude-plugin/marketplace.json` (entry `source: "./plugins/archwyn"`). **Version must match in `plugin.json`, the archwyn entry of the root `marketplace.json` and `SKILL.md` `metadata.version`** (a test enforces this).
+- `.claude-plugin/plugin.json`: packaging. This plugin lives in the `clan` monorepo at `plugins/archwyn`; the marketplace is the root `.claude-plugin/marketplace.json` (entry `source: "./plugins/archwyn"`). **Version must match in `plugin.json`, the archwyn entry of the root `marketplace.json` and `SKILL.md` `metadata.version`** (a test enforces this).
 - `commands/*.md`: slash commands (`/archwyn:design|review|deck|diagram|setup`). Each needs frontmatter starting with `description:`.
 - `skills/archwyn/SKILL.md`: the single entry point (must stay the only `SKILL.md` outside `evals/`, under 500 lines). It holds behaviour rules, workflow, a **routing table** mapping request signals to `references/*.md`, output standards, and a reference index.
 - `skills/archwyn/references/`: specialist modules loaded on demand (progressive disclosure). `templates/`: fill-in deliverable skeletons. `scripts/`: generators/validators referenced from SKILL.md.
