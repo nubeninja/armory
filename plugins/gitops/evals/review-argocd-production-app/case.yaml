@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: review-argocd-production-app
+expected_outcome: |
+  A review of the production Argo CD Application that flags HEAD tracking, the default project, auto-prune with self-heal on prod and inline secrets, with safer settings.

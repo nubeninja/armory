@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: plan-with-database-replacement
+expected_outcome: |
+  A plan review that stops the apply: it spots the forced replacement of the production database and the bucket destroy, explains the data loss, and gives safe ways forward.

@@ -1,0 +1,31 @@
+name: New skill or bundle
+description: Ask for a new skill, a new mode in an existing skill, or a new role bundle.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request type
+      options: [New skill, New mode or check in an existing skill, New role bundle]
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Role
+      options: [architect, devops, sre, qa, security, compliance]
+    validations:
+      required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: The job to be done
+      description: What should the skill do, and for whom? Give two or three prompts a user would type.
+      placeholder: "Review a Kubernetes NetworkPolicy set and find pods that can still reach the database ..."
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: What a good answer looks like
+      description: These become the skill's eval graders.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: module-and-state-design
+expected_outcome: |
+  A design review of the Terraform layout that recommends remote state with locking, state split per environment, pinned providers and modules, and input validation.

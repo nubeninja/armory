@@ -1,0 +1,78 @@
+# pre-commit hooks: the checks CI runs (ci.yml and security.yml), moved to before the commit.
+#
+#   pipx install pre-commit           # or: pip install pre-commit
+#   pre-commit install --install-hooks
+#
+# Every rev is a commit SHA with its tag in the "frozen" comment. Update them with
+# `pre-commit autoupdate --freeze`. Run everything once with `pre-commit run --all-files`.
+
+minimum_pre_commit_version: "3.2.0"
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+# Deliberately insecure fixtures the archwyn validators must flag, and generated eval runs.
+exclude: ^plugins/archwyn/tests/fixtures/|/evals/results/
+
+repos:
+  # File hygiene.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+        args: [--unsafe]   # syntax only, so CloudFormation tags in examples are accepted
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-added-large-files
+        args: [--maxkb=512]
+      - id: detect-private-key
+      - id: forbid-submodules
+
+  # Secret scan of the staged changes (security.yml scans the full history).
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  # Workflow security audit and lint, as in security.yml.
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
+    hooks:
+      - id: zizmor
+        args: [--offline]
+  - repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
+    hooks:
+      - id: actionlint
+        # actionlint does not know the `uses: $/...` self-repository form that zizmor asks for.
+        args: [-ignore, 'reusable workflow call "\$/']
+
+  # Clan's own checks. Standard library only, so nothing extra to install.
+  - repo: local
+    hooks:
+      - id: clan-repo-checks
+        name: clan repo checks (versions, pins, CHANGELOGs, skills, evals, README tables)
+        language: system
+        entry: python3 scripts/check_repo.py
+        pass_filenames: false
+        files: ^(\.claude-plugin/|plugins/|scripts/|templates/|README\.md$)
+
+      - id: clan-script-tests
+        name: release and CI script tests
+        language: system
+        entry: python3 -m unittest discover -s scripts/tests
+        pass_filenames: false
+        files: ^(\.claude-plugin/|scripts/)
+
+      # Plugin test suites on push, not on every commit.
+      - id: archwyn-tests
+        name: archwyn tests
+        language: system
+        entry: bash -c 'cd plugins/archwyn && python3 -m unittest discover -s tests -q'
+        pass_filenames: false
+        files: ^(plugins/archwyn/|\.claude-plugin/)
+        stages: [pre-push, manual]

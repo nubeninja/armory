@@ -1,0 +1,152 @@
+name: CI
+# One workflow for every plugin. `plan` works out which plugins a change touches
+# (scripts/ci_plan.py), then each planned plugin is validated through the reusable
+# plugin-ci.yml, and archwyn also runs its own tests. `ci ok` always
+# reports, so it can be the required status check on main (path-filtered workflows
+# that skip never report). Dispatch it by hand to check one or every plugin, and
+# to run the eval suites against Claude (uses API credits, needs ANTHROPIC_API_KEY).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: One plugin to check (empty for every plugin)
+        type: string
+        default: ""
+      run-evals:
+        description: Run the eval suites against Claude (uses API credits)
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      plugins: ${{ steps.plan.outputs.plugins }}
+      has_plugins: ${{ steps.plan.outputs.has_plugins }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Plugins to check
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          ONE_PLUGIN: ${{ inputs.plugin }}
+        run: |
+          case "$EVENT" in
+            workflow_dispatch)
+              if [ -n "$ONE_PLUGIN" ]; then
+                if ! python3 scripts/ci_plan.py --all | grep -q "\"${ONE_PLUGIN}\""; then
+                  echo "::error::${ONE_PLUGIN} is not a plugin in marketplace.json"
+                  exit 1
+                fi
+                printf 'plugins=["%s"]\nhas_plugins=true\n' "$ONE_PLUGIN" > plan.txt
+              else
+                python3 scripts/ci_plan.py --all > plan.txt
+              fi ;;
+            pull_request) python3 scripts/ci_plan.py "$PR_BASE" > plan.txt ;;
+            *) python3 scripts/ci_plan.py "$PUSH_BEFORE" > plan.txt ;;
+          esac
+          cat plan.txt
+          cat plan.txt >> "$GITHUB_OUTPUT"
+
+  repo:
+    name: Repo checks and marketplace
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Repo checks (versions, pins, CHANGELOGs, skills, README tables)
+        run: python3 scripts/check_repo.py
+      - name: Release and CI script tests
+        run: python3 -m unittest discover -s scripts/tests -v
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: .github/tools/package-lock.json
+      - name: Install Claude Code CLI from lockfile
+        run: |
+          npm ci --prefix .github/tools --no-audit --no-fund
+          echo "${GITHUB_WORKSPACE}/.github/tools/node_modules/.bin" >> "${GITHUB_PATH}"
+      - name: Validate the marketplace manifest
+        run: claude plugin validate .
+
+  plugin:
+    name: Plugin
+    needs: plan
+    if: needs.plan.outputs.has_plugins == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: ${{ fromJSON(needs.plan.outputs.plugins) }}
+    permissions:
+      contents: read
+    uses: $/.github/workflows/plugin-ci.yml
+    with:
+      plugin: ${{ matrix.plugin }}
+      run-evals: ${{ github.event_name == 'workflow_dispatch' && inputs.run-evals }}
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+  archwyn:
+    name: archwyn tests (Python 3.12)
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.plugins), 'archwyn')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: plugins/archwyn
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install script dependencies (locked, hashed)
+        run: pip install --require-hashes -r requirements-ci.txt
+      - name: Skill structure and script tests
+        run: python -m unittest discover -s tests -v
+
+  ci-ok:
+    name: ci ok
+    # The one required check: passes only if every job above passed or was skipped
+    # because the plan did not need it.
+    if: always()
+    needs: [plan, repo, plugin, archwyn]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Every planned job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "job results: ${RESULTS}"
+          for r in ${RESULTS}; do
+            case "$r" in
+              success|skipped) ;;
+              *) echo "::error::a CI job ended with '${r}'"; exit 1 ;;
+            esac
+          done

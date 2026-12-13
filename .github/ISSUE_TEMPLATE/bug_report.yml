@@ -1,0 +1,42 @@
+name: Bug in a skill
+description: A skill gave a wrong answer, did not load, or a command failed.
+labels: [bug]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin and version
+      description: From `/plugin` in Claude Code, for example `gitops 0.1.0`.
+      placeholder: "gitops 0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - The skill gave wrong or unsafe advice
+        - The skill did not load for a request it should handle
+        - The skill loaded for a request it should not handle
+        - A slash command or script failed
+        - Install or update failed
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What you asked
+      description: The prompt or command, with anything private removed.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what you expected
+    validations:
+      required: true
+  - type: input
+    id: claude
+    attributes:
+      label: Claude Code version
+      description: Output of `claude --version`.

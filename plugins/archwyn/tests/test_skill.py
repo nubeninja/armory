@@ -209,7 +209,7 @@ class TestEvals(unittest.TestCase):
             graders = list((c / "graders").glob("*.md"))
             self.assertGreater(len(graders), 0)
             for g in graders:
-                self.assertTrue(g.read_text().startswith("---\ntype: llm"))
+                self.assertRegex(g.read_text(), r"^---\ntype: (llm|tool_used)\n")
 
 
 
@@ -234,7 +234,15 @@ class PluginPackagingTests(unittest.TestCase):
         self.assertEqual(len(set(versions.values())), 1, versions)
 
     def test_marketplace_points_at_plugin_folder(self):
-        self.assertEqual(self.entry["source"], "./plugins/archwyn")
+        # Unreleased: the local folder. Released: the folder in the clan repo at its release tag
+        # (scripts/release.py bump sets this).
+        pinned = {
+            "source": "git-subdir",
+            "url": "https://github.com/nubeninja/clan.git",
+            "path": "plugins/archwyn",
+            "ref": f"archwyn-v{self.plugin['version']}",
+        }
+        self.assertIn(self.entry["source"], ("./plugins/archwyn", pinned))
         self.assertEqual(self.plugin["name"], "archwyn")
 
     def test_skill_folder_matches_name(self):
