@@ -99,7 +99,7 @@ jobs:
         plugin: ${{ fromJSON(needs.plan.outputs.plugins) }}
     permissions:
       contents: read
-    uses: $/.github/workflows/plugin-ci.yml
+    uses: ./.github/workflows/plugin-ci.yml
     with:
       plugin: ${{ matrix.plugin }}
       run-evals: ${{ github.event_name == 'workflow_dispatch' && inputs.run-evals }}
