@@ -1,0 +1,22 @@
+{
+  "name": "security-pack",
+  "version": "0.1.0",
+  "description": "Security bundle: installs threat-model and appsec-review together. More security skills join as they ship.",
+  "author": {
+    "name": "Parth Mewada",
+    "url": "https://github.com/nubeninja"
+  },
+  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/security-pack",
+  "repository": "https://github.com/nubeninja/armory",
+  "license": "Apache-2.0",
+  "keywords": [
+    "bundle",
+    "security",
+    "appsec",
+    "threat-modeling"
+  ],
+  "dependencies": [
+    "threat-model",
+    "appsec-review"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "compliance-pack",
+  "version": "0.1.0",
+  "description": "Compliance bundle: installs compliance-gap and audit-evidence together for SOC 2 and ISO 27001 work. More compliance skills join as they ship.",
+  "author": {
+    "name": "Parth Mewada",
+    "url": "https://github.com/nubeninja"
+  },
+  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/compliance-pack",
+  "repository": "https://github.com/nubeninja/armory",
+  "license": "Apache-2.0",
+  "keywords": [
+    "bundle",
+    "compliance",
+    "soc2",
+    "iso27001",
+    "audit"
+  ],
+  "dependencies": [
+    "compliance-gap",
+    "audit-evidence"
+  ]
+}

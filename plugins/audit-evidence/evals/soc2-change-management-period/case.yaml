@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: soc2-change-management-period
+expected_outcome: |
+  A collection plan and commands for CC8.1 evidence over the full period: branch protection, the complete merged-PR population with reviews, direct pushes, an index with command, timestamp, period and hash, and exceptions reported rather than hidden.

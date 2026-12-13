@@ -1,0 +1,20 @@
+{
+  "name": "appsec-review",
+  "version": "0.1.0",
+  "description": "Secure code review of pull requests and codebases against OWASP Top 10:2025, OWASP ASVS 5.0 and the OWASP API Security Top 10, tracing untrusted input to dangerous sinks and giving file and line findings with fixes.",
+  "author": {
+    "name": "Parth Mewada",
+    "url": "https://github.com/nubeninja"
+  },
+  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/appsec-review",
+  "repository": "https://github.com/nubeninja/armory",
+  "license": "Apache-2.0",
+  "keywords": [
+    "appsec",
+    "secure-code-review",
+    "owasp",
+    "asvs",
+    "security",
+    "skill"
+  ]
+}

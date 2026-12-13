@@ -4,7 +4,7 @@ description: <What it does, then "Use when ..." with the requests that should tr
 argument-hint: "<arguments shown in autocomplete>"
 metadata:
   version: "0.1.0"
-  role: <architect | devops | sre | qa | security>
+  role: <architect | devops | sre | qa | security | compliance>
   lifecycle: <plan | build | run>
 ---
 

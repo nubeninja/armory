@@ -1,0 +1,33 @@
+name: CI compliance-gap
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "plugins/compliance-gap/**"
+      - ".github/workflows/ci-compliance-gap.yml"
+      - ".github/workflows/plugin-ci.yml"
+  pull_request:
+    paths:
+      - "plugins/compliance-gap/**"
+      - ".github/workflows/ci-compliance-gap.yml"
+      - ".github/workflows/plugin-ci.yml"
+  workflow_dispatch:
+    inputs:
+      run-evals:
+        description: Run the eval suite against Claude (uses API credits)
+        type: boolean
+        default: true
+permissions: {}
+concurrency:
+  group: ci-compliance-gap-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plugin:
+    permissions:
+      contents: read
+    uses: $/.github/workflows/plugin-ci.yml
+    with:
+      plugin: compliance-gap
+      run-evals: ${{ github.event_name == 'workflow_dispatch' && inputs.run-evals }}
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

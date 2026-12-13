@@ -8,7 +8,7 @@
 
 # Nubeninja Armory
 
-Claude skills for cloud architecture, diagrams, DevOps, SRE, QA and security work, in one Claude Code plugin marketplace. Install one skill, a role bundle, or everything.
+Claude skills for cloud architecture, diagrams, DevOps, SRE, QA, security and compliance work, in one Claude Code plugin marketplace. Install one skill, a role bundle, or everything.
 
 ## Quick start
 
@@ -24,6 +24,8 @@ Then install what you need:
 /plugin install archwyn@armory          # one skill plugin
 /plugin install architect-pack@armory   # a role bundle (archwyn + archsmith)
 /plugin install devops-pack@armory      # CI/CD, Terraform, GitOps, containers
+/plugin install security-pack@armory    # threat models, secure code review
+/plugin install compliance-pack@armory  # SOC 2 and ISO 27001 gaps, audit evidence
 /plugin install all-pack@armory         # everything
 ```
 
@@ -39,6 +41,10 @@ Browse everything with `/plugin` and open the **armory** marketplace. Update wit
 | **terraform-review** | DevOps | Reviews Terraform and OpenTofu code and plans before apply: destroys and replacements, state, IAM and network exposure, secrets, pinning. | [plugin](plugins/terraform-review) · [skill](plugins/terraform-review/skills/terraform-review/README.md) |
 | **gitops** | DevOps | Designs, reviews and debugs Argo CD and Flux delivery: repo layout, promotion, sync policy, secrets, multi-cluster. | [plugin](plugins/gitops) · [skill](plugins/gitops/skills/gitops/README.md) |
 | **container-hardening** | DevOps | Hardens Dockerfiles, images and pod specs: minimal pinned bases, non-root, no secrets in layers, scans, SBOMs, signing, restricted pod security. | [plugin](plugins/container-hardening) · [skill](plugins/container-hardening/skills/container-hardening/README.md) |
+| **threat-model** | Security | Threat models for apps, APIs, AI features, cloud and Kubernetes: data flow diagram, trust boundaries, STRIDE and LINDDUN threats, ratings and evidenced mitigations. | [plugin](plugins/threat-model) · [skill](plugins/threat-model/skills/threat-model/README.md) |
+| **appsec-review** | Security | Secure code review of PRs and codebases against OWASP Top 10:2025, ASVS 5.0 and the API Security Top 10, with file and line findings, fixes and a merge verdict. | [plugin](plugins/appsec-review) · [skill](plugins/appsec-review/skills/appsec-review/README.md) |
+| **compliance-gap** | Compliance | SOC 2 and ISO 27001:2022 gap analysis from repo, IaC, pipeline and policy evidence, with a control crosswalk and a prioritised remediation plan. | [plugin](plugins/compliance-gap) · [skill](plugins/compliance-gap/skills/compliance-gap/README.md) |
+| **audit-evidence** | Compliance | Collects SOC 2 and ISO 27001 audit evidence with read-only commands, filed by control with timestamps, hashes, an index and a missing list. | [plugin](plugins/audit-evidence) · [skill](plugins/audit-evidence/skills/audit-evidence/README.md) |
 
 archwyn hands draw.io diagrams to archsmith, so the two work best installed together.
 
@@ -48,7 +54,7 @@ archwyn hands draw.io diagrams to archsmith, so the two work best installed toge
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/how-it-fits-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/images/how-it-fits-light.svg">
-    <img src="docs/images/how-it-fits-light.svg" alt="How armory fits together: the marketplace offers bundles (all-pack, architect-pack, devops-pack; sre, qa and security packs planned). Each bundle installs skill plugins, and each plugin adds slash commands." width="880">
+    <img src="docs/images/how-it-fits-light.svg" alt="How armory fits together: the marketplace offers bundles (all-pack, architect-pack, devops-pack, security-pack, compliance-pack; sre and qa packs planned). Each bundle installs skill plugins, and each plugin adds slash commands." width="880">
   </picture>
 </p>
 
@@ -65,7 +71,8 @@ A bundle installs a group of skill plugins for one role in a single command. It 
 | **devops-pack** | cicd-pipeline, terraform-review, gitops, container-hardening | Available |
 | `sre-pack` | Incident review, runbooks, SLO design, observability checks | Planned |
 | `qa-pack` | Test planning, test authoring, end-to-end and API contract tests | Planned |
-| `security-pack` | Secure code review, dependency audit, IaC security scan | Planned |
+| **security-pack** | threat-model, appsec-review (supply chain, secrets, cloud posture and Kubernetes security next) | Available |
+| **compliance-pack** | compliance-gap, audit-evidence (PCI DSS, HIPAA, NIST CSF, policies and questionnaires next) | Available |
 
 Uninstalling a bundle leaves its members installed; `claude plugin prune` removes members nothing else needs.
 
@@ -90,6 +97,10 @@ Every skill is also a slash command (`/<plugin>:<skill>`), and plugins add focus
 | `/terraform-review:terraform-review` | terraform-review | `[path or plan.json] [focus]` | Review Terraform/OpenTofu code or a plan and give a verdict |
 | `/gitops:gitops` | gitops | `[design\|review\|debug] [app, path or symptom]` | Design, review or debug Argo CD and Flux delivery |
 | `/container-hardening:container-hardening` | container-hardening | `[Dockerfile, image or manifest] [focus]` | Harden a Dockerfile, image or pod spec |
+| `/threat-model:threat-model` | threat-model | `[system, feature or path] [focus]` | Build or update a threat model with a threat register |
+| `/appsec-review:appsec-review` | appsec-review | `[path, PR or base..head] [focus]` | Secure code review with a merge verdict |
+| `/compliance-gap:compliance-gap` | compliance-gap | `[soc2\|iso27001\|both] [scope]` | SOC 2 or ISO 27001 gap analysis and remediation plan |
+| `/audit-evidence:audit-evidence` | audit-evidence | `[framework and period] [controls or areas]` | Collect and index audit evidence for a period |
 
 You can also just describe the task; skills load on their own when a request matches.
 

@@ -138,6 +138,51 @@ FLOWS = {
         ],
         chips=["image by digest", "no privileged or host access", "rescan before claiming a fix"],
     ),
+    "threat-model": dict(
+        title="How threat-model builds a threat model",
+        steps=[
+            ("Scope", "blue", ["read the repo first", "routes, IaC, identity", "assumptions stated"]),
+            ("Model", "violet", ["elements and flows", "trust boundaries", "Mermaid data flow"]),
+            ("Threats", "rose", ["STRIDE per element", "LINDDUN for personal", "admin, CI, LLM paths"]),
+            ("Rate", "amber", ["likelihood x impact", "High, Medium, Low", "or your own method"]),
+            ("Register", "accent", ["controls with evidence", "mitigation and status", "top risks, questions"]),
+        ],
+        chips=["design level, no exploits", "evidence or assumption", "revisit on big changes"],
+    ),
+    "appsec-review": dict(
+        title="How appsec-review reviews code",
+        steps=[
+            ("Scope", "blue", ["diff and its callers", "framework defences", "attack surface"]),
+            ("Tools", "violet", ["semgrep, gitleaks", "osv-scanner", "leads, not findings"]),
+            ("Trace", "amber", ["untrusted sources", "to dangerous sinks", "per entry point"]),
+            ("Checklist", "rose", ["OWASP Top 10:2025", "API Top 10, ASVS 5.0", "access, auth, crypto"]),
+            ("Verdict", "accent", []),
+        ],
+        verdict=[("Block merge", "rose"), ("Merge after fixes", "amber"), ("No issues in scope", "accent")],
+        chips=["file and line per finding", "fixes in project style", "no exploit payloads"],
+    ),
+    "compliance-gap": dict(
+        title="How compliance-gap finds the gaps",
+        steps=[
+            ("Frame", "blue", ["SOC 2 or ISO 27001", "Type 1, Type 2, scope", "system boundary"]),
+            ("Evidence", "violet", ["IaC, CI, settings", "policy documents", "read-only only"]),
+            ("Assess", "amber", ["every in-scope control", "crosswalk shares proof", "Met, Partial, Gap"]),
+            ("Register", "rose", ["control and evidence", "gap and remediation", "P1, P2, P3"]),
+            ("Plan", "green", ["P1 fixes first", "change in your stack", "evidence to prepare"]),
+        ],
+        chips=["never claims compliance", "exact control IDs", "versions checked at source"],
+    ),
+    "audit-evidence": dict(
+        title="How audit-evidence collects proof",
+        steps=[
+            ("Request", "blue", ["controls and period", "systems in scope", "read-only access"]),
+            ("Collect", "violet", ["full population first", "command and timestamp", "per control folder"]),
+            ("Protect", "amber", ["redact secrets, PII", "SHA-256 every file", "never edit after"]),
+            ("Sample", "rose", ["sizes by frequency", "recorded seed", "no swapping failures"]),
+            ("Index", "green", ["INDEX.md, MISSING.md", "exceptions reported", "re-collect at end"]),
+        ],
+        chips=["never fabricated or backdated", "no settings changed", "gaps recorded honestly"],
+    ),
 }
 
 # ---------------------------------------------------------------- how it fits
@@ -149,12 +194,18 @@ BUNDLES = [
                              ("terraform-review", "/terraform-review:terraform-review"),
                              ("gitops", "/gitops:gitops"),
                              ("container-hardening", "/container-hardening:container-hardening")]),
+    ("security-pack", "rose", [("threat-model", "/threat-model:threat-model"),
+                               ("appsec-review", "/appsec-review:appsec-review")]),
+    ("compliance-pack", "green", [("compliance-gap", "/compliance-gap:compliance-gap"),
+                                  ("audit-evidence", "/audit-evidence:audit-evidence")]),
 ]
-PLANNED = [("sre-pack", "amber"), ("qa-pack", "violet"), ("security-pack", "rose")]
+PLANNED = [("sre-pack", "amber"), ("qa-pack", "violet")]
 
 
 def fits(c):
-    W, H = 1400, 700
+    W = 1400
+    rows = sum(len(m) for _, _, m in BUNDLES)
+    H = 196 + rows * 54 - len(BUNDLES) * 10 + len(BUNDLES) * 30 + 150
     label = ("How armory fits together: the marketplace offers role bundles, each bundle installs "
              "skill plugins, and each plugin adds slash commands. all-pack installs everything.")
     o = [head(W, H, label, c)]

@@ -2,6 +2,7 @@
 """Repo-level checks for the armory marketplace.
 
 Run from anywhere: python3 scripts/check_repo.py
+Check one plugin's eval cases only: python3 scripts/check_repo.py --evals-only plugins/<name>
 Exits 1 and lists every problem if a check fails. Standard library only.
 """
 from __future__ import annotations
@@ -14,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
 ROOT_README = ROOT / "README.md"
-ROLES = {"architect", "devops", "sre", "qa", "security"}
+ROLES = {"architect", "devops", "sre", "qa", "security", "compliance"}
 LIFECYCLES = {"plan", "build", "run"}
 ALL_BUNDLE = "all-pack"
 
@@ -40,6 +41,25 @@ def frontmatter(text: str) -> dict[str, str]:
         elif nested and parent:
             fields[f"{parent}.{nested.group(1)}"] = nested.group(2).strip().strip('"')
     return fields
+
+
+def check_evals(plugin_dir: Path) -> list[str]:
+    """Every eval case under evals/ has case.yaml, a non-empty prompt.md and graders/*.md."""
+    errors: list[str] = []
+    evals = plugin_dir / "evals"
+    if not evals.is_dir():
+        return errors
+    for case in sorted(evals.glob("**/case.yaml")):
+        case_dir = case.parent
+        if "results" in case_dir.relative_to(evals).parts:
+            continue
+        rel = case_dir.relative_to(ROOT)
+        prompt = case_dir / "prompt.md"
+        if not prompt.is_file() or not prompt.read_text(encoding="utf-8").strip():
+            errors.append(f"{rel}: eval case needs a non-empty prompt.md")
+        if not list((case_dir / "graders").glob("*.md")):
+            errors.append(f"{rel}: eval case needs at least one graders/*.md")
+    return errors
 
 
 def check() -> list[str]:
@@ -88,6 +108,7 @@ def check() -> list[str]:
                     errors.append(f"{name}: dependency {dep!r} is not in marketplace.json")
             continue
         skill_plugins.append(name)
+        errors.extend(check_evals(plugin_dir))
 
         for skill_md in sorted(plugin_dir.glob("skills/*/SKILL.md")):
             skill_dir = skill_md.parent
@@ -122,7 +143,10 @@ def check() -> list[str]:
 
 
 def main() -> int:
-    errors = check()
+    if len(sys.argv) == 3 and sys.argv[1] == "--evals-only":
+        errors = check_evals(Path(sys.argv[2]).resolve())
+    else:
+        errors = check()
     for err in errors:
         print(f"error: {err}")
     if errors:

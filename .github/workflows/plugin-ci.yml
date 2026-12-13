@@ -1,0 +1,80 @@
+name: Plugin CI (reusable)
+# Called by ci-<name>.yml for skill plugins that have no scripts or tests of
+# their own. Validates the plugin and checks its eval cases on every run, and
+# runs the eval suite against Claude only when a caller asks for it (manual
+# dispatch), because each run costs API calls.
+on:
+  workflow_call:
+    inputs:
+      plugin:
+        description: Plugin folder name under plugins/
+        required: true
+        type: string
+      run-evals:
+        description: Run the eval suite against Claude
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      ANTHROPIC_API_KEY:
+        required: false
+permissions: {}
+jobs:
+  validate:
+    name: Validate ${{ inputs.plugin }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install Claude Code CLI from lockfile
+        run: |
+          npm ci --prefix .github/tools --no-audit --no-fund
+          echo "${GITHUB_WORKSPACE}/.github/tools/node_modules/.bin" >> "${GITHUB_PATH}"
+      - name: Validate plugin
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+        run: claude plugin validate "plugins/${PLUGIN}"
+      - name: Check eval cases (case.yaml, prompt.md, graders)
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+        run: python3 scripts/check_repo.py --evals-only "plugins/${PLUGIN}"
+
+  evals:
+    name: Evals ${{ inputs.plugin }}
+    if: ${{ inputs.run-evals }}
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install Claude Code CLI from lockfile
+        run: |
+          npm ci --prefix .github/tools --no-audit --no-fund
+          echo "${GITHUB_WORKSPACE}/.github/tools/node_modules/.bin" >> "${GITHUB_PATH}"
+      - name: Run eval suite
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PLUGIN: ${{ inputs.plugin }}
+        run: |
+          if [ -z "${ANTHROPIC_API_KEY}" ]; then
+            echo "::warning::ANTHROPIC_API_KEY is not set; skipping evals"
+            exit 0
+          fi
+          claude plugin eval "plugins/${PLUGIN}" --trust-plugin --no-publish \
+            --runs 1 --threshold 0.8 --max-cost-usd 5

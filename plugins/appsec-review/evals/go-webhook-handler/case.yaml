@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: go-webhook-handler
+expected_outcome: |
+  Findings for the missing webhook signature check and replay protection, the shell command built from input, and the fail-open error path, with Go-specific fixes.

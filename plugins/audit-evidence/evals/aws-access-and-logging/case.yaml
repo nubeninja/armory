@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: aws-access-and-logging
+expected_outcome: |
+  Read-only AWS commands for MFA, IAM users and keys, CloudTrail and log retention, with redaction of personal data, and organisational items such as access reviews put on the missing list.

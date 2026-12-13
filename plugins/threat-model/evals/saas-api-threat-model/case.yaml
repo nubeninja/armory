@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: saas-api-threat-model
+expected_outcome: |
+  A threat model with a data flow diagram and trust boundaries, STRIDE threats tied to elements, cross-tenant access, webhook spoofing and upload risks rated, and mitigations with status; no exploit code.
