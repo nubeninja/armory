@@ -2,8 +2,8 @@
 
 Builds and refreshes draw.io (`.drawio`) AWS architecture and CI/CD diagrams from the infrastructure code in your repository, using the official AWS shapes.
 
-- **Plugin:** [archsmith](../../README.md) · **Role:** architect · **Version:** 0.2.1
-- **Install:** `/plugin install archsmith@armory` (after `/plugin marketplace add nubeninja/armory`)
+- **Plugin:** [archsmith](../../README.md) · **Role:** architect · **Version:** 0.2.2
+- **Install:** `/plugin install archsmith@clan` (after `/plugin marketplace add nubeninja/clan`)
 
 ## When it triggers
 

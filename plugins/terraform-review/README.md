@@ -3,8 +3,8 @@
 Claude Code plugin with one skill that reviews Terraform and OpenTofu code and plans before they are applied.
 
 ```
-/plugin marketplace add nubeninja/armory
-/plugin install terraform-review@armory
+/plugin marketplace add nubeninja/clan
+/plugin install terraform-review@clan
 ```
 
 Part of [devops-pack](../devops-pack). Skill docs: [skills/terraform-review](skills/terraform-review/README.md).

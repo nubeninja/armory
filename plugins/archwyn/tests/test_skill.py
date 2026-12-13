@@ -214,13 +214,13 @@ class TestEvals(unittest.TestCase):
 
 
 class PluginPackagingTests(unittest.TestCase):
-    """The plugin installs from the armory marketplace at the repo root."""
+    """The plugin installs from the clan marketplace at the repo root."""
 
     def setUp(self):
         self.plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
         market = json.loads((ROOT.parent.parent / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
         self.entry = next((p for p in market["plugins"] if p["name"] == "archwyn"), None)
-        self.assertIsNotNone(self.entry, "archwyn missing from the armory marketplace.json")
+        self.assertIsNotNone(self.entry, "archwyn missing from the clan marketplace.json")
         self.skill = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
 
     def test_versions_match(self):

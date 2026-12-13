@@ -65,26 +65,26 @@ def build(t):
     c = THEMES[t]
     o = []
     a = o.append
-    label = ("armory: Claude skills for the whole platform team, from architect to "
+    label = ("Nubeninja Clan: Claude skills for the whole platform team, from architect to "
              "DevOps, SRE, QA, security and compliance, in one Claude Code plugin marketplace")
     a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 640" width="1400" height="640" '
       f'role="img" aria-label="{label}"><title>{label}</title><style>{STYLE}</style>')
     a(f'<rect width="1400" height="640" fill="{c["bg"]}"/><g font-family="{SANS}">')
 
     # Command pill with blinking cursor
-    a(f'<rect x="40" y="60" width="470" height="54" rx="27" fill="{c["accent_bg"]}" stroke="{c["accent"]}" stroke-width="2"/>')
+    a(f'<rect x="40" y="60" width="444" height="54" rx="27" fill="{c["accent_bg"]}" stroke="{c["accent"]}" stroke-width="2"/>')
     a(f'<text x="64" y="95" font-size="22" fill="{c["accent"]}" font-family="{MONO}">'
-      f'/plugin install all-pack@armory</text>')
-    a(f'<rect class="blink" x="482" y="74" width="3" height="28" fill="{c["accent"]}"/>')
+      f'/plugin install all-pack@clan</text>')
+    a(f'<rect class="blink" x="456" y="74" width="3" height="28" fill="{c["accent"]}"/>')
 
     # Wordmark and copy
     a(f'<text x="36" y="236" font-size="112" fill="{c["fg"]}" font-weight="800" letter-spacing="-4">'
-      f'arm<tspan fill="{c["accent"]}">ory</tspan></text>')
+      f'cl<tspan fill="{c["accent"]}">an</tspan></text>')
     for i, line in enumerate(["Skills for the whole", "platform team, in one", "plugin marketplace"]):
         a(f'<text x="40" y="{300 + 42 * i}" font-size="34" fill="{c["fg"]}" font-weight="700">{line}</text>')
     for i, line in enumerate(["Claude Code skills and role bundles.",
                               "Install one skill, one role pack, or",
-                              "the whole team with a single command."]):
+                              "the whole clan with a single command."]):
         a(f'<text x="40" y="{444 + 34 * i}" font-size="24" fill="{c["muted"]}">{line}</text>')
 
     # Role chips
@@ -108,8 +108,8 @@ def build(t):
 
     # Right panel: bundles
     a(f'<rect x="900" y="30" width="470" height="580" rx="16" fill="{c["panel"]}" stroke="{c["accent"]}" stroke-width="3"/>')
-    a(f'<rect x="914" y="12" width="264" height="30" fill="{c["bg"]}"/>')
-    a(f'<text x="924" y="37" font-size="24" fill="{c["accent"]}" font-weight="700">Marketplace: armory</text>')
+    a(f'<rect x="914" y="12" width="232" height="30" fill="{c["bg"]}"/>')
+    a(f'<text x="924" y="37" font-size="24" fill="{c["accent"]}" font-weight="700">Marketplace: clan</text>')
 
     y = 60
     for i, (name, key, members, status) in enumerate(PACKS):
@@ -139,7 +139,7 @@ def build(t):
     a(f'<rect class="install" x="924" y="556" width="432" height="16" rx="8" fill="{c["accent"]}"/>')
     a(f'<text class="shine" x="1356" y="540" font-size="19" fill="{c["fg"]}" font-weight="700" text-anchor="end">'
       f'{len(CATALOG)} skills · {sum(p[3] == "ready" for p in PACKS) + 1} bundles</text>')
-    a(f'<text x="924" y="596" font-size="16" fill="{c["muted"]}" font-family="{MONO}">/plugin marketplace add nubeninja/armory</text>')
+    a(f'<text x="924" y="596" font-size="16" fill="{c["muted"]}" font-family="{MONO}">/plugin marketplace add nubeninja/clan</text>')
 
     a('</g></svg>')
     return "".join(o)

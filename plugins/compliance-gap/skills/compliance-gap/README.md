@@ -3,7 +3,7 @@
 Answers "how far are we from SOC 2 or ISO 27001?" with a control-by-control gap register built from evidence, not guesses, and a remediation plan ordered by what an auditor would flag first.
 
 - **Plugin:** [compliance-gap](../../README.md) · **Role:** compliance · **Version:** 0.1.0
-- **Install:** `/plugin install compliance-gap@armory`, or `/plugin install compliance-pack@armory`
+- **Install:** `/plugin install compliance-gap@clan`, or `/plugin install compliance-pack@clan`
 
 ## When it triggers
 

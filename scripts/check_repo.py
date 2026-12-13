@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repo-level checks for the armory marketplace.
+"""Repo-level checks for the clan marketplace.
 
 Run from anywhere: python3 scripts/check_repo.py
 Check one plugin's eval cases only: python3 scripts/check_repo.py --evals-only plugins/<name>
@@ -152,7 +152,7 @@ def main() -> int:
     if errors:
         print(f"{len(errors)} problem(s) found")
         return 1
-    print("armory repo checks passed")
+    print("clan repo checks passed")
     return 0
 
 

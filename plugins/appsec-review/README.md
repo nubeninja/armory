@@ -3,8 +3,8 @@
 Claude Code plugin with one skill for secure code review. It reviews pull requests, diffs and codebases against OWASP Top 10:2025, OWASP ASVS 5.0 and the OWASP API Security Top 10, traces untrusted input to dangerous sinks, and gives file and line findings with fixes.
 
 ```
-/plugin marketplace add nubeninja/armory
-/plugin install appsec-review@armory
+/plugin marketplace add nubeninja/clan
+/plugin install appsec-review@clan
 ```
 
 Part of [security-pack](../security-pack). Skill docs: [skills/appsec-review](skills/appsec-review/README.md).

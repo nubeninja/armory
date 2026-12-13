@@ -3,7 +3,7 @@
 Reviews and hardens Dockerfiles, container images and Kubernetes pod specs: minimal pinned base images, multi-stage builds, non-root users, no secrets in layers, vulnerability scanning, SBOMs, signing, and restricted pod security settings.
 
 - **Plugin:** [container-hardening](../../README.md) · **Role:** devops · **Version:** 0.1.0
-- **Install:** `/plugin install container-hardening@armory`, or `/plugin install devops-pack@armory`
+- **Install:** `/plugin install container-hardening@clan`, or `/plugin install devops-pack@clan`
 
 ## When it triggers
 

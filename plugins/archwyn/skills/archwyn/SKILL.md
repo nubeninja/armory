@@ -5,7 +5,7 @@ argument-hint: "[design|review|deck|diagram] [what you need, e.g. 'AWS landing z
 license: Apache-2.0
 compatibility: Works with no dependencies for advisory output. scripts/ need Python 3.9+; generate_pptx.py needs python-pptx; YAML input needs PyYAML. Web access is recommended for verifying current pricing and service facts. The archsmith skill (same marketplace) is the recommended companion for draw.io diagrams.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   author: "Parth Mewada"
   role: architect
   lifecycle: plan
@@ -147,7 +147,7 @@ archwyn owns the architecture. When the request is hands-on work on one artifact
 | Set up, review or debug Argo CD or Flux | `gitops` (`/gitops:gitops`) |
 | Harden a Dockerfile, image or pod spec | `container-hardening` (`/container-hardening:container-hardening`) |
 
-If the skill is not installed, say so, give the install command (`/plugin install devops-pack@armory` or the single plugin), and continue with the references below.
+If the skill is not installed, say so, give the install command (`/plugin install devops-pack@clan` or the single plugin), and continue with the references below.
 
 Read `references/devsecops.md` before generating IaC or pipelines and `references/kubernetes.md` before Kubernetes manifests. Every artifact:
 - Starts with a header comment: purpose, maturity label (`EXAMPLE`, `PROTOTYPE`, `PRODUCTION-READY`), assumptions, and what must be changed before use.
@@ -163,7 +163,7 @@ Run `python3 scripts/validate_artifacts.py <path>` on generated IaC, Kubernetes 
 Read `references/architecture-diagrams.md`. A diagram must show real components, labelled relationships with direction, and trust, network and account boundaries. Never draw a component that isn't in the design.
 
 - **draw.io files, AWS reference-style diagrams, slide tabs for presenting, or diagrams drawn from existing Terraform, CloudFormation, CDK, Helm or workflow files: use the `archsmith` skill** (command `/archsmith:diagram`). Give it the scope and the decisions already agreed; it reads facts from the repo and writes the `.drawio` file. Do not hand-write draw.io XML. archsmith draws official AWS shapes; services on other clouds appear as labelled boxes, so say so when the design is Azure or GCP.
-- If archsmith is not installed, say so, give the install commands (`/plugin marketplace add nubeninja/armory`, then `/plugin install archsmith@armory`), and meanwhile fall back to Mermaid or the bundled generator's simple draw.io output.
+- If archsmith is not installed, say so, give the install commands (`/plugin marketplace add nubeninja/clan`, then `/plugin install archsmith@clan`), and meanwhile fall back to Mermaid or the bundled generator's simple draw.io output.
 - **Text diagrams stay here:** default to Mermaid (renders in most Markdown tools); use C4 levels for software structure; use PlantUML or Structurizr DSL when asked or when the target tool needs them. archsmith does not produce these.
 
 **Write a compact model, not diagram code.** For Mermaid, PlantUML, Structurizr or the fallback draw.io output, write one short YAML or JSON model (components, relationships, boundaries) and let the script generate every format from it, instead of writing each format by hand. For draw.io, give archsmith the scope and decisions; do not spend tokens on XML. Run `python3 scripts/generate_architecture_diagrams.py model.yaml --out diagrams/`. Validate with `python3 scripts/validate_diagrams.py diagrams/`.

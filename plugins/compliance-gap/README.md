@@ -3,8 +3,8 @@
 Claude Code plugin with one skill for compliance gap analysis. It maps your repo, IaC, pipelines and documents to SOC 2 and ISO/IEC 27001:2022 controls, marks each control Met, Partial, Gap or Not assessable from repo, and gives a prioritised remediation plan. A shared crosswalk lets one piece of evidence count for both frameworks.
 
 ```
-/plugin marketplace add nubeninja/armory
-/plugin install compliance-gap@armory
+/plugin marketplace add nubeninja/clan
+/plugin install compliance-gap@clan
 ```
 
 Part of [compliance-pack](../compliance-pack). Skill docs: [skills/compliance-gap](skills/compliance-gap/README.md).

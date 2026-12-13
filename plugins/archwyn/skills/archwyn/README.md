@@ -2,8 +2,8 @@
 
 A principal cloud and enterprise architect. Designs, reviews, migrates, costs and presents architectures for AWS, Azure, GCP, hybrid, multi-cloud, on-premises and Kubernetes, and produces documents, IaC and editable PowerPoint decks.
 
-- **Plugin:** [archwyn](../../README.md) · **Role:** architect · **Version:** 1.0.1
-- **Install:** `/plugin install archwyn@armory` (after `/plugin marketplace add nubeninja/armory`), then `/archwyn:setup`
+- **Plugin:** [archwyn](../../README.md) · **Role:** architect · **Version:** 1.0.2
+- **Install:** `/plugin install archwyn@clan` (after `/plugin marketplace add nubeninja/clan`), then `/archwyn:setup`
 
 ## When it triggers
 

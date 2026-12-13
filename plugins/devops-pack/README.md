@@ -1,6 +1,6 @@
 # devops-pack
 
-Bundle for DevOps and platform engineers. Installing it installs these skill plugins from the armory marketplace:
+Bundle for DevOps and platform engineers. Installing it installs these skill plugins from the clan marketplace:
 
 | Plugin | What it adds |
 |---|---|
@@ -10,8 +10,8 @@ Bundle for DevOps and platform engineers. Installing it installs these skill plu
 | [container-hardening](../container-hardening) | Harden Dockerfiles, images and Kubernetes pod specs |
 
 ```
-/plugin marketplace add nubeninja/armory
-/plugin install devops-pack@armory
+/plugin marketplace add nubeninja/clan
+/plugin install devops-pack@clan
 ```
 
-The bundle has no skills or commands of its own. Each member keeps its own command and version. Uninstalling the bundle leaves the members installed; remove them with `/plugin uninstall <name>@armory` or `claude plugin prune`.
+The bundle has no skills or commands of its own. Each member keeps its own command and version. Uninstalling the bundle leaves the members installed; remove them with `/plugin uninstall <name>@clan` or `claude plugin prune`.

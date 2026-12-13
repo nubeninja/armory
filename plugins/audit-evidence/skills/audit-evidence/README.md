@@ -3,7 +3,7 @@
 Collects evidence an auditor can trust: system-generated, complete for the period, traceable to the command that produced it, and unchanged after collection. Gaps and exceptions are recorded, never papered over.
 
 - **Plugin:** [audit-evidence](../../README.md) · **Role:** compliance · **Version:** 0.1.0
-- **Install:** `/plugin install audit-evidence@armory`, or `/plugin install compliance-pack@armory`
+- **Install:** `/plugin install audit-evidence@clan`, or `/plugin install compliance-pack@clan`
 
 ## When it triggers
 

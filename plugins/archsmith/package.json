@@ -1,12 +1,12 @@
 {
   "name": "archsmith",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Claude Code plugin and portable skill that builds draw.io AWS architecture and CI/CD diagrams from your repo's IaC.",
   "license": "Apache-2.0",
   "author": { "name": "Parth Mewada", "url": "https://github.com/nubeninja" },
-  "homepage": "https://github.com/nubeninja/armory/tree/main/plugins/archsmith#readme",
-  "repository": { "type": "git", "url": "git+https://github.com/nubeninja/armory.git", "directory": "plugins/archsmith" },
-  "bugs": { "url": "https://github.com/nubeninja/armory/issues" },
+  "homepage": "https://github.com/nubeninja/clan/tree/main/plugins/archsmith#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/nubeninja/clan.git", "directory": "plugins/archsmith" },
+  "bugs": { "url": "https://github.com/nubeninja/clan/issues" },
   "keywords": ["drawio", "aws", "architecture-diagram", "terraform", "claude-code", "skill"],
   "bin": { "archsmith": "bin/archsmith.js" },
   "files": [

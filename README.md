@@ -2,11 +2,13 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/images/hero-light.svg">
-    <img src="docs/images/hero-light.svg" alt="armory: Claude skills for the whole platform team, from architect to DevOps, SRE, QA and security, in one Claude Code plugin marketplace" width="880">
+    <img src="docs/images/hero-light.svg" alt="Nubeninja Clan: Claude skills for the whole platform team, from architect to DevOps, SRE, QA and security, in one Claude Code plugin marketplace" width="880">
   </picture>
 </p>
 
-# Nubeninja Armory
+# Nubeninja Clan
+
+> Formerly **armory**. If you added the old marketplace, run `/plugin marketplace remove armory`, then add `nubeninja/clan` and reinstall your plugins with `@clan`.
 
 Claude skills for cloud architecture, diagrams, DevOps, SRE, QA, security and compliance work, in one Claude Code plugin marketplace. Install one skill, a role bundle, or everything.
 
@@ -15,21 +17,21 @@ Claude skills for cloud architecture, diagrams, DevOps, SRE, QA, security and co
 Add the marketplace once in Claude Code:
 
 ```
-/plugin marketplace add nubeninja/armory
+/plugin marketplace add nubeninja/clan
 ```
 
 Then install what you need:
 
 ```
-/plugin install archwyn@armory          # one skill plugin
-/plugin install architect-pack@armory   # a role bundle (archwyn + archsmith)
-/plugin install devops-pack@armory      # CI/CD, Terraform, GitOps, containers
-/plugin install security-pack@armory    # threat models, secure code review
-/plugin install compliance-pack@armory  # SOC 2 and ISO 27001 gaps, audit evidence
-/plugin install all-pack@armory         # everything
+/plugin install archwyn@clan          # one skill plugin
+/plugin install architect-pack@clan   # a role bundle (archwyn + archsmith)
+/plugin install devops-pack@clan      # CI/CD, Terraform, GitOps, containers
+/plugin install security-pack@clan    # threat models, secure code review
+/plugin install compliance-pack@clan  # SOC 2 and ISO 27001 gaps, audit evidence
+/plugin install all-pack@clan         # everything
 ```
 
-Browse everything with `/plugin` and open the **armory** marketplace. Update with `/plugin marketplace update armory`.
+Browse everything with `/plugin` and open the **clan** marketplace. Update with `/plugin marketplace update clan`.
 
 ## Catalogue
 
@@ -54,20 +56,20 @@ archwyn hands draw.io diagrams to archsmith, so the two work best installed toge
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/how-it-fits-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/images/how-it-fits-light.svg">
-    <img src="docs/images/how-it-fits-light.svg" alt="How armory fits together: the marketplace offers bundles (all-pack, architect-pack, devops-pack, security-pack, compliance-pack; sre and qa packs planned). Each bundle installs skill plugins, and each plugin adds slash commands." width="880">
+    <img src="docs/images/how-it-fits-light.svg" alt="How the clan fits together: the marketplace offers bundles (all-pack, architect-pack, devops-pack, security-pack, compliance-pack; sre and qa packs planned). Each bundle installs skill plugins, and each plugin adds slash commands." width="880">
   </picture>
 </p>
 
 A bundle installs a group of skill plugins for one role in a single command. It has no skills of its own: it depends on the member plugins, so their commands keep their names (`/archwyn:design`, `/archsmith:diagram`).
 
 ```
-/plugin install architect-pack@armory
+/plugin install architect-pack@clan
 ```
 
 | Bundle | Installs | Status |
 |---|---|---|
 | **architect-pack** | archwyn, archsmith | Available |
-| **all-pack** | Every skill plugin in the armory | Available |
+| **all-pack** | Every skill plugin in the clan | Available |
 | **devops-pack** | cicd-pipeline, terraform-review, gitops, container-hardening | Available |
 | `sre-pack` | Incident review, runbooks, SLO design, observability checks | Planned |
 | `qa-pack` | Test planning, test authoring, end-to-end and API contract tests | Planned |
@@ -127,8 +129,8 @@ archsmith and archwyn used to live in their own repos, each with its own `nubeni
 
 ```
 /plugin marketplace remove nubeninja
-/plugin marketplace add nubeninja/armory
-/plugin install archsmith@armory
+/plugin marketplace add nubeninja/clan
+/plugin install archsmith@clan
 ```
 
 Both plugins keep their full git history under `plugins/`.

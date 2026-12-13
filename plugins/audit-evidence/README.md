@@ -3,8 +3,8 @@
 Claude Code plugin with one skill that collects audit evidence for SOC 2 and ISO 27001. It runs read-only commands against GitHub, your cloud accounts and the repo, files each artefact by control ID with the command, timestamp, period and SHA-256 hash, and writes an index and a list of what is still missing.
 
 ```
-/plugin marketplace add nubeninja/armory
-/plugin install audit-evidence@armory
+/plugin marketplace add nubeninja/clan
+/plugin install audit-evidence@clan
 ```
 
 Part of [compliance-pack](../compliance-pack). Skill docs: [skills/audit-evidence](skills/audit-evidence/README.md).
