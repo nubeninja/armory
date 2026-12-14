@@ -86,9 +86,17 @@ jobs:
           fi
           claude auth status || true   # shows which credential source won
           mkdir -p eval-out
+          status=0
           claude plugin eval "plugins/${PLUGIN}" --trust-plugin --no-publish \
             --runs 1 --concurrency 4 --threshold 0.8 --max-cost-usd 5 --allow-tools Write Edit Bash \
-            --json eval-out/result.json --report eval-out/report.html
+            --output-dir eval-out --report eval-out/report.html 2>&1 | tee eval-out/eval.log || status=$?
+          {
+            echo "### Evals: ${PLUGIN}"
+            echo '```'
+            sed -E 's/\x1b\[[0-9;]*m//g' eval-out/eval.log | tail -n 60
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
       - name: Stop Anthropic federation
         if: ${{ always() }}
         uses: ./.github/actions/anthropic-federation-stop
