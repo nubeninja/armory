@@ -67,6 +67,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-claude-cli
+      - name: Set up the eval sandbox
+        uses: ./.github/actions/setup-eval-sandbox
       - name: Authenticate to Claude (workload identity federation)
         uses: ./.github/actions/anthropic-federation
         with:

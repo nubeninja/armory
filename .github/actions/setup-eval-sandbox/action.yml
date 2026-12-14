@@ -1,0 +1,17 @@
+name: Set up the eval sandbox
+description: >-
+  Install bubblewrap and socat and allow unprivileged user namespaces, so that
+  `claude plugin eval` can confine the shell tools it runs on a GitHub runner.
+runs:
+  using: composite
+  steps:
+    - name: Install the sandbox backend
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update -qq
+        sudo apt-get install -y --no-install-recommends bubblewrap socat
+        # Ubuntu 24.04 runners block unprivileged user namespaces through AppArmor.
+        sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+        bwrap --unshare-all --ro-bind / / true
+        echo "bubblewrap can confine processes on this runner"

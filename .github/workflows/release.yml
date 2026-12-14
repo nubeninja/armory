@@ -77,6 +77,8 @@ jobs:
           claude plugin validate .
           claude plugin validate "plugins/${PLUGIN}"
           python3 scripts/check_repo.py --evals-only "plugins/${PLUGIN}"
+      - name: Set up the eval sandbox
+        uses: ./.github/actions/setup-eval-sandbox
       - name: Authenticate to Claude (workload identity federation)
         uses: ./.github/actions/anthropic-federation
         with:
