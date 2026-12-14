@@ -1,0 +1,21 @@
+name: Set up the pinned Claude Code CLI
+description: Node 22 plus the Claude Code CLI installed from .github/tools/package-lock.json.
+inputs:
+  cache:
+    description: Restore the npm cache. CI uses "true"; release workflows pass "false" so they never restore a shared cache.
+    required: false
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: "22"
+        cache: ${{ inputs.cache == 'true' && 'npm' || '' }}
+        cache-dependency-path: .github/tools/package-lock.json
+        package-manager-cache: ${{ inputs.cache == 'true' }}
+    - name: Install Claude Code CLI from lockfile
+      shell: bash
+      run: | # zizmor: ignore[github-env] fixed path to the lockfile-installed CLI, no untrusted input
+        npm ci --prefix .github/tools --no-audit --no-fund
+        echo "${GITHUB_WORKSPACE}/.github/tools/node_modules/.bin" >> "${GITHUB_PATH}"

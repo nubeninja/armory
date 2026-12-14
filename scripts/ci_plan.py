@@ -9,7 +9,7 @@ Prints `plugins=<json list>` and `has_plugins=true|false` for $GITHUB_OUTPUT.
 A plugin is planned when a file under plugins/<name>/ changed, or when its own entry in the root
 .claude-plugin/marketplace.json changed (so bumping one plugin does not retest the others).
 A change to shared CI (scripts/, templates/, .github/workflows/plugin-ci.yml or ci.yml,
-.github/tools/) plans every plugin. If the base cannot be compared (first push, force push,
+.github/tools/, .github/actions/) plans every plugin. If the base cannot be compared (first push, force push,
 shallow history), every plugin is planned. Standard library only.
 """
 
@@ -22,7 +22,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MARKETPLACE = ".claude-plugin/marketplace.json"
-SHARED = ("scripts/", "templates/", ".github/tools/", ".github/workflows/ci.yml", ".github/workflows/plugin-ci.yml")
+SHARED = (
+    "scripts/",
+    "templates/",
+    ".github/tools/",
+    ".github/actions/",
+    ".github/workflows/ci.yml",
+    ".github/workflows/plugin-ci.yml",
+)
 
 
 def git(*args: str) -> str | None:

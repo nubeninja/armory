@@ -17,7 +17,7 @@ Clan is a Claude Code plugin marketplace. Each plugin lives in `plugins/<name>/`
 3. Add a row to the **Catalogue** table and one row per command to the **Slash commands** table in the root `README.md`. Every skill is a command named `/<plugin>:<skill>`, and every file in `commands/` is `/<plugin>:<file name>`.
 4. Add the plugin to the `dependencies` of `plugins/all-pack` and of its role bundle (`plugins/<role>-pack`), and bump each bundle's version. To start a new bundle, copy `plugins/architect-pack`: a bundle is a `plugin.json` with `dependencies` and a README, nothing else.
 5. CI needs no new file: `.github/workflows/ci.yml` picks up any plugin listed in `marketplace.json` and validates it whenever its folder or marketplace entry changes. If the plugin has its own tests, add a job for them to `ci.yml` (see the `archwyn` job) and list it under `ci-ok`'s `needs`.
-6. Give every skill at least one eval case in `evals/<case>/` (`case.yaml`, `prompt.md`, `graders/*.md`). The checker enforces the layout; run the suite with `claude plugin eval plugins/<name>`, or dispatch the plugin's CI workflow to run it in GitHub (needs the `ANTHROPIC_API_KEY` secret).
+6. Give every skill at least one eval case in `evals/<case>/` (`case.yaml`, `prompt.md`, `graders/*.md`). The checker enforces the layout; run the suite with `claude plugin eval plugins/<name>`, or dispatch the plugin's CI workflow to run it in GitHub (signs in with workload identity federation, see `docs/RELEASING.md`).
 
 ## Add a plugin that lives in its own repo
 

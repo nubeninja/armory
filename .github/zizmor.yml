@@ -1,0 +1,6 @@
+# zizmor configuration. The self-repository audit asks for GitHub's newer '$/...' syntax for
+# local reusable workflows and actions, but actionlint (1.7.x) rejects it, and actionlint is the
+# check that must pass. Keep './...' and revisit when actionlint supports '$/'.
+rules:
+  self-repository:
+    disable: true

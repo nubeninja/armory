@@ -1,7 +1,9 @@
 name: Plugin CI (reusable)
 # Called by ci.yml once per changed plugin. Validates the plugin and checks its
 # eval cases on every run, and runs the eval suite against Claude only when a
-# caller asks for it (manual dispatch), because each run costs API calls.
+# caller asks for it (manual dispatch), because each run costs API calls. The eval job
+# authenticates with workload identity federation: no API key is stored. The Anthropic
+# federation rule only accepts tokens from this repository's main, release/* and release tags.
 on:
   workflow_call:
     inputs:
@@ -15,7 +17,13 @@ on:
         type: boolean
         default: false
     secrets:
-      ANTHROPIC_API_KEY:
+      ANTHROPIC_ORGANIZATION_ID:
+        required: false
+      ANTHROPIC_FEDERATION_RULE_ID:
+        required: false
+      ANTHROPIC_SERVICE_ACCOUNT_ID:
+        required: false
+      ANTHROPIC_WORKSPACE_ID:
         required: false
 permissions: {}
 jobs:
@@ -26,18 +34,13 @@ jobs:
     permissions:
       contents: read
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "22"
-          cache: npm   # CI only; release workflows never restore a cache
-          cache-dependency-path: .github/tools/package-lock.json
-      - name: Install Claude Code CLI from lockfile
-        run: |
-          npm ci --prefix .github/tools --no-audit --no-fund
-          echo "${GITHUB_WORKSPACE}/.github/tools/node_modules/.bin" >> "${GITHUB_PATH}"
+      - uses: ./.github/actions/setup-claude-cli
       - name: Validate plugin
         env:
           PLUGIN: ${{ inputs.plugin }}
@@ -55,27 +58,26 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
+      id-token: write # GitHub OIDC token for Anthropic workload identity federation
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: ./.github/actions/setup-claude-cli
+      - name: Authenticate to Claude (workload identity federation)
+        uses: ./.github/actions/anthropic-federation
         with:
-          node-version: "22"
-          cache: npm   # CI only; release workflows never restore a cache
-          cache-dependency-path: .github/tools/package-lock.json
-      - name: Install Claude Code CLI from lockfile
-        run: |
-          npm ci --prefix .github/tools --no-audit --no-fund
-          echo "${GITHUB_WORKSPACE}/.github/tools/node_modules/.bin" >> "${GITHUB_PATH}"
+          organization-id: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+          federation-rule-id: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID }}
+          service-account-id: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          workspace-id: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
       - name: Run eval suite
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PLUGIN: ${{ inputs.plugin }}
         run: |
-          if [ -z "${ANTHROPIC_API_KEY}" ]; then
-            echo "::warning::ANTHROPIC_API_KEY is not set; skipping evals"
-            exit 0
-          fi
+          claude auth status || true   # shows which credential source won
           claude plugin eval "plugins/${PLUGIN}" --trust-plugin --no-publish \
             --runs 1 --threshold 0.8 --max-cost-usd 5 --allow-tools Write Edit Bash
