@@ -4,7 +4,8 @@ name: CI
 # plugin-ci.yml, and archwyn also runs its own tests. `ci ok` always
 # reports, so it can be the required status check on main (path-filtered workflows
 # that skip never report). Dispatch it by hand to check one or every plugin, and
-# to run the eval suites against Claude (uses API credits, needs ANTHROPIC_API_KEY).
+# to run the eval suites against Claude (uses API credits; signs in with workload identity
+# federation, see docs/RELEASING.md).
 on:
   push:
     branches: [main]
@@ -34,6 +35,9 @@ jobs:
       plugins: ${{ steps.plan.outputs.plugins }}
       has_plugins: ${{ steps.plan.outputs.has_plugins }}
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -70,6 +74,9 @@ jobs:
     permissions:
       contents: read
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -77,15 +84,7 @@ jobs:
         run: python3 scripts/check_repo.py
       - name: Release and CI script tests
         run: python3 -m unittest discover -s scripts/tests -v
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: .github/tools/package-lock.json
-      - name: Install Claude Code CLI from lockfile
-        run: |
-          npm ci --prefix .github/tools --no-audit --no-fund
-          echo "${GITHUB_WORKSPACE}/.github/tools/node_modules/.bin" >> "${GITHUB_PATH}"
+      - uses: ./.github/actions/setup-claude-cli
       - name: Validate the marketplace manifest
         run: claude plugin validate .
 
@@ -99,12 +98,16 @@ jobs:
         plugin: ${{ fromJSON(needs.plan.outputs.plugins) }}
     permissions:
       contents: read
+      id-token: write # lets plugin-ci.yml's eval job request a GitHub OIDC token (federation)
     uses: ./.github/workflows/plugin-ci.yml
     with:
       plugin: ${{ matrix.plugin }}
       run-evals: ${{ github.event_name == 'workflow_dispatch' && inputs.run-evals }}
     secrets:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ANTHROPIC_ORGANIZATION_ID: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_FEDERATION_RULE_ID: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
 
   archwyn:
     name: archwyn tests (Python 3.12)
@@ -118,6 +121,9 @@ jobs:
       run:
         working-directory: plugins/archwyn
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false

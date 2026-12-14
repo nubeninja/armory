@@ -9,6 +9,12 @@ plugin release is tagged `<name>-vX.Y.Z` with those notes as its GitHub release.
 
 ### Added
 
+- Evals sign in to Claude with workload identity federation instead of a stored
+  `ANTHROPIC_API_KEY` (composite action `.github/actions/anthropic-federation`; the Console rule
+  accepts only this repository's `main`, `release/*` and tags). Shared setup moved to
+  `.github/actions/setup-claude-cli`. `security.yml` has a `security ok` aggregate job, every
+  job runs harden-runner, gitleaks is 8.30.1, and `docs/RELEASING.md` lists the rulesets and
+  Actions settings.
 - Release process modeled on gaugeloom: one release per plugin, tagged `<plugin>-vX.Y.Z`
   (pre-releases `-alpha.N`, `-beta.N`, `-rc.N`), a `CHANGELOG.md` in every plugin,
   `scripts/release.py` (`status`, `bump`, `check`, `notes`), and a `release` workflow that
@@ -29,8 +35,8 @@ plugin release is tagged `<name>-vX.Y.Z` with those notes as its GitHub release.
   archsmith, cicd-pipeline, container-hardening, gitops and terraform-review, and routing graders
   (`tool_used: Skill`) that check each skill fires for its own requests and stays quiet for
   another skill's (`routing-not-for-me` case in every skill plugin).
-- Release eval gate: when the `ANTHROPIC_API_KEY` secret is set, a release runs the plugin's eval
-  suite (one run per case, at most $5) and needs a 0.8 score; the result goes in the release notes.
+- Release eval gate: a release runs the plugin's eval suite (one run per case, at most $5) and
+  needs a 0.8 score; the result goes in the release notes.
 - External plugins: `gaugeloom` is listed from its own repo, pinned to its release tag
   (`v0.1.0-beta.2`), and is part of `devops-pack` and `all-pack`. `scripts/sync_external.py` and
   the daily `sync-external.yml` workflow open a pull request when it releases.

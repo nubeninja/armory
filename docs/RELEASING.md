@@ -162,15 +162,54 @@ release tag, and its `version` matches that tag:
 - Never list the same plugin from two marketplaces in one install; users should install it from
   clan or from its own marketplace, not both.
 
-## Repository settings to turn on once (GitHub UI)
+## Repository settings (GitHub UI)
 
-- **Environments:** create `release` with yourself as a required reviewer, and limit it to tags
-  matching `*-v*`.
-- **Tag ruleset** on `*-v*`: only maintainers can create them, and block update and deletion (the
-  marketplace points users at these tags, so a moved tag changes what they install).
-- **Branch ruleset** on `main`: require pull requests and the `ci ok` and `Security`
-  checks; block force pushes and deletion.
-- **Code security:** secret scanning with push protection, Dependabot alerts, private
-  vulnerability reporting (SECURITY.md points to it).
-- **Actions:** require actions pinned to a full-length commit SHA, and read-only workflow
-  permissions by default.
+The workflows are only half of the protection; these settings make them hold against outsiders.
+
+**Rulesets** (Settings > Rules). Nobody but a repository admin can push, tag or delete:
+
+- **Main**: pull requests required, force pushes and deletion blocked, signed commits, and the
+  required checks **`ci ok`** and **`security ok`** (one aggregate job per workflow, so a plugin
+  that was not planned never leaves a check "expected").
+- **Release branches** (`release/*`, `release/**/*`): creation, update, deletion and force push
+  restricted to repository admins. The Anthropic federation rule trusts these branches, so nobody
+  else may create one.
+- **Release tags** (`*-v*`): creation, update, deletion and force push restricted to repository
+  admins. The marketplace points users at these tags, so a moved tag changes what they install.
+
+**Actions** (Settings > Actions > General):
+
+- Fork pull request workflows: require approval for all outside contributors.
+- Workflow permissions: read repository contents only; Actions cannot approve pull requests.
+- Allow actions: only those pinned to a full-length commit SHA.
+
+**Environments:** `release`, with yourself as a required reviewer, limited to tags matching `*-v*`.
+
+**Code security:** secret scanning with push protection, Dependabot alerts, private vulnerability
+reporting (SECURITY.md points to it).
+
+**Secrets** (Settings > Secrets and variables > Actions): `CLAN_SYNC_TOKEN` (see External plugins)
+and the four federation IDs below. There is no `ANTHROPIC_API_KEY`.
+
+### Claude access for evals: workload identity federation
+
+Evals run in GitHub Actions without a stored API key. The job asks GitHub for an OIDC token for
+`https://api.anthropic.com` (`.github/actions/anthropic-federation`), and Claude Code exchanges it
+for a short-lived Anthropic token. The Claude Console holds the other half: a service account and
+a federation rule (Console > Keys > Workload identity) that accepts a token only when this CEL
+condition holds:
+
+```
+claims.repository == "nubeninja/clan"
+&& claims.repository_owner_id == "87979554"
+&& (claims.ref == "refs/heads/main" || claims.ref.startsWith("refs/heads/release/")
+    || claims.ref.startsWith("refs/tags/"))
+&& (claims.event_name == "push" || claims.event_name == "workflow_dispatch")
+```
+
+So only this repository, on `main`, `release/*` or a tag, for a push or a manual run. Fork pull
+requests never match, and they get no OIDC token or secrets anyway. Secrets, all repository
+secrets: `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_FEDERATION_RULE_ID`,
+`ANTHROPIC_SERVICE_ACCOUNT_ID`, `ANTHROPIC_WORKSPACE_ID` (IDs, not credentials). To run the evals
+by hand: Actions > CI > Run workflow on `main`, tick `run-evals`. If `claude auth status` in the
+job log does not show federation, check the rule and the Console's authentication history.
