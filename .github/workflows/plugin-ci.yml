@@ -87,7 +87,7 @@ jobs:
           claude auth status || true   # shows which credential source won
           mkdir -p eval-out
           claude plugin eval "plugins/${PLUGIN}" --trust-plugin --no-publish \
-            --runs 1 --threshold 0.8 --max-cost-usd 5 --allow-tools Write Edit Bash \
+            --runs 1 --concurrency 4 --threshold 0.8 --max-cost-usd 5 --allow-tools Write Edit Bash \
             --json eval-out/result.json --report eval-out/report.html
       - name: Stop Anthropic federation
         if: ${{ always() }}
