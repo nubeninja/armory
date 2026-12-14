@@ -101,6 +101,9 @@ jobs:
             --threshold 0.8 --max-cost-usd 5 --allow-tools Write Edit Bash 2>&1 | tee eval.log
           delim="EVAL_$(openssl rand -hex 8)"
           { echo "summary<<${delim}"; tail -n 25 eval.log; echo "${delim}"; } >> "$GITHUB_OUTPUT"
+      - name: Stop Anthropic federation
+        if: ${{ always() }}
+        uses: ./.github/actions/anthropic-federation-stop
       - name: Plugin tests (when the plugin has them)
         env:
           PLUGIN: ${{ steps.tag.outputs.plugin }}

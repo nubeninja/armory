@@ -1,0 +1,14 @@
+name: Stop Anthropic federation
+description: >-
+  Stop the background OIDC token refresher and delete the token file, so nothing
+  in the job can mint a new Claude token once the work that needs it has ended.
+  Run it with `if: always()` after the last step that calls Claude.
+runs:
+  using: composite
+  steps:
+    - name: Stop the token refresher and remove the token file
+      shell: bash
+      run: |
+        pkill -f 'anthropic-oidc-refresh.sh' || true
+        rm -f "${RUNNER_TEMP}/anthropic-oidc-jwt" "${RUNNER_TEMP}/anthropic-oidc-jwt.tmp" "${RUNNER_TEMP}/anthropic-oidc-refresh.sh"
+        echo "Token refresher stopped; the minted Claude token lapses on its own within its short TTL."

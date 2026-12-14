@@ -43,7 +43,7 @@ runs:
         cat > "${refresh}" <<'REFRESH'
         #!/usr/bin/env bash
         # Write a fresh GitHub OIDC token to $1 (atomically). Each token lives about 5 minutes
-        # and can be exchanged once, so a long job keeps replacing it.
+        # and can be exchanged once, so a long job keeps replacing it (every minute).
         set -euo pipefail
         umask 077
         curl -sSf -H "Authorization: Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
@@ -53,7 +53,7 @@ runs:
         chmod 700 "${refresh}"
         "${refresh}" "${token_file}"
         echo "::add-mask::$(cat "${token_file}")"
-        nohup setsid bash -c 'while sleep 120; do "$0" "$1" || true; done' "${refresh}" "${token_file}" >/dev/null 2>&1 &
+        nohup setsid bash -c 'while sleep 60; do "$0" "$1" || true; done' "${refresh}" "${token_file}" >/dev/null 2>&1 &
         {
           echo "ANTHROPIC_IDENTITY_TOKEN_FILE=${token_file}"
           echo "ANTHROPIC_ORGANIZATION_ID=${ORGANIZATION_ID}"
