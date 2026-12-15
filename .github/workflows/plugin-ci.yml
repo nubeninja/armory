@@ -16,6 +16,21 @@ on:
         required: false
         type: boolean
         default: false
+      eval-model:
+        description: Model alias for the agent under test; sonnet always resolves to the latest Sonnet
+        required: false
+        type: string
+        default: sonnet
+      eval-effort:
+        description: Effort level for the agent under test (low, medium, high, xhigh or max); recorded in every report
+        required: false
+        type: string
+        default: medium
+      baseline:
+        description: Also run every case without the plugin, to score the plugin against a baseline (doubles the cost)
+        required: false
+        type: boolean
+        default: true
     secrets:
       ANTHROPIC_ORGANIZATION_ID:
         required: false
@@ -79,6 +94,9 @@ jobs:
       - name: Run eval suite
         env:
           PLUGIN: ${{ inputs.plugin }}
+          EVAL_MODEL: ${{ inputs.eval-model }}
+          EVAL_EFFORT: ${{ inputs.eval-effort }}
+          BASELINE: ${{ inputs.baseline }}
         run: |
           if [ ! -d "plugins/${PLUGIN}/evals" ]; then
             echo "${PLUGIN} has no eval suite of its own (bundles carry none); skipping."
@@ -87,11 +105,20 @@ jobs:
           claude auth status || true   # shows which credential source won
           mkdir -p eval-out
           status=0
-          claude plugin eval "plugins/${PLUGIN}" --trust-plugin --no-publish \
-            --runs 1 --concurrency 4 --threshold 0.8 --max-cost-usd 5 --allow-tools Write Edit Bash \
-            --output-dir eval-out --report eval-out/report.html 2>&1 | tee eval-out/eval.log || status=$?
+          args=(--trust-plugin --no-publish --runs 1 --concurrency 4 --threshold 0.8 --max-cost-usd 5
+            --allow-tools Write Edit Bash --output-dir eval-out --report eval-out/report.html)
+          model="${EVAL_MODEL:-sonnet}"   # always a Sonnet or Haiku alias, never Opus or Fable
+          case "$model" in sonnet|haiku|claude-sonnet-*|claude-haiku-*) ;; *) echo "::error::eval-model must be a Sonnet or Haiku model, got ${model}"; exit 1 ;; esac
+          args+=(--model "$model")
+          effort="${EVAL_EFFORT:-medium}"
+          case "$effort" in low|medium|high|xhigh|max) ;; *) echo "::error::eval-effort must be low, medium, high, xhigh or max, got ${effort}"; exit 1 ;; esac
+          export CLAUDE_CODE_EFFORT_LEVEL="$effort"   # inherited by the agent processes the eval starts
+          echo "Agent model: ${model}, effort: ${effort}, baseline: ${BASELINE}"
+          printf '{"model":"%s","effort":"%s","baseline":%s,"judge_model":"haiku (CLI default)"}\n' "$model" "$effort" "$BASELINE" > eval-out/run-info.json
+          if [ "$BASELINE" != "true" ]; then args+=(--ablation none); fi
+          claude plugin eval "plugins/${PLUGIN}" "${args[@]}" 2>&1 | tee eval-out/eval.log || status=$?
           {
-            echo "### Evals: ${PLUGIN}"
+            echo "### Evals: ${PLUGIN} (agent model: ${model}, effort: ${effort})"
             echo '```'
             sed -E 's/\x1b\[[0-9;]*m//g' eval-out/eval.log | tail -n 60
             echo '```'

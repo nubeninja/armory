@@ -20,6 +20,19 @@ on:
         description: Run the eval suites against Claude (uses API credits)
         type: boolean
         default: false
+      eval-model:
+        description: Model alias for the agent under test, sonnet (latest Sonnet) or haiku. Opus and Fable are refused.
+        type: string
+        default: sonnet
+      eval-effort:
+        description: Effort level for the agent under test (low, medium, high, xhigh, max)
+        type: choice
+        options: [low, medium, high, xhigh, max]
+        default: medium
+      baseline:
+        description: Also run each case without the plugin (doubles the cost; needed to see whether the plugin beats the baseline)
+        type: boolean
+        default: true
 permissions: {}
 concurrency:
   group: ci-${{ github.ref }}
@@ -103,6 +116,9 @@ jobs:
     with:
       plugin: ${{ matrix.plugin }}
       run-evals: ${{ github.event_name == 'workflow_dispatch' && inputs.run-evals }}
+      eval-model: ${{ github.event_name == 'workflow_dispatch' && inputs.eval-model || 'sonnet' }}
+      eval-effort: ${{ github.event_name == 'workflow_dispatch' && inputs.eval-effort || 'medium' }}
+      baseline: ${{ github.event_name != 'workflow_dispatch' || inputs.baseline }}
     secrets:
       ANTHROPIC_ORGANIZATION_ID: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
       ANTHROPIC_FEDERATION_RULE_ID: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID }}
@@ -134,6 +150,40 @@ jobs:
         run: pip install --require-hashes -r requirements-ci.txt
       - name: Skill structure and script tests
         run: python -m unittest discover -s tests -v
+
+  eval-site:
+    name: Publish eval reports to GitHub Pages
+    # Only after a manual eval run. Not part of `ci ok`: a Pages hiccup must not fail CI.
+    needs: plugin
+    if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.run-evals && github.repository == 'nubeninja/clan' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write     # deploy to GitHub Pages
+      id-token: write  # lets deploy-pages prove the deployment comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: eval-*
+          path: eval-reports
+      - name: Build the summary page
+        run: python3 scripts/build_eval_site.py eval-reports site
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   ci-ok:
     name: ci ok
