@@ -138,11 +138,23 @@ Each case runs with and without the plugin (unless a run says "no baseline"); th
 """
 
 
+def _plugin_dirs(src: Path) -> list:
+    """(plugin, directory) pairs. download-artifact puts each artifact in its own
+    ``eval-<plugin>`` folder, except when only one artifact matches: then its files
+    land directly in ``src`` and the plugin name comes from run-info.json."""
+    pairs = []
+    for d in sorted(p for p in src.iterdir() if p.is_dir() and p.name.startswith("eval-")):
+        pairs.append((d.name[len("eval-"):], d))
+    if not pairs and ((src / "eval.log").exists() or (src / "report.html").exists()):
+        info = _load_info(src / "run-info.json")
+        pairs.append((info.get("plugin", "plugin"), src))
+    return pairs
+
+
 def build(src: Path, out: Path, meta: dict) -> list[dict]:
     out.mkdir(parents=True, exist_ok=True)
     rows = []
-    for d in sorted(p for p in src.iterdir() if p.is_dir() and p.name.startswith("eval-")):
-        plugin = d.name[len("eval-"):]
+    for plugin, d in _plugin_dirs(src):
         row = summarise(plugin, d)
         rows.append(row)
         dest = out / plugin

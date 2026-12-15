@@ -114,7 +114,7 @@ jobs:
           case "$effort" in low|medium|high|xhigh|max) ;; *) echo "::error::eval-effort must be low, medium, high, xhigh or max, got ${effort}"; exit 1 ;; esac
           export CLAUDE_CODE_EFFORT_LEVEL="$effort"   # inherited by the agent processes the eval starts
           echo "Agent model: ${model}, effort: ${effort}, baseline: ${BASELINE}"
-          printf '{"model":"%s","effort":"%s","baseline":%s,"judge_model":"haiku (CLI default)"}\n' "$model" "$effort" "$BASELINE" > eval-out/run-info.json
+          printf '{"plugin":"%s","model":"%s","effort":"%s","baseline":%s,"judge_model":"haiku (CLI default)"}\n' "$PLUGIN" "$model" "$effort" "$BASELINE" > eval-out/run-info.json
           if [ "$BASELINE" != "true" ]; then args+=(--ablation none); fi
           claude plugin eval "plugins/${PLUGIN}" "${args[@]}" 2>&1 | tee eval-out/eval.log || status=$?
           {

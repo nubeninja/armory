@@ -37,6 +37,17 @@ class BuildEvalSite(unittest.TestCase):
             self.assertIn("FAIL", index)
             self.assertTrue((t / "out" / "demo" / "report.html").exists())
 
+    def test_single_artifact_layout(self):
+        # download-artifact extracts a lone matching artifact straight into the folder
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            (t / "in").mkdir()
+            (t / "in" / "eval.log").write_text(LOG)
+            (t / "in" / "run-info.json").write_text('{"plugin": "solo"}')
+            rows = b.build(t / "in", t / "out", {})
+            self.assertEqual([r["plugin"] for r in rows], ["solo"])
+            self.assertTrue((t / "out" / "solo" / "eval.log").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

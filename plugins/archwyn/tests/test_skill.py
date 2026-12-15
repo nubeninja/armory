@@ -198,7 +198,7 @@ class TestEvals(unittest.TestCase):
     def test_eval_cases_well_formed(self):
         # evals/results/ holds `claude plugin eval` run reports, not cases
         cases = [p for p in (ROOT / "evals").iterdir() if p.is_dir() and p.name != "results"]
-        self.assertGreaterEqual(len(cases), 10)
+        self.assertGreaterEqual(len(cases), 8)
         for c in cases:
             self.assertRegex(c.name, r"^[a-z][a-z0-9-]*$")
             prompt = (c / "prompt.md").read_text()

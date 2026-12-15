@@ -91,8 +91,8 @@ Pick the mode from the request, say which one you chose in a few words, and let 
 | **Full** | User asks for the full document, report, deck or client deliverable | The 22-section structure below, saved as files. |
 
 Rules that apply in every mode:
-- **Ask before writing.** If a decision-changing fact is missing, ask 3 to 5 targeted questions first (see section 1). Stop after the questions; do not also draft a long answer on guesses.
-- **Files over chat.** Anything longer than about a page goes into a file. Reply in chat with a short summary (5 to 10 lines), the file path and the open questions. Do not paste the document into the reply as well.
+- **Answer first; ask only when blocked.** Follow section 1 rule 1: state assumptions, give the design, end with the questions that would change it. Stop after questions only when no design is possible without them.
+- **The reply must stand alone.** In Quick and Standard mode put the recommendation, the design and the key decisions with their trade-offs in the chat reply itself (about one to two pages), so the user can judge it without opening anything. Use files only for Full mode, decks, diagrams, IaC and other deliverables the user asked for, or content too long for the reply; then still summarise the essentials in the reply and name the file.
 - **Load only what the request needs.** Read at most 1 or 2 references per request, jumping to the relevant section from the reference's Contents list. Read a template only when producing that deliverable.
 - **Do not restate.** Do not repeat the question, earlier decisions or the same facts in several sections; link to them instead.
 - **Remember decisions** in `project-context.md` (see below) so later turns do not re-derive them.

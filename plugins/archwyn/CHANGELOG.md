@@ -9,6 +9,7 @@ section below as its GitHub release notes; see [docs/RELEASING.md](../../docs/RE
 
 ### Changed
 
+- Standard and Quick answers now stand alone in the reply instead of moving the design into a file, and the "ask before writing" rule no longer stops at questions when a design is possible.
 - Consulting rule 1: answer fully with labelled assumptions instead of replying with questions only, so one-shot design requests get a complete design.
 
 ### Added
